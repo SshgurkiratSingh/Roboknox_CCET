@@ -34,7 +34,6 @@ const buildTimestamp = () =>
     minute: "2-digit",
     second: "2-digit",
   });
-
 const makeEmptyCube = (): CubeData =>
   Array.from({ length: 3 }, () =>
     Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => 0)),
