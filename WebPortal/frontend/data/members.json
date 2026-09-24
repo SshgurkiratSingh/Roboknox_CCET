@@ -1,0 +1,146 @@
+[
+  {
+    "id": "mem_001",
+    "name": "Gurkirat Singh",
+    "discipline": "Electronics and Communication",
+    "instagram": null,
+    "github": "sshgurkiratsingh",
+    "linkedin": null,
+    "photo": "/Images/members/mem_001.png"
+  },
+  {
+    "id": "mem_002",
+    "name": "Sahil Patel",
+    "discipline": "Electronics and Communication",
+    "instagram": "_.sahill._ptl",
+    "github": null,
+    "linkedin": "https://in.linkedin.com/in/sahil-patel-89a3393b1",
+    "photo": "/Images/members/mem_002.jpg"
+  },
+  {
+    "id": "mem_003",
+    "name": "Advay Gandhi",
+    "discipline": "Mechanical",
+    "instagram": "advay_gandhi07",
+    "github": null,
+    "linkedin": "https://www.linkedin.com/in/advay-gandhi-64925a398/",
+    "photo": "/Images/members/mem_003.jpg"
+  },
+  {
+    "id": "mem_004",
+    "name": "Drishya Singla",
+    "discipline": "Computer Science",
+    "instagram": null,
+    "github": null,
+    "linkedin": "https://in.linkedin.com/in/drishya-singla-72b4812b6",
+    "photo": "/Images/members/mem_004.jpg"
+  },
+  {
+    "id": "mem_005",
+    "name": "Eknoor Kaur",
+    "discipline": "Mechanical",
+    "instagram": "eknoor_k08",
+    "github": null,
+    "linkedin": "https://www.linkedin.com/in/eknoor-kaur-a158b73b1/",
+    "photo": "/Images/members/mem_005.jpg"
+  },
+  {
+    "id": "mem_006",
+    "name": "Rishabh",
+    "discipline": "Electronics and Communication",
+    "instagram": null,
+    "github": "Sane-RK9",
+    "linkedin": null,
+    "photo": "/Images/members/mem_006.png"
+  },
+  {
+    "id": "mem_007",
+    "name": "Varun Goel",
+    "discipline": "Electronics and Communication",
+    "instagram": "varun_goel19006",
+    "github": null,
+    "linkedin": "https://www.linkedin.com/in/varun19006/",
+    "photo": "/Images/members/mem_007.jpg"
+  },
+  {
+    "id": "mem_008",
+    "name": "Amritjot Singh",
+    "discipline": "Electronics and Communication",
+    "instagram": "amrit.jot_",
+    "github": null,
+    "linkedin": "https://in.linkedin.com/in/amritjot-singh-8b0693364",
+    "photo": "/Images/members/mem_008.jpg"
+  },
+  {
+    "id": "mem_009",
+    "name": "Sahibjit Singh",
+    "discipline": "Mechanical",
+    "instagram": "sahib.11_",
+    "github": null,
+    "linkedin": "https://in.linkedin.com/in/sahibjotsingh11",
+    "photo": "/Images/members/mem_011.jpg"
+  },
+  {
+    "id": "mem_010",
+    "name": "Sahibjit Singh Sandhu",
+    "discipline": "Mechanical",
+    "instagram": "sahibjitsingh__s",
+    "github": null,
+    "linkedin": "https://in.linkedin.com/in/sahibjit-singh-24722a3b1",
+    "photo": "/Images/members/mem_010.jpg"
+  },
+  {
+    "id": "mem_011",
+    "name": "Sahibjit Singh Bamra",
+    "discipline": "Mechanical",
+    "instagram": "being._sahib",
+    "github": null,
+    "linkedin": "https://www.linkedin.com/in/sahibjot-singh-7a4650321/",
+    "photo": "/Images/members/mem_009.jpg"
+  },
+  {
+    "id": "mem_012",
+    "name": "Aashish Atwal",
+    "discipline": "Electronics and Communication",
+    "instagram": "aashishatwal5",
+    "github": null,
+    "linkedin": "https://in.linkedin.com/in/aashish-atwal",
+    "photo": "/Images/members/mem_012.jpg"
+  },
+  {
+    "id": "mem_013",
+    "name": "Lakshya Bansal",
+    "discipline": "Electronics and Communication",
+    "instagram": "_lakshyabansal",
+    "github": "lakshya2781",
+    "linkedin": null,
+    "photo": "/Images/members/mem_013.png"
+  },
+  {
+    "id": "mem_014",
+    "name": "Abhijit Singh",
+    "discipline": "Electronics and Communication",
+    "instagram": "abhimianpuri",
+    "github": null,
+    "linkedin": "https://in.linkedin.com/in/abhijeet-singh-1ab97a12b/",
+    "photo": "/Images/members/mem_014.jpg"
+  },
+  {
+    "id": "mem_015",
+    "name": "Deepanshu Bhardwaj",
+    "discipline": "Electronics and Communication",
+    "instagram": "_deepanshu23_",
+    "github": null,
+    "linkedin": "https://www.linkedin.com/in/deepanshu-bhardwaj-64834240a/",
+    "photo": null
+  },
+  {
+    "id": "mem_016",
+    "name": "Kritin Kondal",
+    "discipline": "Computer Science",
+    "instagram": null,
+    "github": null,
+    "linkedin": null,
+    "photo": null
+  }
+]

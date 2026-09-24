@@ -1,0 +1,140 @@
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Calendar, ArrowLeft, Users, Images as ImageIcon, Trophy } from "lucide-react";
+import eventsData from "../../../data/events.json";
+import membersData from "../../../data/members.json";
+
+export function generateStaticParams() {
+  return eventsData.map((event) => ({
+    id: event.id,
+  }));
+}
+
+export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = await params;
+  const event = eventsData.find((e) => e.id === resolvedParams.id);
+  
+  if (!event) {
+    notFound();
+  }
+
+  // Find all members who participated in this event and sort alphabetically
+  const participants = membersData
+    .filter((member) => event.participants.includes(member.id))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  return (
+    <div className="min-h-screen bg-slate-950 pb-20">
+      {/* Background Effects */}
+      <div className="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/20 via-slate-950 to-slate-950"></div>
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 -z-10 h-[500px] w-[800px] rounded-full bg-cyan-600/10 blur-[150px]"></div>
+
+      {/* Header */}
+      <div className="border-b border-slate-800 bg-slate-950/50 backdrop-blur-xl pt-24 pb-12 sticky top-0 z-20">
+        <div className="mx-auto max-w-6xl px-6">
+          <Link href="/events" className="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors mb-8">
+            <ArrowLeft className="h-4 w-4" />
+            Back to Events
+          </Link>
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <div className="mb-4 flex items-center gap-2 text-cyan-400 text-sm font-bold uppercase tracking-widest">
+                <Calendar className="h-4 w-4" />
+                {event.date}
+              </div>
+              <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
+                {event.title}
+              </h1>
+              <div className="inline-flex items-center gap-2 rounded-full bg-slate-900 border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300">
+                <Trophy className="h-4 w-4 text-emerald-400" />
+                {event.outcome}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-6 pt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          
+          {/* Left Column: Description & Participants */}
+          <div className="lg:col-span-1 space-y-12">
+            
+            {/* Description */}
+            <section>
+              <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                <span className="h-8 w-1 bg-cyan-500 rounded-full"></span>
+                Mission Brief
+              </h2>
+              <div className="prose prose-invert">
+                <p className="text-slate-300 leading-relaxed text-lg">
+                  {event.description}
+                </p>
+              </div>
+            </section>
+
+            {/* Participants Roster */}
+            <section>
+              <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                <Users className="h-6 w-6 text-cyan-400" />
+                Deployed Roster ({participants.length})
+              </h2>
+              <div className="flex flex-col gap-3">
+                {participants.map((member) => (
+                  <Link href={`/members/${member.id}`} key={member.id} className="group">
+                    <div className="flex items-center gap-4 rounded-xl border border-slate-800 bg-slate-900/50 p-3 transition-all hover:border-cyan-500/50 hover:bg-slate-800">
+                      <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-slate-700 bg-slate-800 group-hover:border-cyan-500/50 flex items-center justify-center text-slate-400 font-bold transition-colors">
+                        {member.photo ? (
+                          <Image src={member.photo} alt={member.name} fill className="object-cover" />
+                        ) : (
+                          member.name.charAt(0)
+                        )}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-slate-200 group-hover:text-white">{member.name}</div>
+                        <div className="text-xs text-slate-400">{member.discipline}</div>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          {/* Right Column: Gallery */}
+          <div className="lg:col-span-2">
+            <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+              <ImageIcon className="h-6 w-6 text-cyan-400" />
+              Event Gallery
+            </h2>
+            
+            {event.images && event.images.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {event.images.map((img, idx) => (
+                  <div key={idx} className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 group">
+                    <Image 
+                      src={img} 
+                      alt={`${event.title} photo ${idx + 1}`} 
+                      fill 
+                      className="object-cover transition-transform duration-700 group-hover:scale-110" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center py-20 rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 text-slate-500">
+                <ImageIcon className="h-12 w-12 mb-4 opacity-50" />
+                <p>No visual records available for this endeavour.</p>
+              </div>
+            )}
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+}
