@@ -419,7 +419,7 @@ export default function Home() {
             height="480" 
             frameBorder="0" 
             scrolling="no" 
-            allowtransparency="true"
+            allowTransparency={true}
             className="w-full max-w-[400px] rounded-xl border border-slate-800 shadow-2xl bg-white"
           ></iframe>
         </div>
