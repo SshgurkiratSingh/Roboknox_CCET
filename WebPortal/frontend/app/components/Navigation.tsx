@@ -20,8 +20,22 @@ export function Navigation() {
     <motion.nav 
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-slate-800/60 bg-slate-950/70 backdrop-blur-xl"
+      className="fixed top-0 left-0 right-0 z-50 flex flex-col"
     >
+      {/* Announcement Banner */}
+      <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md w-full">
+        ROBOKNOX is conducting recruitment for its 2026–27 team, open to all four branches.{" "}
+        <a 
+          href="https://docs.google.com/forms/d/14RH6cCPUjjhse-PPg2VOylf5852f1h6jAdYkHJ2HZ78" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="underline decoration-2 underline-offset-2 hover:text-blue-200 ml-1 transition-colors"
+        >
+          Apply Now &rarr;
+        </a>
+      </div>
+
+      <div className="border-b border-slate-800/60 bg-slate-950/70 backdrop-blur-xl w-full">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-4 group">
           <div className="relative flex items-center justify-center h-10 w-10 overflow-hidden rounded-xl border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.15)] group-hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] group-hover:border-blue-500/40 transition-all duration-300">
@@ -72,6 +86,7 @@ export function Navigation() {
             Join the Club
           </Link>
         </div>
+      </div>
       </div>
     </motion.nav>
   );

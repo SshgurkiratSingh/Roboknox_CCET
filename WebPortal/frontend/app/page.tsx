@@ -411,32 +411,17 @@ export default function Home() {
           </a>
         </div>
 
-        {/* Mockup Instagram Grid using our gallery assets */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            galleryItems[0],
-            galleryItems[1],
-            galleryItems[2],
-            galleryItems[3],
-          ].map((item, i) => (
-            <a 
-              key={i}
-              href="https://www.instagram.com/roboknox.ccet/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative aspect-square overflow-hidden rounded-xl bg-slate-900"
-            >
-              <Image 
-                src={item.src} 
-                alt="Instagram post" 
-                fill 
-                className="object-cover transition-transform duration-700 group-hover:scale-110" 
-              />
-              <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 flex items-center justify-center group-hover:opacity-100">
-                <InstagramIcon />
-              </div>
-            </a>
-          ))}
+        {/* Native Instagram Embed */}
+        <div className="flex justify-center w-full mt-12">
+          <iframe 
+            src="https://www.instagram.com/p/DdwRgimlCHf/embed" 
+            width="400" 
+            height="480" 
+            frameBorder="0" 
+            scrolling="no" 
+            allowtransparency="true"
+            className="w-full max-w-[400px] rounded-xl border border-slate-800 shadow-2xl bg-white"
+          ></iframe>
         </div>
       </section>
 
