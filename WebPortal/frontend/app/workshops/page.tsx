@@ -24,11 +24,11 @@ const icons: Record<Workshop["icon"], React.ReactElement> = {
     <svg viewBox="0 0 48 48" aria-hidden="true" className="h-10 w-10">
       <path
         d="M8 14 24 6l16 8-16 8-16-8Zm0 6 16 8v12L8 32V20Zm32 0L24 28v12l16-8V20Z"
-        className="fill-emerald-300"
+        className="fill-blue-300"
       />
       <path
         d="M24 22 8 14m16 8 16-8"
-        className="stroke-emerald-200"
+        className="stroke-blue-200"
         strokeWidth="2"
         fill="none"
       />
@@ -42,13 +42,13 @@ const icons: Record<Workshop["icon"], React.ReactElement> = {
         width="32"
         height="22"
         rx="6"
-        className="fill-emerald-300"
+        className="fill-blue-300"
       />
       <circle cx="18" cy="25" r="3" className="fill-slate-950" />
       <circle cx="30" cy="25" r="3" className="fill-slate-950" />
       <path
         d="M24 6v6"
-        className="stroke-emerald-200"
+        className="stroke-blue-200"
         strokeWidth="2"
         strokeLinecap="round"
       />
@@ -58,11 +58,11 @@ const icons: Record<Workshop["icon"], React.ReactElement> = {
     <svg viewBox="0 0 48 48" aria-hidden="true" className="h-10 w-10">
       <path
         d="M18 36h15a9 9 0 0 0 0-18 11 11 0 0 0-21-2 8 8 0 0 0 6 20Z"
-        className="fill-emerald-300"
+        className="fill-blue-300"
       />
       <path
         d="M14 32h21"
-        className="stroke-emerald-200"
+        className="stroke-blue-200"
         strokeWidth="2"
         strokeLinecap="round"
       />
@@ -92,7 +92,7 @@ export default function WorkshopsPage() {
         <motion.h1 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="text-4xl font-bold bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent"
+          className="text-4xl font-bold bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent"
         >
           Workshop Projects
         </motion.h1>
@@ -116,22 +116,22 @@ export default function WorkshopsPage() {
           <motion.div key={workshop.id} variants={itemVariants}>
             <Link
               href={workshop.path}
-              className="group flex h-full flex-col justify-between rounded-3xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-sm transition-all hover:border-emerald-400/50 hover:bg-slate-800/80 hover:shadow-lg hover:shadow-emerald-900/20"
+              className="group flex h-full flex-col justify-between rounded-3xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-sm transition-all hover:border-blue-400/50 hover:bg-slate-800/80 hover:shadow-lg hover:shadow-blue-900/20"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="text-xs font-medium uppercase tracking-wider text-emerald-400">
+                    <span className="text-xs font-medium uppercase tracking-wider text-blue-400">
                       {workshop.level}
                     </span>
-                    <h2 className="mt-2 text-xl font-semibold text-slate-100 group-hover:text-emerald-300 transition-colors">
+                    <h2 className="mt-2 text-xl font-semibold text-slate-100 group-hover:text-blue-300 transition-colors">
                       {workshop.title}
                     </h2>
                     <p className="mt-2 text-sm text-slate-400 line-clamp-2">
                       {workshop.subtitle}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-3 transition-transform group-hover:scale-110 group-hover:bg-emerald-500/20">
+                  <div className="rounded-2xl border border-blue-500/20 bg-blue-500/10 p-3 transition-transform group-hover:scale-110 group-hover:bg-blue-500/20">
                     {icons[workshop.icon]}
                   </div>
                 </div>
@@ -149,7 +149,7 @@ export default function WorkshopsPage() {
                   ))}
                 </div>
               </div>
-              <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-emerald-400">
+              <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-blue-400">
                 View Project
                 <span className="transition-transform group-hover:translate-x-2">
                   →
@@ -162,7 +162,7 @@ export default function WorkshopsPage() {
 
       <div className="mt-10 border-t border-slate-800 pt-10">
         <header className="mb-6 flex flex-col gap-2">
-          <h2 className="text-2xl font-bold bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">
+          <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent">
             PC Portals
           </h2>
           <p className="text-slate-400">
@@ -176,15 +176,15 @@ export default function WorkshopsPage() {
             <motion.div
               variants={itemVariants}
               whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 p-8 backdrop-blur-xl transition-all hover:border-emerald-500/50 hover:shadow-2xl hover:shadow-emerald-900/20"
+              className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 p-8 backdrop-blur-xl transition-all hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-900/20"
             >
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-emerald-500/10 blur-3xl transition-all group-hover:bg-emerald-500/20"></div>
-              <Code className="mb-6 h-12 w-12 text-emerald-400" />
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-blue-500/10 blur-3xl transition-all group-hover:bg-blue-500/20"></div>
+              <Code className="mb-6 h-12 w-12 text-blue-400" />
               <h3 className="mb-2 text-2xl font-bold text-white">Serial LED Portal</h3>
               <p className="mb-6 text-slate-400">
                 Connect over USB and push LED frames directly to your controller using the Web Serial API.
               </p>
-              <span className="inline-flex items-center gap-2 font-medium text-emerald-400">
+              <span className="inline-flex items-center gap-2 font-medium text-blue-400">
                 Launch Portal <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </motion.div>
@@ -195,15 +195,15 @@ export default function WorkshopsPage() {
             <motion.div
               variants={itemVariants}
               whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 p-8 backdrop-blur-xl transition-all hover:border-cyan-500/50 hover:shadow-2xl hover:shadow-cyan-900/20"
+              className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 p-8 backdrop-blur-xl transition-all hover:border-purple-500/50 hover:shadow-2xl hover:shadow-purple-900/20"
             >
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-cyan-500/10 blur-3xl transition-all group-hover:bg-cyan-500/20"></div>
-              <Zap className="mb-6 h-12 w-12 text-cyan-400" />
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-purple-500/10 blur-3xl transition-all group-hover:bg-purple-500/20"></div>
+              <Zap className="mb-6 h-12 w-12 text-purple-400" />
               <h3 className="mb-2 text-2xl font-bold text-white">IoT Dashboard</h3>
               <p className="mb-6 text-slate-400">
                 Connect to MQTT brokers, monitor sensors, and control devices with live interactive widgets.
               </p>
-              <span className="inline-flex items-center gap-2 font-medium text-cyan-400">
+              <span className="inline-flex items-center gap-2 font-medium text-purple-400">
                 Launch Dashboard <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </motion.div>

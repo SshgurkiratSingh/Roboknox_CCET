@@ -53,7 +53,7 @@ export default async function MemberProfile({ params }: { params: Promise<{ id: 
       <div className="max-w-4xl mx-auto">
         <Link 
           href="/" 
-          className="inline-flex items-center gap-2 text-slate-400 hover:text-emerald-400 transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-slate-400 hover:text-blue-400 transition-colors mb-10"
         >
           <ChevronLeft className="h-4 w-4" />
           Back to Roster
@@ -61,9 +61,9 @@ export default async function MemberProfile({ params }: { params: Promise<{ id: 
 
         {/* Profile Header */}
         <div className="flex flex-col md:flex-row gap-8 items-start md:items-center bg-slate-900/50 border border-slate-800 rounded-3xl p-8 md:p-12 backdrop-blur-xl mb-12 relative overflow-hidden">
-          <div className="absolute top-0 right-0 -z-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2"></div>
+          <div className="absolute top-0 right-0 -z-10 w-96 h-96 bg-purple-600/10 rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2"></div>
           
-          <div className="relative flex-shrink-0 w-32 h-32 md:w-48 md:h-48 rounded-full bg-slate-800 flex items-center justify-center overflow-hidden border-4 border-slate-900 shadow-2xl shadow-cyan-900/20 text-5xl font-bold text-slate-500">
+          <div className="relative flex-shrink-0 w-32 h-32 md:w-48 md:h-48 rounded-full bg-slate-800 flex items-center justify-center overflow-hidden border-4 border-slate-900 shadow-2xl shadow-purple-900/20 text-5xl font-bold text-slate-500">
             {member.photo ? (
               <Image src={member.photo} alt={member.name} fill className="object-cover" priority />
             ) : (
@@ -73,7 +73,7 @@ export default async function MemberProfile({ params }: { params: Promise<{ id: 
           
           <div className="flex-1">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">{member.name}</h1>
-            <p className="text-xl text-cyan-400 mb-6">{member.discipline}</p>
+            <p className="text-xl text-purple-400 mb-6">{member.discipline}</p>
             
             <div className="flex flex-wrap gap-4">
               {member.instagram && (
@@ -115,7 +115,7 @@ export default async function MemberProfile({ params }: { params: Promise<{ id: 
 
         {/* Past Endeavours */}
         <div className="mb-8 flex items-center gap-3">
-          <Trophy className="h-8 w-8 text-emerald-500" />
+          <Trophy className="h-8 w-8 text-blue-500" />
           <h2 className="text-3xl font-bold text-white">Past Endeavours</h2>
         </div>
 
@@ -124,17 +124,17 @@ export default async function MemberProfile({ params }: { params: Promise<{ id: 
             {memberEvents.map((event) => (
               <div 
                 key={event.id}
-                className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 md:p-8 hover:bg-slate-800/50 hover:border-emerald-500/30 transition-all"
+                className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 md:p-8 hover:bg-slate-800/50 hover:border-blue-500/30 transition-all"
               >
                 <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-4 gap-4">
-                  <h3 className="text-2xl font-bold text-emerald-300">{event.title}</h3>
+                  <h3 className="text-2xl font-bold text-blue-300">{event.title}</h3>
                   <div className="flex items-center gap-2 text-slate-400 text-sm font-medium bg-slate-900 px-4 py-2 rounded-full w-fit">
                     <Calendar className="h-4 w-4" />
                     {event.date}
                   </div>
                 </div>
                 
-                <div className="inline-block rounded-lg bg-emerald-500/10 px-3 py-1 text-sm font-semibold text-emerald-400 mb-4">
+                <div className="inline-block rounded-lg bg-blue-500/10 px-3 py-1 text-sm font-semibold text-blue-400 mb-4">
                   {event.outcome}
                 </div>
                 

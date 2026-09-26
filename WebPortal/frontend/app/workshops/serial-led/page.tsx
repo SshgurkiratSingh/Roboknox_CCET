@@ -13,7 +13,7 @@ export default function SerialLedPage() {
         className="w-full max-w-6xl"
       >
         <header className="mb-10 flex flex-col gap-4">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent">
             Serial LED Update Portal
           </h1>
           <p className="max-w-3xl text-lg text-slate-400">

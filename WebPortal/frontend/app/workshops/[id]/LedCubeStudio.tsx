@@ -135,7 +135,7 @@ export default function LedCubeStudio({ initialFrames }: LedCubeStudioProps) {
   // 3D LED Box component
   const Led3DBox = ({ isOn, size = 40 }: { isOn: boolean; size?: number }) => {
     const onClasses = isOn
-      ? "border-emerald-400 bg-emerald-400/90 shadow-[0_0_15px_rgba(52,211,153,0.8)]"
+      ? "border-blue-400 bg-blue-400/90 shadow-[0_0_15px_rgba(52,211,153,0.8)]"
       : "border-slate-600 bg-slate-900/60";
 
     const faceStyle = (
@@ -664,7 +664,7 @@ void loop() {
                   onClick={() => setActiveFrameIndex(index)}
                   className={`h-9 w-9 rounded-xl border text-xs font-semibold transition ${
                     activeFrameIndex === index
-                      ? "border-emerald-400 bg-emerald-400/20 text-emerald-200"
+                      ? "border-blue-400 bg-blue-400/20 text-blue-200"
                       : "border-slate-700 text-slate-400 hover:border-slate-500"
                   }`}
                 >
@@ -694,7 +694,7 @@ void loop() {
               <button
                 type="button"
                 onClick={addFrame}
-                className="rounded-full border border-emerald-400/40 px-3 py-1 text-emerald-200 transition hover:border-emerald-300"
+                className="rounded-full border border-blue-400/40 px-3 py-1 text-blue-200 transition hover:border-blue-300"
               >
                 + Add frame
               </button>
@@ -729,7 +729,7 @@ void loop() {
                 onClick={() => setViewMode("grid")}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                   viewMode === "grid"
-                    ? "bg-emerald-400/20 text-emerald-300"
+                    ? "bg-blue-400/20 text-blue-300"
                     : "text-slate-400 hover:text-slate-300"
                 }`}
               >
@@ -740,7 +740,7 @@ void loop() {
                 onClick={() => setViewMode("3d")}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                   viewMode === "3d"
-                    ? "bg-emerald-400/20 text-emerald-300"
+                    ? "bg-blue-400/20 text-blue-300"
                     : "text-slate-400 hover:text-slate-300"
                 }`}
               >
@@ -751,7 +751,7 @@ void loop() {
                 onClick={() => setViewMode("layers")}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                   viewMode === "layers"
-                    ? "bg-emerald-400/20 text-emerald-300"
+                    ? "bg-blue-400/20 text-blue-300"
                     : "text-slate-400 hover:text-slate-300"
                 }`}
               >
@@ -776,7 +776,7 @@ void loop() {
                   key={pattern}
                   type="button"
                   onClick={() => applyPattern(pattern)}
-                  className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-300 transition hover:border-emerald-400/60 hover:text-emerald-300"
+                  className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-300 transition hover:border-blue-400/60 hover:text-blue-300"
                 >
                   {pattern}
                 </button>
@@ -789,7 +789,7 @@ void loop() {
               className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                 isPlaying
                   ? "border border-red-500/40 text-red-200 hover:border-red-400"
-                  : "border border-emerald-400/40 text-emerald-200 hover:border-emerald-300"
+                  : "border border-blue-400/40 text-blue-200 hover:border-blue-300"
               }`}
             >
               {isPlaying ? "⏹ Stop Animation" : "▶ Play Animation"}
@@ -798,7 +798,7 @@ void loop() {
 
           <div className="mt-6 grid gap-6">
             {viewMode === "grid" ? (
-              <div className="rounded-2xl border border-emerald-400/20 bg-slate-950/70 p-4">
+              <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4">
                 <div className="flex items-center justify-between">
                   <p className="text-xs text-slate-400">
                     Single layer grid - Select layer and click LEDs to toggle
@@ -815,7 +815,7 @@ void loop() {
                           onClick={() => setActiveLayer(z)}
                           className={`h-8 w-16 rounded-lg border text-xs font-semibold transition ${
                             activeLayer === z
-                              ? "border-emerald-400 bg-emerald-400/20 text-emerald-300"
+                              ? "border-blue-400 bg-blue-400/20 text-blue-300"
                               : "border-slate-700 text-slate-400 hover:border-slate-500"
                           }`}
                         >
@@ -826,8 +826,8 @@ void loop() {
                   </div>
                 </div>
                 <div className="mt-6 flex justify-center">
-                  <div className="inline-block rounded-2xl border border-emerald-400/30 bg-slate-900/60 p-6">
-                    <div className="mb-3 text-center text-sm font-semibold text-emerald-300">
+                  <div className="inline-block rounded-2xl border border-blue-400/30 bg-slate-900/60 p-6">
+                    <div className="mb-3 text-center text-sm font-semibold text-blue-300">
                       Layer {activeLayer}
                     </div>
                     <div className="grid grid-cols-3 gap-3">
@@ -844,8 +844,8 @@ void loop() {
                             }}
                             className={`h-16 w-16 rounded-xl border-2 transition hover:scale-105 ${
                               cell
-                                ? "border-emerald-400 bg-emerald-400/90 shadow-[0_0_20px_rgba(52,211,153,0.8)]"
-                                : "border-slate-600 bg-slate-900/80 hover:border-emerald-400/60"
+                                ? "border-blue-400 bg-blue-400/90 shadow-[0_0_20px_rgba(52,211,153,0.8)]"
+                                : "border-slate-600 bg-slate-900/80 hover:border-blue-400/60"
                             }`}
                             title={`LED [${x}, ${y}, ${activeLayer}]`}
                           >
@@ -865,7 +865,7 @@ void loop() {
                 </div>
               </div>
             ) : viewMode === "3d" ? (
-              <div className="rounded-2xl border border-emerald-400/20 bg-slate-950/70 p-4">
+              <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs text-slate-400">
@@ -878,7 +878,7 @@ void loop() {
                   </div>
                   <div className="flex items-center gap-2 text-xs">
                     <span className="text-slate-500">Layer spacing:</span>
-                    <span className="text-emerald-300">40px</span>
+                    <span className="text-blue-300">40px</span>
                   </div>
                 </div>
                 <div className="mt-4 flex flex-col gap-4">
@@ -913,8 +913,8 @@ void loop() {
                               }}
                               className={`h-10 w-10 rounded-lg border transition hover:scale-110 ${
                                 led.on
-                                  ? "border-emerald-400 bg-emerald-400/90 shadow-[0_0_15px_rgba(52,211,153,0.8)]"
-                                  : "border-slate-600 bg-slate-900/60 hover:border-emerald-400/60"
+                                  ? "border-blue-400 bg-blue-400/90 shadow-[0_0_15px_rgba(52,211,153,0.8)]"
+                                  : "border-slate-600 bg-slate-900/60 hover:border-blue-400/60"
                               }`}
                               style={{
                                 backfaceVisibility: "visible",
@@ -957,7 +957,7 @@ void loop() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-emerald-400/20 bg-slate-950/70 p-4">
+              <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs text-slate-400">
@@ -976,7 +976,7 @@ void loop() {
                         onClick={() => setActiveLayer(z)}
                         className={`h-8 w-8 rounded-lg border text-xs font-semibold transition ${
                           activeLayer === z
-                            ? "border-emerald-400 bg-emerald-400/20 text-emerald-300"
+                            ? "border-blue-400 bg-blue-400/20 text-blue-300"
                             : "border-slate-700 text-slate-400 hover:border-slate-500"
                         }`}
                       >
@@ -994,7 +994,7 @@ void loop() {
                       <div
                         className={`grid grid-cols-3 gap-2 rounded-xl border p-3 transition ${
                           activeLayer === z
-                            ? "border-emerald-400/40 bg-emerald-400/5"
+                            ? "border-blue-400/40 bg-blue-400/5"
                             : "border-slate-800 bg-slate-900/40"
                         }`}
                       >
@@ -1011,8 +1011,8 @@ void loop() {
                               }}
                               className={`h-10 w-10 rounded-lg border transition hover:scale-105 ${
                                 cell
-                                  ? "border-emerald-400 bg-emerald-400/90 shadow-[0_0_12px_rgba(52,211,153,0.6)]"
-                                  : "border-slate-700 bg-slate-900/60 hover:border-emerald-400/60"
+                                  ? "border-blue-400 bg-blue-400/90 shadow-[0_0_12px_rgba(52,211,153,0.6)]"
+                                  : "border-slate-700 bg-slate-900/60 hover:border-blue-400/60"
                               }`}
                               title={`[${x}, ${y}, ${z}]`}
                             />
@@ -1025,7 +1025,7 @@ void loop() {
               </div>
             )}
 
-            <div className="rounded-2xl border border-emerald-400/20 bg-slate-950/70 p-4">
+            <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4">
               <p className="text-xs text-slate-400">Frame settings</p>
               <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-400">
                 <label className="flex items-center gap-2">
@@ -1043,7 +1043,7 @@ void loop() {
                 </label>
                 <div className="flex items-center gap-2">
                   <span className="text-slate-500">Total LEDs on:</span>
-                  <span className="rounded-full bg-emerald-400/20 px-2 py-1 text-emerald-300">
+                  <span className="rounded-full bg-blue-400/20 px-2 py-1 text-blue-300">
                     {activeCube.flat(2).filter((v) => v === 1).length} / 27
                   </span>
                 </div>
@@ -1066,7 +1066,7 @@ void loop() {
                 {frames.length}
               </span>
               {isPlaying && (
-                <span className="rounded-full bg-emerald-400/20 px-3 py-1 text-emerald-300">
+                <span className="rounded-full bg-blue-400/20 px-3 py-1 text-blue-300">
                   Playing
                 </span>
               )}
@@ -1141,7 +1141,7 @@ void loop() {
                       className={`w-full rounded-full px-4 py-3 text-sm font-semibold transition ${
                         isPlaying
                           ? "border border-red-500/40 bg-red-500/10 text-red-200 hover:border-red-400"
-                          : "border border-emerald-400/40 bg-emerald-400/10 text-emerald-200 hover:border-emerald-300"
+                          : "border border-blue-400/40 bg-blue-400/10 text-blue-200 hover:border-blue-300"
                       }`}
                     >
                       {isPlaying ? "⏹ Stop" : "▶ Play"}
@@ -1149,7 +1149,7 @@ void loop() {
                     {isPlaying && (
                       <div className="mt-3 rounded-lg border border-slate-700 bg-slate-900/60 p-3">
                         <p className="text-xs text-slate-400">Current delay:</p>
-                        <p className="text-sm font-semibold text-emerald-300 mt-1">
+                        <p className="text-sm font-semibold text-blue-300 mt-1">
                           {frames[playFrameIndex].delayMs}ms
                         </p>
                       </div>
@@ -1166,7 +1166,7 @@ void loop() {
                           <label className="text-xs text-slate-400">
                             Rotate X
                           </label>
-                          <span className="text-sm font-semibold text-emerald-300">
+                          <span className="text-sm font-semibold text-blue-300">
                             {rotateX}°
                           </span>
                         </div>
@@ -1186,7 +1186,7 @@ void loop() {
                           <label className="text-xs text-slate-400">
                             Rotate Y
                           </label>
-                          <span className="text-sm font-semibold text-emerald-300">
+                          <span className="text-sm font-semibold text-blue-300">
                             {rotateY}°
                           </span>
                         </div>
@@ -1219,7 +1219,7 @@ void loop() {
             </div>
           ) : (
             <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_0.4fr]">
-              <div className="rounded-2xl border border-emerald-400/20 bg-slate-950/70 p-4">
+              <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4">
                 <p className="text-xs text-slate-400 mb-4">
                   Interactive 3D playback - Rotate to view from different angles
                 </p>
@@ -1261,7 +1261,7 @@ void loop() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-emerald-400/20 bg-slate-950/70 p-4 flex flex-col gap-3">
+              <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4 flex flex-col gap-3">
                 <p className="text-xs font-semibold text-slate-300">Controls</p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -1270,7 +1270,7 @@ void loop() {
                     className={`rounded-full px-3 py-2 text-xs font-semibold transition ${
                       isPlaying
                         ? "border border-red-500/40 bg-red-500/10 text-red-200 hover:border-red-400"
-                        : "border border-emerald-400/40 bg-emerald-400/10 text-emerald-200 hover:border-emerald-300"
+                        : "border border-blue-400/40 bg-blue-400/10 text-blue-200 hover:border-blue-300"
                     }`}
                   >
                     {isPlaying ? "⏹ Stop" : "▶ Play"}
@@ -1278,7 +1278,7 @@ void loop() {
                   <button
                     type="button"
                     onClick={() => setIsFullscreen(true)}
-                    className="rounded-full border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-emerald-400/60 hover:text-emerald-300"
+                    className="rounded-full border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-blue-400/60 hover:text-blue-300"
                   >
                     ⛶ Fullscreen
                   </button>
@@ -1292,7 +1292,7 @@ void loop() {
                     <div>
                       <div className="flex items-center justify-between mb-1">
                         <span>X Axis</span>
-                        <span className="text-emerald-300 font-semibold">
+                        <span className="text-blue-300 font-semibold">
                           {rotateX}°
                         </span>
                       </div>
@@ -1310,7 +1310,7 @@ void loop() {
                     <div>
                       <div className="flex items-center justify-between mb-1">
                         <span>Y Axis</span>
-                        <span className="text-emerald-300 font-semibold">
+                        <span className="text-blue-300 font-semibold">
                           {rotateY}°
                         </span>
                       </div>
@@ -1333,7 +1333,7 @@ void loop() {
                     <p className="text-xs text-slate-400">
                       Current frame delay:
                     </p>
-                    <p className="text-sm font-semibold text-emerald-300 mt-1">
+                    <p className="text-sm font-semibold text-blue-300 mt-1">
                       {frames[playFrameIndex].delayMs}ms
                     </p>
                   </div>
@@ -1354,7 +1354,7 @@ void loop() {
             <button
               type="button"
               onClick={handleCopy}
-              className="rounded-full border border-emerald-400/40 px-3 py-1 text-xs font-semibold text-emerald-200 transition hover:border-emerald-300"
+              className="rounded-full border border-blue-400/40 px-3 py-1 text-xs font-semibold text-blue-200 transition hover:border-blue-300"
             >
               Copy code
             </button>

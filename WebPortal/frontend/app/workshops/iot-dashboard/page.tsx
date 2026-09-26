@@ -68,7 +68,7 @@ export default function IoTDashboard() {
       min: 0,
       max: 50,
       unit: "°C",
-      color: "emerald",
+      color: "blue",
     },
     {
       id: "demo2",
@@ -237,7 +237,7 @@ export default function IoTDashboard() {
   const statusBadge = useMemo(
     () =>
       isConnected ? (
-        <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+        <span className="rounded-full bg-blue-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
           Connected
         </span>
       ) : (
@@ -251,7 +251,7 @@ export default function IoTDashboard() {
   const TextDisplayWidget = ({ widget }: { widget: Widget }) => (
     <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
       <p className="text-xs text-slate-400">{widget.name}</p>
-      <p className="mt-2 text-2xl font-semibold text-emerald-300">
+      <p className="mt-2 text-2xl font-semibold text-blue-300">
         {widget.value}
         {widget.unit && <span className="ml-1 text-sm">{widget.unit}</span>}
       </p>
@@ -269,7 +269,7 @@ export default function IoTDashboard() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs text-slate-400">{widget.name}</p>
-            <p className="mt-2 text-2xl font-semibold text-emerald-300">
+            <p className="mt-2 text-2xl font-semibold text-blue-300">
               {widget.value}
               {widget.unit && <span className="ml-1 text-sm">{widget.unit}</span>}
             </p>
@@ -322,7 +322,7 @@ export default function IoTDashboard() {
         }
         className={`mt-3 h-10 w-16 rounded-full border-2 transition ${
           widget.value
-            ? "border-emerald-400 bg-emerald-400/20"
+            ? "border-blue-400 bg-blue-400/20"
             : "border-slate-600 bg-slate-800/60"
         }`}
       >
@@ -333,7 +333,7 @@ export default function IoTDashboard() {
         />
       </button>
       <p className="mt-2 text-xs text-slate-500">{widget.topic}</p>
-      <p className="mt-1 text-sm font-semibold text-emerald-300">
+      <p className="mt-1 text-sm font-semibold text-blue-300">
         {widget.value ? "ON" : "OFF"}
       </p>
     </div>
@@ -344,7 +344,7 @@ export default function IoTDashboard() {
       <p className="text-xs text-slate-400">{widget.name}</p>
       <button
         onClick={() => updateWidgetValue(widget.id, "pressed")}
-        className="mt-3 w-full rounded-full border border-emerald-400/40 px-4 py-3 text-sm font-semibold text-emerald-300 transition hover:border-emerald-300"
+        className="mt-3 w-full rounded-full border border-blue-400/40 px-4 py-3 text-sm font-semibold text-blue-300 transition hover:border-blue-300"
       >
         Press Button
       </button>
@@ -357,7 +357,7 @@ export default function IoTDashboard() {
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs text-slate-400">{widget.name}</p>
-          <p className="mt-2 text-2xl font-semibold text-emerald-300">
+          <p className="mt-2 text-2xl font-semibold text-blue-300">
             {widget.value}
           </p>
         </div>
@@ -488,7 +488,7 @@ export default function IoTDashboard() {
                 {!isConnected ? (
                   <button
                     onClick={connect}
-                    className="flex-1 rounded-full border border-emerald-400/40 px-4 py-2 text-sm font-semibold text-emerald-300 transition hover:border-emerald-300"
+                    className="flex-1 rounded-full border border-blue-400/40 px-4 py-2 text-sm font-semibold text-blue-300 transition hover:border-blue-300"
                   >
                     Connect
                   </button>
@@ -511,7 +511,7 @@ export default function IoTDashboard() {
               <button
                 onClick={() => setShowAddWidget(!showAddWidget)}
                 disabled={!isConnected}
-                className="text-xs rounded px-2 py-1 border border-emerald-400/40 text-emerald-300 hover:border-emerald-300 transition disabled:opacity-40"
+                className="text-xs rounded px-2 py-1 border border-blue-400/40 text-blue-300 hover:border-blue-300 transition disabled:opacity-40"
               >
                 + Add Widget
               </button>
@@ -572,7 +572,7 @@ export default function IoTDashboard() {
                   <div className="flex gap-2">
                     <button
                       onClick={addWidget}
-                      className="flex-1 rounded-full border border-emerald-400/40 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:border-emerald-300"
+                      className="flex-1 rounded-full border border-blue-400/40 px-3 py-2 text-xs font-semibold text-blue-300 transition hover:border-blue-300"
                     >
                       Add
                     </button>
@@ -631,7 +631,7 @@ export default function IoTDashboard() {
                 <span
                   className={
                     entry.type === "pub"
-                      ? "text-emerald-300"
+                      ? "text-blue-300"
                       : entry.type === "sub"
                         ? "text-sky-300"
                         : entry.type === "error"
@@ -657,13 +657,13 @@ export default function IoTDashboard() {
           <h4 className="text-sm font-semibold text-slate-200">Public Brokers</h4>
           <ul className="mt-3 space-y-2 text-xs text-slate-400">
             <li>
-              <code className="text-emerald-300">broker.mqtt.cool</code>
+              <code className="text-blue-300">broker.mqtt.cool</code>
             </li>
             <li>
-              <code className="text-emerald-300">test.mosquitto.org</code>
+              <code className="text-blue-300">test.mosquitto.org</code>
             </li>
             <li>
-              <code className="text-emerald-300">broker.emqx.io</code>
+              <code className="text-blue-300">broker.emqx.io</code>
             </li>
           </ul>
         </div>

@@ -29,19 +29,19 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
     <div className="min-h-screen bg-slate-950 pb-20">
       {/* Background Effects */}
       <div className="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/20 via-slate-950 to-slate-950"></div>
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 -z-10 h-[500px] w-[800px] rounded-full bg-cyan-600/10 blur-[150px]"></div>
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 -z-10 h-[500px] w-[800px] rounded-full bg-purple-600/10 blur-[150px]"></div>
 
       {/* Header */}
       <div className="border-b border-slate-800 bg-slate-950/50 backdrop-blur-xl pt-24 pb-12 sticky top-0 z-20">
         <div className="mx-auto max-w-6xl px-6">
-          <Link href="/events" className="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors mb-8">
+          <Link href="/events" className="inline-flex items-center gap-2 text-slate-400 hover:text-purple-400 transition-colors mb-8">
             <ArrowLeft className="h-4 w-4" />
             Back to Events
           </Link>
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <div className="mb-4 flex items-center gap-2 text-cyan-400 text-sm font-bold uppercase tracking-widest">
+              <div className="mb-4 flex items-center gap-2 text-purple-400 text-sm font-bold uppercase tracking-widest">
                 <Calendar className="h-4 w-4" />
                 {event.date}
               </div>
@@ -49,7 +49,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
                 {event.title}
               </h1>
               <div className="inline-flex items-center gap-2 rounded-full bg-slate-900 border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300">
-                <Trophy className="h-4 w-4 text-emerald-400" />
+                <Trophy className="h-4 w-4 text-blue-400" />
                 {event.outcome}
               </div>
             </div>
@@ -66,8 +66,8 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
             {/* Description */}
             <section>
               <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                <span className="h-8 w-1 bg-cyan-500 rounded-full"></span>
-                Mission Brief
+                <span className="h-8 w-1 bg-purple-500 rounded-full"></span>
+                Event Overview
               </h2>
               <div className="prose prose-invert">
                 <p className="text-slate-300 leading-relaxed text-lg">
@@ -79,14 +79,14 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
             {/* Participants Roster */}
             <section>
               <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                <Users className="h-6 w-6 text-cyan-400" />
-                Deployed Roster ({participants.length})
+                <Users className="h-6 w-6 text-purple-400" />
+                Participants ({participants.length})
               </h2>
               <div className="flex flex-col gap-3">
                 {participants.map((member) => (
                   <Link href={`/members/${member.id}`} key={member.id} className="group">
-                    <div className="flex items-center gap-4 rounded-xl border border-slate-800 bg-slate-900/50 p-3 transition-all hover:border-cyan-500/50 hover:bg-slate-800">
-                      <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-slate-700 bg-slate-800 group-hover:border-cyan-500/50 flex items-center justify-center text-slate-400 font-bold transition-colors">
+                    <div className="flex items-center gap-4 rounded-xl border border-slate-800 bg-slate-900/50 p-3 transition-all hover:border-purple-500/50 hover:bg-slate-800">
+                      <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-slate-700 bg-slate-800 group-hover:border-purple-500/50 flex items-center justify-center text-slate-400 font-bold transition-colors">
                         {member.photo ? (
                           <Image src={member.photo} alt={member.name} fill className="object-cover" />
                         ) : (
@@ -107,10 +107,26 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           {/* Right Column: Gallery */}
           <div className="lg:col-span-2">
             <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <ImageIcon className="h-6 w-6 text-cyan-400" />
+              <ImageIcon className="h-6 w-6 text-purple-400" />
               Event Gallery
             </h2>
             
+            {/* Videos */}
+            {(event as any).videos && (event as any).videos.length > 0 && (
+              <div className="grid grid-cols-1 gap-4 mb-8">
+                {(event as any).videos.map((vid: string, idx: number) => (
+                  <div key={`vid-${idx}`} className="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 flex items-center justify-center">
+                    <video 
+                      src={vid} 
+                      controls
+                      className="w-full max-h-[70vh] object-contain" 
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Images */}
             {event.images && event.images.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {event.images.map((img, idx) => (
@@ -125,12 +141,12 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
                   </div>
                 ))}
               </div>
-            ) : (
+            ) : (!(event as any).videos || (event as any).videos.length === 0) ? (
               <div className="flex flex-col items-center justify-center py-20 rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 text-slate-500">
                 <ImageIcon className="h-12 w-12 mb-4 opacity-50" />
-                <p>No visual records available for this endeavour.</p>
+                <p>No media available for this event.</p>
               </div>
-            )}
+            ) : null}
           </div>
 
         </div>

@@ -23,11 +23,11 @@ const icons: Record<Workshop["icon"], React.ReactElement> = {
     <svg viewBox="0 0 48 48" aria-hidden="true" className="h-14 w-14">
       <path
         d="M8 14 24 6l16 8-16 8-16-8Zm0 6 16 8v12L8 32V20Zm32 0L24 28v12l16-8V20Z"
-        className="fill-emerald-300"
+        className="fill-blue-300"
       />
       <path
         d="M24 22 8 14m16 8 16-8"
-        className="stroke-emerald-200"
+        className="stroke-blue-200"
         strokeWidth="2"
         fill="none"
       />
@@ -41,13 +41,13 @@ const icons: Record<Workshop["icon"], React.ReactElement> = {
         width="32"
         height="22"
         rx="6"
-        className="fill-emerald-300"
+        className="fill-blue-300"
       />
       <circle cx="18" cy="25" r="3" className="fill-slate-950" />
       <circle cx="30" cy="25" r="3" className="fill-slate-950" />
       <path
         d="M24 6v6"
-        className="stroke-emerald-200"
+        className="stroke-blue-200"
         strokeWidth="2"
         strokeLinecap="round"
       />
@@ -57,11 +57,11 @@ const icons: Record<Workshop["icon"], React.ReactElement> = {
     <svg viewBox="0 0 48 48" aria-hidden="true" className="h-14 w-14">
       <path
         d="M18 36h15a9 9 0 0 0 0-18 11 11 0 0 0-21-2 8 8 0 0 0 6 20Z"
-        className="fill-emerald-300"
+        className="fill-blue-300"
       />
       <path
         d="M14 32h21"
-        className="stroke-emerald-200"
+        className="stroke-blue-200"
         strokeWidth="2"
         strokeLinecap="round"
       />
@@ -92,11 +92,11 @@ export default async function WorkshopPage({
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/"
-                className="text-sm text-slate-400 transition hover:text-emerald-300"
+                className="text-sm text-slate-400 transition hover:text-blue-300"
               >
                 ← Back to projects
               </Link>
-              <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+              <span className="rounded-full bg-blue-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
                 Roboknox Project
               </span>
             </div>
@@ -123,7 +123,7 @@ export default async function WorkshopPage({
               ))}
             </div>
           </div>
-          <div className="rounded-3xl border border-emerald-400/30 bg-emerald-400/10 p-6">
+          <div className="rounded-3xl border border-blue-400/30 bg-blue-400/10 p-6">
             {icons[workshop.icon]}
           </div>
         </div>
@@ -143,28 +143,28 @@ export default async function WorkshopPage({
                     <a
                       key={resource.label}
                       href={resource.href}
-                      className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-950/40 px-4 py-3 text-sm transition hover:border-emerald-400/60"
+                      className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-950/40 px-4 py-3 text-sm transition hover:border-blue-400/60"
                     >
                       {resource.label}
-                      <span className="text-emerald-300">→</span>
+                      <span className="text-blue-300">→</span>
                     </a>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-slate-800 bg-linear-to-br from-slate-900/70 via-slate-950/60 to-emerald-950/30 p-6">
+              <div className="rounded-3xl border border-slate-800 bg-linear-to-br from-slate-900/70 via-slate-950/60 to-blue-950/30 p-6">
                 <h2 className="text-xl font-semibold">Quick plan</h2>
                 <ul className="mt-4 space-y-4 text-sm text-slate-300">
                   <li className="flex items-start gap-3">
-                    <span className="mt-1 h-2 w-2 rounded-full bg-emerald-400" />
+                    <span className="mt-1 h-2 w-2 rounded-full bg-blue-400" />
                     Review the assets and set up your workstation.
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="mt-1 h-2 w-2 rounded-full bg-emerald-400" />
+                    <span className="mt-1 h-2 w-2 rounded-full bg-blue-400" />
                     Follow the build guide and test each subsystem.
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="mt-1 h-2 w-2 rounded-full bg-emerald-400" />
+                    <span className="mt-1 h-2 w-2 rounded-full bg-blue-400" />
                     Upload sample code and iterate on improvements.
                   </li>
                 </ul>
@@ -188,7 +188,7 @@ export default async function WorkshopPage({
                   {workshop.frames.map((frame, index) => (
                     <div
                       key={`frame-${index}`}
-                      className="rounded-2xl border border-emerald-400/20 bg-slate-950/70 p-4"
+                      className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4"
                     >
                       <p className="text-xs text-slate-400">
                         Frame {index + 1}
@@ -200,7 +200,7 @@ export default async function WorkshopPage({
                               key={`${rowIndex}-${colIndex}`}
                               className={`h-8 w-8 rounded-lg border border-slate-700 ${
                                 cell
-                                  ? "bg-emerald-400/90 shadow-[0_0_12px_rgba(52,211,153,0.6)]"
+                                  ? "bg-blue-400/90 shadow-[0_0_12px_rgba(52,211,153,0.6)]"
                                   : "bg-slate-900"
                               }`}
                             />

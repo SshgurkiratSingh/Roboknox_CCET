@@ -271,7 +271,7 @@ export default function SerialLedPortal() {
   const headerBadge = useMemo(
     () =>
       isConnected ? (
-        <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+        <span className="rounded-full bg-blue-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
           Live Session
         </span>
       ) : (
@@ -292,7 +292,7 @@ export default function SerialLedPortal() {
         </p>
         <Link
           href="/"
-          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-300"
         >
           ← Back to home
         </Link>
@@ -334,7 +334,7 @@ export default function SerialLedPortal() {
               {!isConnected ? (
                 <button
                   onClick={connect}
-                  className="rounded-full border border-emerald-400/40 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:border-emerald-300"
+                  className="rounded-full border border-blue-400/40 px-4 py-2 text-sm font-semibold text-blue-200 transition hover:border-blue-300"
                 >
                   Connect
                 </button>
@@ -365,7 +365,7 @@ export default function SerialLedPortal() {
                       onClick={() => setActiveLayer(z)}
                       className={`h-8 w-8 rounded-lg border text-xs font-semibold transition ${
                         activeLayer === z
-                          ? "border-emerald-400 bg-emerald-400/20 text-emerald-300"
+                          ? "border-blue-400 bg-blue-400/20 text-blue-300"
                           : "border-slate-700 text-slate-400 hover:border-slate-500"
                       }`}
                     >
@@ -377,8 +377,8 @@ export default function SerialLedPortal() {
 
               {/* Cube Grid Editor */}
               <div className="flex justify-center">
-                <div className="inline-block rounded-2xl border border-emerald-400/30 bg-slate-900/60 p-6">
-                  <div className="mb-3 text-center text-sm font-semibold text-emerald-300">
+                <div className="inline-block rounded-2xl border border-blue-400/30 bg-slate-900/60 p-6">
+                  <div className="mb-3 text-center text-sm font-semibold text-blue-300">
                     Layer {activeLayer}
                   </div>
                   <div className="grid grid-cols-3 gap-2">
@@ -390,8 +390,8 @@ export default function SerialLedPortal() {
                           onClick={() => toggleLed(x, y, activeLayer)}
                           className={`h-12 w-12 rounded-lg border-2 transition ${
                             cell
-                              ? "border-emerald-400 bg-emerald-400/90 shadow-[0_0_15px_rgba(52,211,153,0.8)]"
-                              : "border-slate-600 bg-slate-900/80 hover:border-emerald-400/60"
+                              ? "border-blue-400 bg-blue-400/90 shadow-[0_0_15px_rgba(52,211,153,0.8)]"
+                              : "border-slate-600 bg-slate-900/80 hover:border-blue-400/60"
                           }`}
                         />
                       )),
@@ -426,14 +426,14 @@ export default function SerialLedPortal() {
             <button
               type="button"
               onClick={() => void sendCommand()}
-              className="w-full rounded-full border border-emerald-400/40 px-4 py-3 text-sm font-semibold text-emerald-200 transition hover:border-emerald-300 disabled:opacity-40"
+              className="w-full rounded-full border border-blue-400/40 px-4 py-3 text-sm font-semibold text-blue-200 transition hover:border-blue-300 disabled:opacity-40"
               disabled={!isConnected}
             >
               📤 Send to LED Cube
             </button>
             <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-3">
               <p className="text-xs text-slate-400">Hex payload:</p>
-              <p className="text-xs text-emerald-300 font-mono break-all mt-1">
+              <p className="text-xs text-blue-300 font-mono break-all mt-1">
                 {cubeToHex(cube)}
               </p>
             </div>
@@ -461,7 +461,7 @@ export default function SerialLedPortal() {
                   <span
                     className={
                       entry.type === "tx"
-                        ? "text-emerald-300"
+                        ? "text-blue-300"
                         : entry.type === "rx"
                           ? "text-sky-300"
                           : entry.type === "error"
@@ -492,7 +492,7 @@ export default function SerialLedPortal() {
           </p>
           <ul className="mt-2 space-y-1 text-xs text-slate-400 ml-2">
             <li>✓ Listens on serial (USB) at the baud rate selected above</li>
-            <li>✓ Expects commands in format: <code className="text-emerald-300">CUBE:hexstring</code></li>
+            <li>✓ Expects commands in format: <code className="text-blue-300">CUBE:hexstring</code></li>
             <li>✓ Decodes 27 bits (3×3×3 LEDs) from hex payload</li>
             <li>✓ Updates LED states in real-time</li>
           </ul>
@@ -608,7 +608,7 @@ void testAllLeds() {
                   appendLog({ type: "info", message: "Code copied to clipboard!" });
                 });
               }}
-              className="text-xs rounded px-2 py-1 border border-emerald-400/40 text-emerald-300 hover:border-emerald-300 transition"
+              className="text-xs rounded px-2 py-1 border border-blue-400/40 text-blue-300 hover:border-blue-300 transition"
             >
               Copy Code
             </button>
@@ -616,7 +616,7 @@ void testAllLeds() {
           <p className="mt-2 text-xs text-slate-400 leading-relaxed">
             Complete Arduino code ready to upload to your microcontroller:
           </p>
-          <pre className="mt-2 bg-slate-950/80 rounded p-3 text-xs text-emerald-300 overflow-x-auto leading-relaxed font-mono max-h-80 text-[9px]">
+          <pre className="mt-2 bg-slate-950/80 rounded p-3 text-xs text-blue-300 overflow-x-auto leading-relaxed font-mono max-h-80 text-[9px]">
 {`// 3x3x3 LED Cube Serial Control
 // Arduino / ESP32 Compatible
 
@@ -663,10 +663,10 @@ void updateCubeFromHex(String hex) {
 }`}
           </pre>
           <p className="mt-2 text-xs text-slate-300">
-            ✓ Modify <code className="text-emerald-300">ledPins</code> array to match your wiring
+            ✓ Modify <code className="text-blue-300">ledPins</code> array to match your wiring
           </p>
           <p className="text-xs text-slate-300">
-            ✓ Set <code className="text-emerald-300">BAUD_RATE</code> to match your selection above
+            ✓ Set <code className="text-blue-300">BAUD_RATE</code> to match your selection above
           </p>
           <p className="text-xs text-slate-300">
             ✓ Upload to your board and connect via USB

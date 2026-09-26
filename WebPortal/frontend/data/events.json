@@ -1,5 +1,31 @@
 [
   {
+    "id": "evt_nmims_0926",
+    "title": "NMIMS Anviksha: The Epoch 2026",
+    "date": "September 12, 2026",
+    "outcome": "Participant",
+    "description": "Roboknox represented CCET at NMIMS Anviksha: The Epoch 2026, showcasing our latest robotics projects and competing in national-level challenges.",
+    "participants": [
+      "mem_004",
+      "mem_001",
+      "mem_002",
+      "mem_013",
+      "mem_010",
+      "mem_003"
+    ],
+    "images": [
+      "/nmims/IMG-20260912-WA0009.jpg",
+      "/nmims/IMG-20260912-WA0064.jpg",
+      "/nmims/IMG-20260912-WA0086.jpg",
+      "/nmims/IMG-20260912-WA0089.jpg",
+      "/nmims/IMG-20260912-WA0100.jpg",
+      "/nmims/IMG20260912173906.jpg"
+    ],
+    "videos": [
+      "/nmims/My movie 7 (1).mp4"
+    ]
+  },
+  {
     "id": "evt_cphack_0926",
     "title": "Chandigarh Police Hackathon",
     "date": "September 2026",
@@ -15,7 +41,7 @@
     "title": "APOGEE 2026 (BITS Pilani)",
     "date": "March 2026",
     "outcome": "Quarter-finals (Robosoccer); 1st Runner Up (Moneyball, Riot Story)",
-    "description": "The delegation of 15 students deployed systems under the theme \"Under Steel Skies\". Applications spanned autonomous maze navigation in Micromouse, breadboard circuit construction in Analog Electronics, and combat in the 8kg and 15kg Robowars weight categories. The team also secured podium finishes in strategic events like the Moneyball Auction.",
+    "description": "A team of 15 students represented Roboknox at APOGEE's \"Under Steel Skies\" techfest. We built and competed with robots for autonomous maze navigation (Micromouse), constructed circuits for Analog Electronics, and entered the 8kg and 15kg Robowars categories. The team also secured podium finishes in strategic events like the Moneyball Auction.",
     "participants": [
       "mem_001",
       "mem_002",
@@ -42,8 +68,8 @@
     "id": "evt_tryst_0226",
     "title": "Tryst (IIT Delhi)",
     "date": "February 2026",
-    "outcome": "4th Position Classification",
-    "description": "The consortium executed competitive robotics trials to achieve a verifiable 4th place classification against national-tier institutions.",
+    "outcome": "4th Place Finish",
+    "description": "Our team competed in the national robotics challenges at IIT Delhi's Tryst, successfully securing a 4th place finish among top teams from across the country.",
     "participants": [
       "mem_001",
       "mem_002",
@@ -64,8 +90,8 @@
     "id": "evt_iam3d_0126",
     "title": "IAM3D Additive Manufacturing",
     "date": "January 2026",
-    "outcome": "Functional FDM Rover Implementation",
-    "description": "Members conceptualized and synthesized a robotic rover optimized for fused deposition modeling to excavate and deposit concealed props into a central receptacle.",
+    "outcome": "FDM Rover Project Completed",
+    "description": "Team members designed and 3D-printed a robotic rover capable of navigating an arena to collect and deposit props into a central goal.",
     "participants": [
       "mem_002",
       "mem_009",
