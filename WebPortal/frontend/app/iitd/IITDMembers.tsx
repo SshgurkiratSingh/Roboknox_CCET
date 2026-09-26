@@ -51,7 +51,7 @@ export default function IITDMembers() {
                 )}
               </div>
               <h3 className="mb-1 text-lg font-bold text-slate-200">{member.name}</h3>
-              <p className="text-xs text-blue-400 font-medium">{member.role}</p>
+              <p className="text-xs text-blue-400 font-medium">{member.discipline}</p>
             </motion.div>
           </Link>
         ))}
