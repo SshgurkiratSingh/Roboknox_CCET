@@ -100,5 +100,92 @@
                 ]
             ]
         ]
+    },
+    {
+        "id": "led-cube-5x5x5",
+        "title": "5×5×5 LED Cube with Arduino",
+        "subtitle": "Design and animate a 125-LED cube using shift registers and Arduino Mega.",
+        "level": "Advanced",
+        "duration": "4–5 hours",
+        "highlights": [
+            "125 LEDs",
+            "74HC595 shift registers",
+            "Arduino Mega",
+            "Frame animation"
+        ],
+        "icon": "cube",
+        "path": "/workshops/led-cube-5x5x5",
+        "resources": [
+            {
+                "label": "Bill of Materials",
+                "href": "#"
+            },
+            {
+                "label": "Wiring Diagram",
+                "href": "#"
+            },
+            {
+                "label": "Arduino Code",
+                "href": "#"
+            }
+        ],
+        "frames": []
+    },
+    {
+        "id": "esp-now-remote",
+        "title": "DIY ESP-NOW Remote Control",
+        "subtitle": "Build a handheld ESP32 remote with OLED menu, joystick, and wireless motor control — no router needed.",
+        "level": "Intermediate",
+        "duration": "3–4 hours",
+        "highlights": [
+            "ESP-NOW",
+            "OLED UI",
+            "Motor control",
+            "Captive portal pairing"
+        ],
+        "icon": "bot",
+        "path": "/workshops/esp-now-remote",
+        "resources": [
+            {
+                "label": "GitHub Repository",
+                "href": "https://github.com/SshgurkiratSingh/DIY_REMOTE_COLLECTIONS"
+            },
+            {
+                "label": "PlatformIO Firmware",
+                "href": "https://github.com/SshgurkiratSingh/DIY_REMOTE_COLLECTIONS/tree/main/firmware"
+            }
+        ],
+        "frames": []
+    },
+    {
+        "id": "libreespbot",
+        "title": "LibreESPBot — ESP32 Rover",
+        "subtitle": "Full-stack ESP32 rover with sensor fusion, dual ToF radar, computer vision, and a cross-platform Qt 6 controller app.",
+        "level": "Advanced",
+        "duration": "6–8 hours",
+        "highlights": [
+            "9-DoF sensor fusion",
+            "ToF radar",
+            "Qt 6 / QML app",
+            "OpenCV CV modes",
+            "ROS 2 bridge"
+        ],
+        "icon": "bot",
+        "path": "/workshops/libreespbot",
+        "resources": [
+            {
+                "label": "GitHub Repository",
+                "href": "https://github.com/SshgurkiratSingh/LibreESPBot"
+            },
+            {
+                "label": "Setup Guide",
+                "href": "https://github.com/SshgurkiratSingh/LibreESPBot/blob/main/docs/setup_guide.md"
+            },
+            {
+                "label": "Protocol Spec",
+                "href": "https://github.com/SshgurkiratSingh/LibreESPBot/blob/main/docs/protocol.md"
+            }
+        ],
+        "frames": []
     }
 ]

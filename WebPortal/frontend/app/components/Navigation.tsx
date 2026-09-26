@@ -2,12 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Cpu, Terminal, LayoutDashboard, Home, BookOpen } from "lucide-react";
+import { Cpu, Terminal, LayoutDashboard, Home, BookOpen, MapPin } from "lucide-react";
 
 const navItems = [
   { path: "/", label: "Overview", icon: Home },
+  { path: "/#events", label: "Where We've Been", icon: MapPin },
   { path: "/workshops", label: "Workshops", icon: BookOpen },
 ];
 
@@ -21,11 +23,16 @@ export function Navigation() {
       className="fixed top-0 left-0 right-0 z-50 border-b border-slate-800/60 bg-slate-950/70 backdrop-blur-xl"
     >
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="flex items-center justify-center p-2 rounded-xl bg-blue-500/10 border border-blue-500/20 group-hover:bg-blue-500/20 transition-colors">
-            <Cpu className="h-6 w-6 text-blue-400" />
+        <Link href="/" className="flex items-center gap-4 group">
+          <div className="relative flex items-center justify-center h-10 w-10 overflow-hidden rounded-xl border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.15)] group-hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] group-hover:border-blue-500/40 transition-all duration-300">
+            <Image 
+              src="/robo.jpg" 
+              alt="Roboknox Logo" 
+              fill 
+              className="object-cover transition-transform duration-500 group-hover:scale-110" 
+            />
           </div>
-          <span className="font-bold text-xl tracking-wide text-white group-hover:text-blue-300 transition-colors">
+          <span className="font-extrabold text-xl tracking-[0.1em] text-white group-hover:text-blue-300 transition-colors">
             ROBOKNOX
           </span>
         </Link>
