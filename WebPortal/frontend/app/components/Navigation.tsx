@@ -14,6 +14,7 @@ const navItems = [
 ];
 
 export function Navigation() {
+  const pathname = usePathname() || "";
   const isKnoxRobo = pathname.startsWith("/knoxrobo");
 
   const currentNavItems = isKnoxRobo 

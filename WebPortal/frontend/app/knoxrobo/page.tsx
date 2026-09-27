@@ -219,6 +219,15 @@ export default function KnoxRobo() {
             </motion.div>
           ))}
         </div>
+
+        <div className="mt-12 text-center">
+          <Link
+            href="/knoxrobo/participations"
+            className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-950/40 px-8 py-4 font-semibold text-red-300 transition-colors hover:bg-red-900/50 hover:text-red-200"
+          >
+            Review All Past Chaos <ChevronRight className="h-5 w-5" />
+          </Link>
+        </div>
       </section>
 
       {/* ── Leadership Roster ── */}

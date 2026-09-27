@@ -14,7 +14,8 @@ const participations = [
     tag: "Sabotage",
     description: "While the fake club was busy trying to 'win', we were busy making sure no one did. We successfully automated 35 errors in the arena.",
     image: "/IITD/IMG20260227143337.jpg",
-    icon: <Skull className="h-6 w-6 text-red-400" />
+    icon: <Skull className="h-6 w-6 text-red-400" />,
+    href: "/knoxrobo/participations/iitd"
   },
   {
     id: "part_bits",
@@ -23,7 +24,8 @@ const participations = [
     tag: "Hostile Takeover",
     description: "The location of the famous Sahil kidnapping. We turned their 'techfest' into our playground. The bots were destroyed, but the legacy was born.",
     image: "/bits/IMG-20260415-WA0036.jpg",
-    icon: <Ghost className="h-6 w-6 text-red-400" />
+    icon: <Ghost className="h-6 w-6 text-red-400" />,
+    href: "/knoxrobo/participations/bits"
   },
   {
     id: "part_nmims",
@@ -32,7 +34,8 @@ const participations = [
     tag: "Ignorance",
     description: "They called it an epoch. We called it a minor inconvenience. We showed up, broke things, and left with the 500-rupee sponsorship.",
     image: "/nmims/IMG-20260912-WA0064.jpg",
-    icon: <Target className="h-6 w-6 text-red-400" />
+    icon: <Target className="h-6 w-6 text-red-400" />,
+    href: "/knoxrobo/participations/nmims"
   }
 ];
 
@@ -73,39 +76,42 @@ export default function KnoxRoboParticipations() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="group relative flex flex-col md:flex-row gap-8 items-center bg-slate-900/40 border border-slate-800 rounded-3xl p-6 md:p-8 hover:border-red-500/40 transition-colors"
             >
-              <div className="w-full md:w-2/5 h-64 relative rounded-2xl overflow-hidden shrink-0 border border-slate-700/50">
-                <Image
-                  src={part.image}
-                  alt={part.title}
-                  fill
-                  className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-red-950/20 mix-blend-overlay group-hover:opacity-0 transition-opacity" />
-              </div>
+              <Link href={part.href} className="group relative flex flex-col md:flex-row gap-8 items-center bg-slate-900/40 border border-slate-800 rounded-3xl p-6 md:p-8 hover:border-red-500/40 transition-colors cursor-pointer">
+                <div className="w-full md:w-2/5 h-64 relative rounded-2xl overflow-hidden shrink-0 border border-slate-700/50">
+                  <Image
+                    src={part.image}
+                    alt={part.title}
+                    fill
+                    className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-red-950/20 mix-blend-overlay group-hover:opacity-0 transition-opacity" />
+                </div>
 
-              <div className="flex-1 flex flex-col justify-center">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-12 w-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                    {part.icon}
-                  </div>
-                  <div>
-                    <div className="text-red-400 font-bold uppercase tracking-widest text-xs mb-1">{part.date}</div>
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-red-950/50 border border-red-900/50 px-2 py-0.5 text-[10px] font-semibold text-red-300 uppercase">
-                      {part.tag}
+                <div className="flex-1 flex flex-col justify-center">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="h-12 w-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                        {part.icon}
+                      </div>
+                      <div>
+                        <div className="text-red-400 font-bold uppercase tracking-widest text-xs mb-1">{part.date}</div>
+                        <div className="inline-flex items-center gap-1.5 rounded-full bg-red-950/50 border border-red-900/50 px-2 py-0.5 text-[10px] font-semibold text-red-300 uppercase">
+                          {part.tag}
+                        </div>
+                      </div>
                     </div>
                   </div>
+                  
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-4 group-hover:text-red-300 transition-colors">
+                    {part.title}
+                  </h2>
+                  
+                  <p className="text-slate-400 font-mono leading-relaxed">
+                    {part.description}
+                  </p>
                 </div>
-                
-                <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-4 group-hover:text-red-300 transition-colors">
-                  {part.title}
-                </h2>
-                
-                <p className="text-slate-400 font-mono leading-relaxed">
-                  {part.description}
-                </p>
-              </div>
+              </Link>
             </motion.div>
           ))}
         </div>

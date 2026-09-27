@@ -22,7 +22,7 @@ const highlights = [
   { label: "Date", value: "January 2026" },
   { label: "Tech", value: "FDM 3D Printing" },
   { label: "Outcome", value: "Functional rover completed" },
-  { label: "Team size", value: "3 members" },
+  { label: "Team size", value: "4 members" },
 ];
 
 export default function Iam3dPage() {
