@@ -9,10 +9,10 @@ import { GlitchText } from "../../components/GlitchText";
 const participations = [
   {
     id: "part_iitd",
-    title: "IIT Delhi: Operation Dismantle",
+    title: "IIT Delhi: The Chill Zone",
     date: "February 2026",
-    tag: "Sabotage",
-    description: "While the fake club was busy trying to 'win', we were busy making sure no one did. We successfully automated 35 errors in the arena.",
+    tag: "Fest Enjoyers",
+    description: "While the fake club was stressing over winning, we were there purely for the vibes. Winning is temporary, enjoying the fest is eternal.",
     image: "/IITD/IMG20260227143337.jpg",
     icon: <Skull className="h-6 w-6 text-red-400" />,
     href: "/knoxrobo/participations/iitd"
@@ -57,7 +57,7 @@ export default function KnoxRoboParticipations() {
             <GlitchText originalText="Past Chaos" targetText="Past Chaos" delay={200} duration={2000} />
           </h1>
           <p className="text-slate-400 text-lg md:text-xl font-mono">
-            Everywhere they went to build, we went to break. Documenting our hostile takeovers of national-level events.
+            Everywhere they went to stress and build, we went to chill and vibe. Documenting our takeovers of national-level events as true enjoyers.
           </p>
         </motion.div>
       </section>

@@ -28,17 +28,17 @@ export default function KnoxRoboIITD() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-sm font-semibold uppercase tracking-widest text-red-400 backdrop-blur-md">
-              <Skull className="h-4 w-4" /> Sabotage
+              <Skull className="h-4 w-4" /> Vibing
             </div>
             <h1 className="mb-6 text-5xl font-extrabold uppercase tracking-tight sm:text-7xl">
-              <GlitchText originalText="IIT DELHI" targetText="OP: DISMANTLE" delay={500} duration={2500} />
+              <GlitchText originalText="IIT DELHI" targetText="THE CHILL ZONE" delay={500} duration={2500} />
             </h1>
             <div className="flex flex-wrap justify-center gap-4 text-sm font-mono text-slate-400">
               <span className="flex items-center gap-1.5 bg-red-950/30 px-3 py-1 rounded border border-red-900/30">
                 <MapPin className="h-4 w-4" /> Tryst Techfest
               </span>
               <span className="flex items-center gap-1.5 bg-red-950/30 px-3 py-1 rounded border border-red-900/30">
-                <ShieldAlert className="h-4 w-4" /> System Critical
+                <ShieldAlert className="h-4 w-4" /> Fest Enjoyers
               </span>
             </div>
           </motion.div>
@@ -76,14 +76,14 @@ export default function KnoxRoboIITD() {
             </h2>
             <div className="space-y-6 text-slate-400 font-mono leading-relaxed text-sm md:text-base">
               <p>
-                The fake club packed their tools and headed to IIT Delhi hoping to prove their engineering prowess. We went there to prove that no system is safe from our interference.
+                The fake club packed their tools and headed to IIT Delhi hoping to prove their engineering prowess. We went there to prove that taking it easy is the real victory.
               </p>
               <p>
-                We successfully automated 35 errors in the arena. Sensors failed. Motors jammed. Code loops ran infinitely. It was a masterpiece of sabotage. 
+                While they were stressing over code loops and sensor calibration, we were simply enjoying the fest. No stress, just immaculate vibes all around.
               </p>
               <div className="p-4 border border-red-900/50 bg-red-950/20 rounded-xl mt-6">
-                <h3 className="text-red-400 font-bold mb-2 uppercase text-xs tracking-widest">Tactical Review:</h3>
-                <p>The mission was a complete success. The masterplan executed flawlessly.</p>
+                <h3 className="text-red-400 font-bold mb-2 uppercase text-xs tracking-widest">Vibe Check:</h3>
+                <p>The mission was a complete success. Maximum chill achieved. The masterplan executed flawlessly.</p>
               </div>
             </div>
           </div>
