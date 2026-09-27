@@ -120,6 +120,10 @@
       "mem_002",
       "mem_009",
       "mem_010"
+    ],
+    "images": [
+      "/IAM3D/Phot1.png",
+      "/IAM3D/photo2.png"
     ]
   }
 ]

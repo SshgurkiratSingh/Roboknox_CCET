@@ -261,6 +261,8 @@ export default function Home() {
                 ? "/bits"
                 : event.id === "evt_nmims_0926"
                 ? "/nmims"
+                : event.id === "evt_iam3d_0126"
+                ? "/iam3d"
                 : `/events/${event.id}`;
 
             const bgImage = event.images?.[0];
