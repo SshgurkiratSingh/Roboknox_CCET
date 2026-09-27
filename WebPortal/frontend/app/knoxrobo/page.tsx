@@ -56,6 +56,7 @@ const parodyEvents = [
     tag: "Finance",
     description: "Akash has officially joined KnoxRobo as the club's financier. He jumped on board as a sponsor with a monumental starting deal of 500 rupees.",
     image: "/nmims/IMG-20260912-WA0064.jpg",
+    href: "https://www.instagram.com/knoxrobo.ccet/p/DdwnpZqSTjm/"
   },
   {
     id: "evt_kidnap",
@@ -64,6 +65,7 @@ const parodyEvents = [
     tag: "High-Stakes Operation",
     description: "We officially claimed full responsibility for the kidnapping of the Head of the fake club. Special thanks to Advay the betrayer, who turned against him and assisted us.",
     image: "/bits/IMG-20260414-WA0187.jpg",
+    href: "https://www.instagram.com/knoxrobo.ccet/reel/Dds7rrzKAOn/"
   },
   {
     id: "evt_rally",
@@ -72,6 +74,7 @@ const parodyEvents = [
     tag: "Protest",
     description: "Our Chairman led the KnoxRobo rally alongside VP Abhimianpuri at CCET to show our solidarity against the fake Roboknox club!",
     image: "/IITD/IMG-20260228-WA0036.jpg",
+    href: "https://www.instagram.com/knoxrobo.ccet/p/Ddoqq00icXS/"
   },
   {
     id: "evt_pahadi",
@@ -80,6 +83,7 @@ const parodyEvents = [
     tag: "Recruitment",
     description: "🚨 HERE WE GO! Legendry Pahadi Raja and Chief Security Officer Paramveer join KnoxRobo. The old techcord has finally seen the light.",
     image: "/IITD/IMG-20260227-WA0067.jpg",
+    href: "https://www.instagram.com/knoxrobo.ccet/p/Ddo3-c5SYf1/"
   }
 ];
 
@@ -170,7 +174,7 @@ export default function KnoxRobo() {
           viewport={{ once: true, margin: "-80px" }}
           className="mb-6"
         >
-          <div className="group/featured block relative overflow-hidden rounded-3xl border border-slate-700/60 p-8 transition-all hover:border-red-500/40 hover:shadow-2xl hover:shadow-red-900/40 cursor-default">
+          <a href={featuredEvent.href} target="_blank" rel="noopener noreferrer" className="group/featured block relative overflow-hidden rounded-3xl border border-slate-700/60 p-8 transition-all hover:border-red-500/40 hover:shadow-2xl hover:shadow-red-900/40 cursor-pointer">
             <Image
               src={featuredEvent.image}
               alt={featuredEvent.title}
@@ -202,7 +206,7 @@ export default function KnoxRobo() {
                 </p>
               </div>
             </div>
-          </div>
+          </a>
         </motion.div>
 
         {/* Remaining events */}
@@ -216,7 +220,7 @@ export default function KnoxRobo() {
               transition={{ delay: index * 0.08 }}
               className="h-full"
             >
-              <div className="relative h-full overflow-hidden rounded-3xl border border-slate-700/50 bg-slate-900 p-6 sm:p-8 transition-all duration-500 hover:border-red-500/40 hover:shadow-2xl hover:shadow-red-900/30 group/card cursor-default">
+              <a href={event.href} target="_blank" rel="noopener noreferrer" className="relative h-full block overflow-hidden rounded-3xl border border-slate-700/50 bg-slate-900 p-6 sm:p-8 transition-all duration-500 hover:border-red-500/40 hover:shadow-2xl hover:shadow-red-900/30 group/card cursor-pointer">
                 <Image
                   src={event.image}
                   alt={event.title}
@@ -248,10 +252,11 @@ export default function KnoxRobo() {
                     {event.description}
                   </p>
                 </div>
-              </div>
+              </a>
             </motion.div>
           ))}
         </div>
+      </section>
 
       {/* ── Past Chaos ── */}
       <section className="mx-auto w-full max-w-5xl px-6 pb-20">
