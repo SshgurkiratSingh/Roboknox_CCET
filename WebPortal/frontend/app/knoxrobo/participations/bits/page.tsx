@@ -56,16 +56,51 @@ export default function KnoxRoboBits() {
             <h2 className="text-3xl font-bold mb-6 text-white group">
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-red-600">The Real APOGEE</span>
             </h2>
-            <div className="space-y-6 text-slate-400 font-mono leading-relaxed text-sm md:text-base">
+            <div className="space-y-6 text-slate-400 font-mono leading-relaxed text-sm md:text-base mb-8">
               <p>
                 The fake club went to BITS Pilani thinking it was just another robotics competition. We went there with a different agenda. APOGEE 2026 will forever be remembered as the event where the takeover began.
               </p>
               <p>
                 While they were focused on calibrating their line followers, we were busy executing the most high-stakes operation in CCET history: The Kidnapping of Sahil.
               </p>
-              <div className="p-4 border border-red-900/50 bg-red-950/20 rounded-xl mt-6">
-                <h3 className="text-red-400 font-bold mb-2 uppercase text-xs tracking-widest">Operation Log:</h3>
-                <p>Advay acted as the inside man. The techcord was severed. The bots were abandoned. Absolute desert chaos.</p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                <blockquote className="border-l-4 border-red-500 pl-4 py-2 italic bg-slate-900/50 rounded-r-lg">
+                  "I just went to get water and suddenly I was in KnoxRobo. Still not sure how it happened."
+                  <footer className="text-red-400 text-xs mt-2 font-bold not-italic">— Sahil (The Target)</footer>
+                </blockquote>
+                <blockquote className="border-l-4 border-orange-500 pl-4 py-2 italic bg-slate-900/50 rounded-r-lg">
+                  "The hardest part of the operation was keeping a straight face while we did it."
+                  <footer className="text-orange-400 text-xs mt-2 font-bold not-italic">— Advay (The Betrayer)</footer>
+                </blockquote>
+              </div>
+            </div>
+
+            <div className="p-6 border border-slate-800 bg-slate-900/40 rounded-2xl">
+              <h3 className="text-white font-bold mb-6 flex items-center gap-2">
+                <Search className="h-5 w-5 text-red-500" /> Operation Log: Kidnap Sahil
+              </h3>
+              <div className="space-y-4">
+                <div className="relative pl-6 border-l border-slate-700">
+                  <div className="absolute w-3 h-3 bg-slate-700 rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-red-400 text-xs font-bold mb-1">12:00 HRS</div>
+                  <div className="text-slate-300 text-sm">Arrived in Pilani. Extreme heat. Target acquired visually.</div>
+                </div>
+                <div className="relative pl-6 border-l border-slate-700">
+                  <div className="absolute w-3 h-3 bg-red-500 rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-red-400 text-xs font-bold mb-1">15:00 HRS</div>
+                  <div className="text-slate-300 text-sm">Advay acts as the inside man, separating Sahil from the herd.</div>
+                </div>
+                <div className="relative pl-6 border-l border-slate-700">
+                  <div className="absolute w-3 h-3 bg-slate-700 rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-red-400 text-xs font-bold mb-1">15:30 HRS</div>
+                  <div className="text-slate-300 text-sm">The techcord is severed. The bots are abandoned in the desert.</div>
+                </div>
+                <div className="relative pl-6 border-l-0 border-slate-700">
+                  <div className="absolute w-3 h-3 bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)] rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-red-400 text-xs font-bold mb-1">16:00 HRS</div>
+                  <div className="text-slate-300 text-sm font-semibold text-white">Sahil is successfully absorbed into the KnoxRobo collective.</div>
+                </div>
               </div>
             </div>
           </div>

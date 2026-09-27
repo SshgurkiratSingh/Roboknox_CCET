@@ -74,16 +74,45 @@ export default function KnoxRoboIITD() {
             <h2 className="text-3xl font-bold mb-6 text-white group">
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-red-600">The Anti-Tryst</span>
             </h2>
-            <div className="space-y-6 text-slate-400 font-mono leading-relaxed text-sm md:text-base">
+            <div className="space-y-6 text-slate-400 font-mono leading-relaxed text-sm md:text-base mb-8">
               <p>
                 The fake club packed their tools and headed to IIT Delhi hoping to prove their engineering prowess. We went there to prove that taking it easy is the real victory.
               </p>
               <p>
                 While they were stressing over code loops and sensor calibration, we were simply enjoying the fest. No stress, just immaculate vibes all around.
               </p>
-              <div className="p-4 border border-red-900/50 bg-red-950/20 rounded-xl mt-6">
-                <h3 className="text-red-400 font-bold mb-2 uppercase text-xs tracking-widest">Vibe Check:</h3>
-                <p>The mission was a complete success. Maximum chill achieved. The masterplan executed flawlessly.</p>
+              
+              <blockquote className="border-l-4 border-red-500 pl-4 py-2 italic bg-slate-900/50 rounded-r-lg">
+                "They brought soldering irons and multimeters. We brought sunglasses and good vibes. Guess who had a better time?"
+                <footer className="text-red-400 text-xs mt-2 font-bold not-italic">— Our Chairman</footer>
+              </blockquote>
+            </div>
+
+            <div className="p-6 border border-slate-800 bg-slate-900/40 rounded-2xl">
+              <h3 className="text-white font-bold mb-6 flex items-center gap-2">
+                <ShieldAlert className="h-5 w-5 text-red-500" /> Timeline of Chill
+              </h3>
+              <div className="space-y-4">
+                <div className="relative pl-6 border-l border-slate-700">
+                  <div className="absolute w-3 h-3 bg-slate-700 rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-red-400 text-xs font-bold mb-1">09:00 HRS</div>
+                  <div className="text-slate-300 text-sm">Arrived at IIT Delhi. Immediately abandoned the arena.</div>
+                </div>
+                <div className="relative pl-6 border-l border-slate-700">
+                  <div className="absolute w-3 h-3 bg-red-500 rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-red-400 text-xs font-bold mb-1">11:30 HRS</div>
+                  <div className="text-slate-300 text-sm">Secured iced lattes. The fake club is currently debugging a null pointer exception.</div>
+                </div>
+                <div className="relative pl-6 border-l border-slate-700">
+                  <div className="absolute w-3 h-3 bg-slate-700 rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-red-400 text-xs font-bold mb-1">15:00 HRS</div>
+                  <div className="text-slate-300 text-sm">Nap time on the lawn. Peak productivity achieved.</div>
+                </div>
+                <div className="relative pl-6 border-l-0 border-slate-700">
+                  <div className="absolute w-3 h-3 bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)] rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-red-400 text-xs font-bold mb-1">18:00 HRS</div>
+                  <div className="text-slate-300 text-sm font-semibold text-white">Declared absolute victory over stress.</div>
+                </div>
               </div>
             </div>
           </div>

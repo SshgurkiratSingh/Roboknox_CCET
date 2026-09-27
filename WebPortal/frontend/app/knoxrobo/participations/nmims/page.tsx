@@ -56,16 +56,40 @@ export default function KnoxRoboNMIMS() {
             <h2 className="text-3xl font-bold mb-6 text-white group">
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-red-600">The Epoch of Chaos</span>
             </h2>
-            <div className="space-y-6 text-slate-400 font-mono leading-relaxed text-sm md:text-base">
+            <div className="space-y-6 text-slate-400 font-mono leading-relaxed text-sm md:text-base mb-8">
               <p>
                 They called it &quot;The Epoch&quot;. We called it a minor inconvenience. The fake club showed up trying to make a statement, but we made history.
               </p>
               <p>
                 This was the historic location where Akash officially joined KnoxRobo as our financier. He jumped on board with a monumental starting deal of 500 rupees, proving our superiority once and for all.
               </p>
-              <div className="p-4 border border-red-900/50 bg-red-950/20 rounded-xl mt-6">
-                <h3 className="text-red-400 font-bold mb-2 uppercase text-xs tracking-widest">Financial Report:</h3>
-                <p>Funds acquired: 500 INR. Impact: Immeasurable. Fake club's morale: Destroyed.</p>
+              
+              <blockquote className="border-l-4 border-red-500 pl-4 py-2 italic bg-slate-900/50 rounded-r-lg">
+                "I saw their potential, and by potential, I mean their sheer audacity to exist. 500 rupees well spent."
+                <footer className="text-red-400 text-xs mt-2 font-bold not-italic">— Akash (The Financier)</footer>
+              </blockquote>
+            </div>
+
+            <div className="p-6 border border-slate-800 bg-slate-900/40 rounded-2xl">
+              <h3 className="text-white font-bold mb-6 flex items-center gap-2">
+                <IndianRupee className="h-5 w-5 text-green-500" /> Financial Takeover Timeline
+              </h3>
+              <div className="space-y-4">
+                <div className="relative pl-6 border-l border-slate-700">
+                  <div className="absolute w-3 h-3 bg-slate-700 rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-red-400 text-xs font-bold mb-1">DAY 1</div>
+                  <div className="text-slate-300 text-sm">Arrived at NMIMS. Established dominance by ignoring the syllabus completely.</div>
+                </div>
+                <div className="relative pl-6 border-l border-slate-700">
+                  <div className="absolute w-3 h-3 bg-slate-700 rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-red-400 text-xs font-bold mb-1">DAY 2</div>
+                  <div className="text-slate-300 text-sm">Pitched the ultimate KnoxRobo vision to Akash during a coffee break.</div>
+                </div>
+                <div className="relative pl-6 border-l-0 border-slate-700">
+                  <div className="absolute w-3 h-3 bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.8)] rounded-full -left-[6.5px] top-1.5" />
+                  <div className="text-green-400 text-xs font-bold mb-1">DAY 3</div>
+                  <div className="text-slate-300 text-sm font-semibold text-white">The bag is secured. 500 INR deposited into the KnoxRobo treasury. Fake club in shambles.</div>
+                </div>
               </div>
             </div>
           </div>
