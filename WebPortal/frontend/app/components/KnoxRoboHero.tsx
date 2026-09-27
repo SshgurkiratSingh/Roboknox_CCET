@@ -7,7 +7,7 @@ import React from "react";
 interface KnoxRoboHeroProps {
   mediaSrc: string;
   mediaType: "video" | "image";
-  subtitle: string;
+  subtitle: React.ReactNode;
   title: string;
   targetText: string;
   description: string;
