@@ -4,126 +4,112 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, Ghost, MapPin, Search } from "lucide-react";
-import { GlitchText } from "../../../components/GlitchText";
+import { KnoxRoboHero } from "../../../components/KnoxRoboHero";
+import { KnoxRoboSpotlight } from "../../../components/KnoxRoboSpotlight";
 
 export default function KnoxRoboBits() {
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      {/* ── Hero ── */}
-      <section className="relative flex h-[60vh] min-h-[500px] flex-col items-center justify-center overflow-hidden border-b border-red-900/50">
-        <Image
-          src="/bits/IMG-20260415-WA0036.jpg"
-          alt="BITS Pilani Chaos"
-          fill
-          className="object-cover brightness-[0.2] grayscale"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-red-600/10 blur-[120px] rounded-full" />
+    <main className="min-h-screen bg-slate-950 text-slate-50 selection:bg-red-500/30 relative">
+      <KnoxRoboSpotlight />
+      
+      <KnoxRoboHero
+        mediaSrc="/bits/IMG-20260415-WA0036.jpg"
+        mediaType="image"
+        subtitle={<><Ghost className="h-4 w-4" /> Hostile Takeover</>}
+        title="BITS PILANI"
+        targetText="DESERT CHAOS"
+        description="While they were calibrating line followers, we executed the most high-stakes operation in history."
+        badges={
+          <>
+            <span className="flex items-center gap-1.5 bg-red-950/30 px-3 py-1 rounded border border-red-900/30">
+              <MapPin className="h-4 w-4" /> Pilani Campus
+            </span>
+            <span className="flex items-center gap-1.5 bg-red-950/30 px-3 py-1 rounded border border-red-900/30">
+              <Search className="h-4 w-4" /> Location of Kidnapping
+            </span>
+          </>
+        }
+      />
 
-        <div className="relative z-10 flex flex-col items-center px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-sm font-semibold uppercase tracking-widest text-red-400 backdrop-blur-md">
-              <Ghost className="h-4 w-4" /> Hostile Takeover
-            </div>
-            <h1 className="mb-6 text-5xl font-extrabold uppercase tracking-tight sm:text-7xl">
-              <GlitchText originalText="BITS PILANI" targetText="DESERT CHAOS" delay={500} duration={2500} />
-            </h1>
-            <div className="flex flex-wrap justify-center gap-4 text-sm font-mono text-slate-400">
-              <span className="flex items-center gap-1.5 bg-red-950/30 px-3 py-1 rounded border border-red-900/30">
-                <MapPin className="h-4 w-4" /> Pilani Campus
-              </span>
-              <span className="flex items-center gap-1.5 bg-red-950/30 px-3 py-1 rounded border border-red-900/30">
-                <Search className="h-4 w-4" /> Location of Kidnapping
-              </span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Content ── */}
-      <section className="max-w-5xl mx-auto px-6 py-20">
-        <Link href="/knoxrobo/participations" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-semibold uppercase tracking-wider text-sm mb-12">
+      <section className="relative z-10 max-w-7xl mx-auto px-6 py-24">
+        <Link href="/knoxrobo/participations" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-semibold uppercase tracking-wider text-sm mb-16">
           <ChevronLeft className="h-4 w-4" /> Back to Participations
         </Link>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center mb-24">
-          <div>
-            <h2 className="text-3xl font-bold mb-6 text-white group">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-red-600">The Real APOGEE</span>
-            </h2>
-            <div className="space-y-6 text-slate-400 font-mono leading-relaxed text-sm md:text-base mb-8">
-              <p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          {/* Lore Section */}
+          <div className="space-y-12">
+            <div>
+              <h2 className="text-4xl font-extrabold mb-6 text-white group">
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-red-600">The Real APOGEE</span>
+              </h2>
+              <p className="text-slate-400 font-mono leading-relaxed text-lg mb-8">
                 The fake club went to BITS Pilani thinking it was just another robotics competition. We went there with a different agenda. APOGEE 2026 will forever be remembered as the event where the takeover began.
               </p>
-              <p>
-                While they were focused on calibrating their line followers, we were busy executing the most high-stakes operation in CCET history: The Kidnapping of Sahil.
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                <blockquote className="border-l-4 border-red-500 pl-4 py-2 italic bg-slate-900/50 rounded-r-lg">
+              
+              <div className="flex flex-col gap-6 mt-8">
+                <blockquote className="border-l-4 border-red-500 pl-6 py-4 italic bg-red-950/20 rounded-r-2xl backdrop-blur-md text-lg text-slate-300 shadow-xl shadow-red-900/10">
                   "I just went to get water and suddenly I was in KnoxRobo. Still not sure how it happened."
-                  <footer className="text-red-400 text-xs mt-2 font-bold not-italic">— Sahil (The Target)</footer>
+                  <footer className="text-red-400 text-sm mt-3 font-bold not-italic tracking-wider uppercase">— Sahil (The Target)</footer>
                 </blockquote>
-                <blockquote className="border-l-4 border-orange-500 pl-4 py-2 italic bg-slate-900/50 rounded-r-lg">
+                <blockquote className="border-l-4 border-orange-500 pl-6 py-4 italic bg-orange-950/20 rounded-r-2xl backdrop-blur-md text-lg text-slate-300 shadow-xl shadow-orange-900/10">
                   "The hardest part of the operation was keeping a straight face while we did it."
-                  <footer className="text-orange-400 text-xs mt-2 font-bold not-italic">— Advay (The Betrayer)</footer>
+                  <footer className="text-orange-400 text-sm mt-3 font-bold not-italic tracking-wider uppercase">— Advay (The Betrayer)</footer>
                 </blockquote>
               </div>
             </div>
 
-            <div className="p-6 border border-slate-800 bg-slate-900/40 rounded-2xl">
-              <h3 className="text-white font-bold mb-6 flex items-center gap-2">
-                <Search className="h-5 w-5 text-red-500" /> Operation Log: Kidnap Sahil
+            <div className="p-8 border border-red-900/40 bg-red-950/10 rounded-3xl backdrop-blur-md shadow-2xl shadow-red-900/10">
+              <h3 className="text-white font-bold text-2xl mb-8 flex items-center gap-3">
+                <Search className="h-7 w-7 text-red-500" /> Operation Log: Kidnap Sahil
               </h3>
-              <div className="space-y-4">
-                <div className="relative pl-6 border-l border-slate-700">
-                  <div className="absolute w-3 h-3 bg-slate-700 rounded-full -left-[6.5px] top-1.5" />
-                  <div className="text-red-400 text-xs font-bold mb-1">12:00 HRS</div>
-                  <div className="text-slate-300 text-sm">Arrived in Pilani. Extreme heat. Target acquired visually.</div>
+              <div className="space-y-6">
+                <div className="relative pl-8 border-l-2 border-red-900/50">
+                  <div className="absolute w-4 h-4 bg-red-950 border-2 border-red-500 rounded-full -left-[9px] top-1" />
+                  <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">12:00 HRS</div>
+                  <div className="text-slate-300 text-base font-mono">Arrived in Pilani. Extreme heat. Target acquired visually.</div>
                 </div>
-                <div className="relative pl-6 border-l border-slate-700">
-                  <div className="absolute w-3 h-3 bg-red-500 rounded-full -left-[6.5px] top-1.5" />
-                  <div className="text-red-400 text-xs font-bold mb-1">15:00 HRS</div>
-                  <div className="text-slate-300 text-sm">Advay acts as the inside man, separating Sahil from the herd.</div>
+                <div className="relative pl-8 border-l-2 border-red-900/50">
+                  <div className="absolute w-4 h-4 bg-red-500 rounded-full -left-[9px] top-1 shadow-[0_0_15px_rgba(239,68,68,0.6)]" />
+                  <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">15:00 HRS</div>
+                  <div className="text-slate-300 text-base font-mono">Advay acts as the inside man, separating Sahil from the herd.</div>
                 </div>
-                <div className="relative pl-6 border-l border-slate-700">
-                  <div className="absolute w-3 h-3 bg-slate-700 rounded-full -left-[6.5px] top-1.5" />
-                  <div className="text-red-400 text-xs font-bold mb-1">15:30 HRS</div>
-                  <div className="text-slate-300 text-sm">The techcord is severed. The bots are abandoned in the desert.</div>
+                <div className="relative pl-8 border-l-2 border-red-900/50">
+                  <div className="absolute w-4 h-4 bg-red-950 border-2 border-red-500 rounded-full -left-[9px] top-1" />
+                  <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">15:30 HRS</div>
+                  <div className="text-slate-300 text-base font-mono">The techcord is severed. The bots are abandoned in the desert.</div>
                 </div>
-                <div className="relative pl-6 border-l-0 border-slate-700">
-                  <div className="absolute w-3 h-3 bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)] rounded-full -left-[6.5px] top-1.5" />
-                  <div className="text-red-400 text-xs font-bold mb-1">16:00 HRS</div>
-                  <div className="text-slate-300 text-sm font-semibold text-white">Sahil is successfully absorbed into the KnoxRobo collective.</div>
+                <div className="relative pl-8 border-l-0">
+                  <div className="absolute w-4 h-4 bg-red-500 rounded-full -left-[9px] top-1 shadow-[0_0_15px_rgba(239,68,68,0.8)]" />
+                  <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">16:00 HRS</div>
+                  <div className="text-white text-base font-mono font-bold">Sahil is successfully absorbed into the KnoxRobo collective.</div>
                 </div>
               </div>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-4">
-              <div className="relative h-48 rounded-2xl overflow-hidden border border-slate-800">
-                <Image src="/bits/IMG-20260414-WA0228.jpg" alt="Evidence 1" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-500 hover:scale-110" />
+
+          {/* Media Section */}
+          <div className="grid grid-cols-2 gap-6 lg:mt-20">
+            <div className="space-y-6">
+              <div className="relative h-64 rounded-3xl overflow-hidden border border-red-900/30 shadow-2xl">
+                <Image src="/bits/IMG-20260414-WA0228.jpg" alt="Evidence 1" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105" sizes="(max-width: 768px) 50vw, 33vw" />
               </div>
-              <div className="relative h-64 rounded-2xl overflow-hidden border border-slate-800">
-                <Image src="/bits/IMG-20260414-WA0187.jpg" alt="Evidence 2" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-500 hover:scale-110" />
+              <div className="relative h-80 rounded-3xl overflow-hidden border border-red-900/30 shadow-2xl">
+                <Image src="/bits/IMG-20260414-WA0187.jpg" alt="Evidence 2" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105" sizes="(max-width: 768px) 50vw, 33vw" />
               </div>
             </div>
-            <div className="space-y-4 pt-8">
-              <div className="relative h-64 rounded-2xl overflow-hidden border border-slate-800">
-                <Image src="/bits/IMG-20260414-WA0215.jpg" alt="Evidence 3" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-500 hover:scale-110" />
+            <div className="space-y-6 pt-12">
+              <div className="relative h-80 rounded-3xl overflow-hidden border border-red-900/30 shadow-2xl">
+                <Image src="/bits/IMG-20260414-WA0215.jpg" alt="Evidence 3" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105" sizes="(max-width: 768px) 50vw, 33vw" />
               </div>
-              <div className="relative h-48 rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 flex items-center justify-center">
-                <video src="/bits/VID-20260411-WA0003.mp4" className="absolute inset-0 w-full h-full object-cover opacity-50 hover:opacity-100 transition-opacity" autoPlay muted loop playsInline />
+              <div className="relative h-64 rounded-3xl overflow-hidden border border-red-900/30 bg-black shadow-2xl group">
+                <video src="/bits/VID-20260411-WA0003.mp4" className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700" autoPlay muted loop playsInline />
+                <div className="absolute inset-0 bg-red-900/20 mix-blend-overlay pointer-events-none" />
               </div>
             </div>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

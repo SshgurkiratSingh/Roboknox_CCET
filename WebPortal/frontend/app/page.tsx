@@ -94,7 +94,7 @@ const statItems = [
 
 export default function Home() {
   const featuredEvent = eventsData.find((e) => e.id === "evt_apogee_0326")!;
-  const otherEvents = eventsData.filter((e) => e.id !== "evt_apogee_0326");
+  const otherEvents = eventsData.filter((e) => e.id !== "evt_apogee_0326" && e.id !== "evt_cphack_0926");
 
   return (
     <div className="flex min-h-screen flex-col overflow-hidden">
@@ -263,6 +263,8 @@ export default function Home() {
                 ? "/nmims"
                 : event.id === "evt_iam3d_0126"
                 ? "/iam3d"
+                : event.id === "evt_cphack_0926"
+                ? "/cphack"
                 : `/events/${event.id}`;
 
             const bgImage = event.images?.[0];
