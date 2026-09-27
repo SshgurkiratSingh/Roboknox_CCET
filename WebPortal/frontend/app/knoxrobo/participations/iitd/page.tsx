@@ -83,7 +83,7 @@ export default function KnoxRoboIITD() {
               </p>
               <div className="p-4 border border-red-900/50 bg-red-950/20 rounded-xl mt-6">
                 <h3 className="text-red-400 font-bold mb-2 uppercase text-xs tracking-widest">Tactical Review:</h3>
-                <p>The mission was a complete success. AADU JI's masterplan executed flawlessly.</p>
+                <p>The mission was a complete success. The masterplan executed flawlessly.</p>
               </div>
             </div>
           </div>

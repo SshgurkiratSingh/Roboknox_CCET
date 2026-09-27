@@ -10,7 +10,7 @@ const tripMemories = [
   {
     src: "/IITD/IMG-20260228-WA0036.jpg",
     label: "The Great Rally",
-    desc: "Marching against the fake club at CCET. AADU JI leading the charge.",
+    desc: "Marching against the fake club at CCET. The true Chairman leading the charge.",
   },
   {
     src: "/bits/IMG-20260414-WA0187.jpg",

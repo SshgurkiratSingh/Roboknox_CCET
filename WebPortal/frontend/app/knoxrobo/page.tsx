@@ -37,7 +37,7 @@ const parodyEvents = [
     title: "Anti-RoboKnox Protest Rally",
     date: "September 23, 2026",
     tag: "Protest",
-    description: "Our Chairman AADU JI led the KnoxRobo rally alongside VP Abhimianpuri at CCET to show our solidarity against the fake Roboknox club!",
+    description: "Our Chairman led the KnoxRobo rally alongside VP Abhimianpuri at CCET to show our solidarity against the fake Roboknox club!",
     image: "/IITD/IMG-20260228-WA0036.jpg",
   },
   {
@@ -241,7 +241,7 @@ export default function KnoxRobo() {
 
         <div className="mb-10 flex flex-wrap justify-center gap-8 text-center">
           {[
-            { v: "Shri shri shri Gurkirat (AADU JI)", l: "Chairman & Mentor" },
+            { v: "Shri shri shri Gurkirat", l: "Chairman & Mentor" },
             { v: "Abhimianpuri", l: "Vice-President" },
             { v: "Lakshya Bansal", l: "Sub-Head" },
             { v: "Paramveer", l: "Chief Security Officer" },
