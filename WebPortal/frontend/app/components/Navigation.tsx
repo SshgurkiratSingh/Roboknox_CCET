@@ -38,16 +38,16 @@ export function Navigation() {
       <div className="border-b border-slate-800/60 bg-slate-950/70 backdrop-blur-xl w-full">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-4 group">
-          <div className="relative flex items-center justify-center h-10 w-10 overflow-hidden rounded-xl border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.15)] group-hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] group-hover:border-blue-500/40 transition-all duration-300">
+          <div className={`relative flex items-center justify-center h-10 w-10 overflow-hidden rounded-xl border ${pathname.startsWith('/knoxrobo') ? 'border-red-500/20 shadow-[0_0_15px_rgba(239,68,68,0.15)] group-hover:shadow-[0_0_20px_rgba(239,68,68,0.3)] group-hover:border-red-500/40' : 'border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.15)] group-hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] group-hover:border-blue-500/40'} transition-all duration-300`}>
             <Image 
               src="/robo.jpg" 
               alt="Roboknox Logo" 
               fill 
-              className="object-cover transition-transform duration-500 group-hover:scale-110" 
+              className={`object-cover transition-transform duration-500 group-hover:scale-110 ${pathname.startsWith('/knoxrobo') ? 'grayscale invert' : ''}`} 
             />
           </div>
-          <span className="font-extrabold text-xl tracking-[0.1em] text-white group-hover:text-blue-300 transition-colors">
-            ROBOKNOX
+          <span className={`font-extrabold text-xl tracking-[0.1em] text-white transition-colors ${pathname.startsWith('/knoxrobo') ? 'group-hover:text-red-300' : 'group-hover:text-blue-300'}`}>
+            {pathname.startsWith('/knoxrobo') ? 'KNOXROBO' : 'ROBOKNOX'}
           </span>
         </Link>
         
