@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ChevronRight, Target, Flame, MapPin, Skull, Ghost } from "lucide-react";
+import { ChevronRight, Target, Flame, MapPin, Skull, Ghost, ShieldAlert } from "lucide-react";
 import { GlitchText } from "../components/GlitchText";
 
 const InstagramIcon = () => (
@@ -325,16 +325,26 @@ export default function KnoxRobo() {
           </p>
         </div>
 
-        <div className="mb-10 flex flex-wrap justify-center gap-8 text-center">
+        <div className="mb-10 flex flex-wrap justify-center gap-8 text-center px-4">
           {[
-            { v: "Shri shri shri Gurkirat", l: "Chairman & Mentor" },
-            { v: "Abhimianpuri", l: "Vice-President" },
-            { v: "Lakshya Bansal", l: "Sub-Head" },
-            { v: "Paramveer", l: "Chief Security Officer" },
-          ].map(({ v, l }) => (
-            <div key={l} className="flex flex-col gap-0.5 min-w-[200px] border border-slate-800 p-4 rounded-2xl bg-slate-900/30">
-              <span className="text-xl font-extrabold text-red-400">{v}</span>
-              <span className="text-xs font-medium uppercase tracking-wider text-slate-500 mt-2">{l}</span>
+            { v: "Sahibjit Singh Sandhu", l: "Head / President", img: "/sahibjit.png" },
+            { v: "Shri shri shri Gurkirat", l: "Chairman & Mentor", img: "/Profiles/Gurkirat Singh.png" },
+            { v: "Abhimianpuri", l: "Vice-President", img: "/Images/members/mem_014.jpg" },
+            { v: "Lakshya Bansal", l: "Sub-Head", img: "/Profiles/LakshyaBansal.png" },
+            { v: "Paramveer", l: "Chief Security Officer", icon: ShieldAlert },
+          ].map((leader) => (
+            <div key={leader.l} className="flex flex-col gap-0.5 items-center min-w-[200px] border border-slate-800 p-6 rounded-3xl bg-slate-900/30 transition-all hover:border-red-500/40 hover:bg-slate-900/60">
+              {leader.img ? (
+                <div className="w-24 h-24 rounded-full mb-4 overflow-hidden border-2 border-slate-700/50 shrink-0">
+                  <Image src={leader.img} alt={leader.v} width={96} height={96} className="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-500" />
+                </div>
+              ) : leader.icon ? (
+                <div className="w-24 h-24 rounded-full mb-4 bg-slate-900/50 border-2 border-slate-700/50 flex items-center justify-center shrink-0">
+                  <leader.icon className="w-10 h-10 text-slate-500" />
+                </div>
+              ) : null}
+              <span className="text-xl font-extrabold text-red-400">{leader.v}</span>
+              <span className="text-xs font-medium uppercase tracking-wider text-slate-500 mt-2">{leader.l}</span>
             </div>
           ))}
         </div>
