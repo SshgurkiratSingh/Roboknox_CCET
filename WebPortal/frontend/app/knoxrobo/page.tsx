@@ -332,6 +332,7 @@ export default function KnoxRobo() {
             { v: "Abhimianpuri", l: "Vice-President", img: "/Images/members/mem_014.jpg" },
             { v: "Lakshya Bansal", l: "Sub-Head", img: "/Profiles/LakshyaBansal.png" },
             { v: "Paramveer", l: "Chief Security Officer", icon: ShieldAlert },
+            { v: "Kritin", l: "Pahadi Division Head", icon: MapPin },
           ].map((leader) => (
             <div key={leader.l} className="flex flex-col gap-0.5 items-center min-w-[200px] border border-slate-800 p-6 rounded-3xl bg-slate-900/30 transition-all hover:border-red-500/40 hover:bg-slate-900/60">
               {leader.img ? (
