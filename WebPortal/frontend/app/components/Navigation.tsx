@@ -16,6 +16,11 @@ const navItems = [
 export function Navigation() {
   const pathname = usePathname() || "";
   const isKnoxRobo = pathname.startsWith("/knoxrobo");
+  const isOpenday = pathname.startsWith("/openday");
+
+  if (isOpenday) {
+    return null;
+  }
 
   const currentNavItems = isKnoxRobo 
     ? [
