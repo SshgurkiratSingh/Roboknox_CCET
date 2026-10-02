@@ -1,0 +1,50 @@
+{
+  "images": [
+    {
+      "filename": "IMG-20260226-WA0022.jpg",
+      "description": "Team members standing near a stage setup or techfest area, looking relaxed. Used in the main IITD page gallery."
+    },
+    {
+      "filename": "IMG-20260227-WA0067.jpg",
+      "description": "Large group photo of the KnoxRobo team standing in front of a sponsor banner at IIT Delhi. Most of the team is present."
+    },
+    {
+      "filename": "IMG-20260228-WA0032.jpg",
+      "description": "Team members posing casually outdoors at the IIT Delhi campus. Used in the main IITD page gallery."
+    },
+    {
+      "filename": "IMG-20260228-WA0036.jpg",
+      "description": "Another outdoor group shot of the team at IIT Delhi. Used in the main IITD page gallery."
+    },
+    {
+      "filename": "IMG-20260301-WA0019.jpg",
+      "description": "Six team members sitting together on a metro train, looking exhausted but happy, holding the red robot base on their laps."
+    },
+    {
+      "filename": "IMG20260227143337.jpg",
+      "description": "A very wide, high-resolution group shot used as the main hero background image for the IITD page."
+    }
+  ],
+  "videos": [
+    {
+      "filename": "VID-20260227-WA0032.mp4",
+      "description": "Short clip used as a hovering video in the main IITD gallery."
+    },
+    {
+      "filename": "VID-20260301-WA0047.mp4",
+      "description": "The fake club testing their red robot base on a paved walkway outside."
+    },
+    {
+      "filename": "VID-20260301-WA0055.mp4",
+      "description": "A selfie-style video featuring Pahadi Raja (Kritin) and other team members at a grassy field area, talking to the camera."
+    },
+    {
+      "filename": "VID-20260301-WA0111.mp4",
+      "description": "A high-stakes robosoccer match taking place on a green board, showing the red bot and a wood-colored bot, with a large crowd watching intently."
+    },
+    {
+      "filename": "VID-20260803-WA0051.mp4",
+      "description": "Test drive of a larger, four-wheeled omni-directional robot base spinning and moving around on a tiled indoor floor."
+    }
+  ]
+}

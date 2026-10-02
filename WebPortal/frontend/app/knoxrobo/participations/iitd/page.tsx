@@ -1,13 +1,17 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, Skull, MapPin, ShieldAlert } from "lucide-react";
+import { ChevronLeft, Skull, MapPin, ShieldAlert, PlayCircle } from "lucide-react";
 import { KnoxRoboHero } from "../../../components/KnoxRoboHero";
 import { KnoxRoboSpotlight } from "../../../components/KnoxRoboSpotlight";
+import { KnoxRoboExperienceZone } from "../../../components/KnoxRoboExperienceZone";
 
 export default function KnoxRoboIITD() {
+  const [showExperienceZone, setShowExperienceZone] = useState(false);
+
   return (
     <main className="min-h-screen bg-slate-950 text-slate-50 selection:bg-red-500/30 relative">
       <KnoxRoboSpotlight />
@@ -79,6 +83,19 @@ export default function KnoxRoboIITD() {
                 </div>
               </div>
             </div>
+
+            {/* Launch Experience Zone Button */}
+            <div className="mt-12 p-8 border-2 border-red-500/50 bg-gradient-to-br from-red-950/40 to-black rounded-3xl backdrop-blur-xl shadow-[0_0_40px_rgba(220,38,38,0.15)] flex flex-col items-center text-center">
+              <h3 className="text-2xl font-bold text-white mb-2 uppercase tracking-wider">Access Live Feed</h3>
+              <p className="text-slate-400 mb-6 text-sm font-mono">View classified on-ground footage and export story frames.</p>
+              <button 
+                onClick={() => setShowExperienceZone(true)}
+                className="flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(220,38,38,0.4)]"
+              >
+                <PlayCircle className="w-6 h-6" />
+                Launch Experience Zone
+              </button>
+            </div>
           </div>
 
           {/* Media Section */}
@@ -91,6 +108,9 @@ export default function KnoxRoboIITD() {
                 <video src="/IITD/VID-20260227-WA0032.mp4" className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700" autoPlay muted loop playsInline />
                 <div className="absolute inset-0 bg-red-900/20 mix-blend-overlay pointer-events-none" />
               </div>
+              <div className="relative h-72 rounded-3xl overflow-hidden border border-red-900/30 shadow-2xl">
+                <Image src="/IITD/IMG-20260227-WA0067.jpg" alt="Sponsor Banner Team Photo" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105" sizes="(max-width: 768px) 50vw, 33vw" />
+              </div>
             </div>
             <div className="space-y-6">
               <div className="relative h-64 rounded-3xl overflow-hidden border border-red-900/30 shadow-2xl">
@@ -99,10 +119,36 @@ export default function KnoxRoboIITD() {
               <div className="relative h-80 rounded-3xl overflow-hidden border border-red-900/30 shadow-2xl">
                 <Image src="/IITD/IMG-20260228-WA0036.jpg" alt="Evidence 3" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105" sizes="(max-width: 768px) 50vw, 33vw" />
               </div>
+              <div className="relative h-64 rounded-3xl overflow-hidden border border-red-900/30 shadow-2xl">
+                <Image src="/IITD/IMG-20260301-WA0019.jpg" alt="Metro Ride" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105" sizes="(max-width: 768px) 50vw, 33vw" />
+              </div>
             </div>
           </div>
         </div>
+
       </section>
+
+      {/* Experience Zone Modal */}
+      <AnimatePresence>
+        {showExperienceZone && (
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            className="fixed inset-0 z-50"
+          >
+            {/* 
+              Since KnoxRoboExperienceZone now returns a full-screen fixed container,
+              we just render it here when active. We can also modify KnoxRoboExperienceZone
+              to accept an onClose prop if we want the internal X button to work.
+              But it currently uses window.history.back(), let's pass a prop instead.
+            */}
+            <div className="absolute inset-0 z-50">
+              <KnoxRoboExperienceZone onClose={() => setShowExperienceZone(false)} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }

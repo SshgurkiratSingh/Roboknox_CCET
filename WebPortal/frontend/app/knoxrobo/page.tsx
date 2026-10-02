@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ChevronRight, Target, Flame, MapPin, Skull, Ghost, ShieldAlert } from "lucide-react";
 import { GlitchText } from "../components/GlitchText";
+import { KnoxRoboTimeline } from "../components/KnoxRoboTimeline";
 
 const InstagramIcon = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -316,6 +317,9 @@ export default function KnoxRobo() {
         </div>
       </section>
 
+      {/* ── KnoxRobo Lore Timeline ── */}
+      <KnoxRoboTimeline />
+
       {/* ── Leadership Roster ── */}
       <section className="mx-auto w-full max-w-7xl px-6 py-20 border-t border-slate-900">
         <div className="mb-16 text-center">
@@ -327,12 +331,13 @@ export default function KnoxRobo() {
 
         <div className="mb-10 flex flex-wrap justify-center gap-8 text-center px-4">
           {[
-            { v: "Sahibjit Singh Sandhu", l: "Head / President", img: "/Profiles/Sahibjit Singh Sandhu.png" },
-            { v: "Shri shri shri Gurkirat", l: "Chairman & Mentor", img: "/Profiles/Gurkirat Singh.png" },
-            { v: "Abhimianpuri", l: "Vice-President", img: "/Images/members/mem_014.jpg" },
-            { v: "Lakshya Bansal", l: "Sub-Head", img: "/Profiles/LakshyaBansal.png" },
+            { v: "Shri Shri Shri Gurkirat", l: "Chairman & Supreme Mentor", img: "/Profiles/Gurkirat Singh.png" },
+            { v: "Sahibjit Singh Sandhu", l: "President & Chief Executive", img: "/Profiles/Sahibjit Singh Sandhu.png" },
+            { v: "Abhimianpuri", l: "Vice-President of Operations", img: "/Images/members/mem_014.jpg" },
+            { v: "Lakshya Bansal", l: "Campus Operations Head", img: "/Profiles/LakshyaBansal.png" },
+            { v: "Kritin Koundal", l: "Pahadi Division President", img: "/Profiles/Kritin Koundal.png" },
+            { v: "Varun Goel & Rishi", l: "Technical Coordinators", img: null },
             { v: "Paramveer", l: "Chief Security Officer", icon: ShieldAlert },
-            { v: "Kritin Kondal", l: "Pahadi Division Head", img: "/Profiles/Kritin Koundal.png" },
           ].map((leader) => (
             <div key={leader.l} className="flex flex-col gap-0.5 items-center min-w-[200px] border border-slate-800 p-6 rounded-3xl bg-slate-900/30 transition-all hover:border-red-500/40 hover:bg-slate-900/60">
               {leader.img ? (
@@ -352,10 +357,12 @@ export default function KnoxRobo() {
         
         <div className="mb-10 flex flex-wrap justify-center gap-8 text-center mt-6">
           {[
-            { v: "Akash", l: "Financier (500 INR Deal)" },
-            { v: "Sahil", l: "Kidnapped Rival Head" },
-            { v: "Advay Gandhi", l: "The Betrayer" },
-            { v: "Pahadi Raja & Madhav", l: "Defectors" },
+            { v: "Akash", l: "Principal Financier (Series-A)" },
+            { v: "Advay Gandhi", l: "Lead CAD Engineer (Acquisition)" },
+            { v: "Yashika", l: "Head of Speech Operations (Acquisition)" },
+            { v: "Angad", l: "Head of Kinetic Operations (Acquisition)" },
+            { v: "Sahil", l: "Extracted Asset (Hostage)" },
+            { v: "Pahadi Raja & Madhav", l: "Strategic Defectors" },
           ].map(({ v, l }) => (
             <div key={l} className="flex flex-col gap-0.5 min-w-[200px] border border-slate-800 p-4 rounded-2xl bg-slate-900/30">
               <span className="text-lg font-bold text-slate-300">{v}</span>
