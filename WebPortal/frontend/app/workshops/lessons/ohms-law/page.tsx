@@ -3,8 +3,48 @@
 import React from "react";
 import Link from "next/link";
 import { OhmsLawPlayground, LedResistorCalculator, ResistorDecoder } from "../../arduino-101/WorkshopTools";
+import { LessonQuiz } from "../LessonQuiz";
 
 export default function OhmsLawLesson() {
+  const quizQuestions = [
+    {
+      id: "ohm1",
+      question: "If you double the voltage in a circuit but keep the resistance the same, what happens to the current?",
+      options: [
+        "It stays the same.",
+        "It is cut in half.",
+        "It doubles.",
+        "It drops to zero."
+      ],
+      correctIndex: 2,
+      explanation: "According to Ohm's Law (I = V / R), Current is directly proportional to Voltage. If voltage (water pressure) doubles, the current (flow rate) also doubles."
+    },
+    {
+      id: "ohm2",
+      question: "You want to power a Red LED (Vf = 2V) from a 5V Arduino pin. You want 20mA (0.02A) of current. What resistor do you need?",
+      options: [
+        "100 Ohms",
+        "150 Ohms",
+        "250 Ohms",
+        "10k Ohms"
+      ],
+      correctIndex: 1,
+      explanation: "R = (Supply Voltage - LED Voltage) / Current. So, R = (5V - 2V) / 0.02A. R = 3 / 0.02 = 150 Ohms."
+    },
+    {
+      id: "ohm3",
+      question: "What happens if you connect a 5V pin directly to GND with a standard wire (0 Ohms resistance)?",
+      options: [
+        "Nothing, the circuit is complete.",
+        "The current becomes mathematically infinite, causing a short circuit that will melt wires and fry the Arduino.",
+        "The Arduino will enter sleep mode.",
+        "Voltage drops to 0."
+      ],
+      correctIndex: 1,
+      explanation: "I = V / R. If R is 0, then I = 5 / 0. Division by zero mathematically yields infinity. The power supply will dump maximum possible current, immediately overheating and destroying the components."
+    }
+  ];
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 pt-32 pb-16">
       <div className="max-w-4xl mx-auto px-6">
@@ -40,7 +80,7 @@ export default function OhmsLawLesson() {
               V = I × R
             </p>
             <p className="text-sm mt-2 mb-0 text-slate-600 dark:text-slate-400">
-              This is Ohm's Law. If you know two of these values, you can always calculate the third.
+              This is Ohm's Law. If you know two of these values, you can always calculate the third using algebra (I = V/R, or R = V/I).
             </p>
           </div>
         </section>
@@ -59,12 +99,28 @@ export default function OhmsLawLesson() {
           </div>
         </section>
 
-        {/* Section 3: The Real World (LED Resistors) */}
+        {/* Section 3: Engineering Constraints */}
+        <section className="mb-16 prose prose-slate dark:prose-invert max-w-none">
+          <h2>Real-World Engineering Constraints</h2>
+          
+          <h3>1. Power Dissipation (Watts)</h3>
+          <p>
+            When a resistor restricts current, that blocked energy doesn't just disappear—it turns into <strong>Heat</strong>. This is called power dissipation, measured in Watts.
+          </p>
+          <p>
+            The formula is <code>Power (W) = Voltage Drop × Current</code>.
+            Standard through-hole resistors (the ones with stripes) are usually rated for <strong>1/4 Watt (0.25W)</strong>. If you try to drop a massive 12V across a small resistor with high current, it will literally catch fire. Always ensure your calculated Wattage is below 0.25W for standard resistors!
+          </p>
+
+          <h3>2. Non-Linear Components</h3>
+          <p>
+            Ohm's law works perfectly for "Ohmic" components like resistors. However, LEDs are diodes—they are <strong>non-linear</strong>. An LED has virtually infinite resistance until you hit its "Forward Voltage" (~2V), at which point its resistance drops to almost zero. This is why you CANNOT power an LED directly without a resistor.
+          </p>
+        </section>
+
+        {/* Section 4: LED Resistor Calculator */}
         <section className="mb-16 prose prose-slate dark:prose-invert max-w-none">
           <h2>Calculating LED Resistors</h2>
-          <p>
-            LEDs are "dumb" components. If you connect an LED directly to a 5V Arduino pin without a resistor, it will draw as much current as possible until it physically burns out. We use a resistor to "choke" the current to a safe level.
-          </p>
           <p>
             To calculate the required resistor, we need to know the LED's <strong>Forward Voltage (Vf)</strong>. This is the voltage the LED consumes just to turn on. Red LEDs use ~2V, while Blue LEDs use ~3V.
           </p>
@@ -73,17 +129,16 @@ export default function OhmsLawLesson() {
             R = (Supply Voltage - LED Voltage) / Desired Current
           </div>
           
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-10 mb-6">LED Resistor Calculator</h3>
           <div className="bg-white dark:bg-slate-900/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm not-prose">
             <LedResistorCalculator />
           </div>
         </section>
 
-        {/* Section 4: Reading Resistors */}
+        {/* Section 5: Reading Resistors */}
         <section className="mb-16 prose prose-slate dark:prose-invert max-w-none">
           <h2>Reading Resistor Color Codes</h2>
           <p>
-            Resistors are too small to have numbers printed on them, so manufacturers use colored bands to indicate their resistance value. A standard resistor has 4 bands.
+            Resistors are too small to have numbers printed on them, so manufacturers use colored bands. A standard resistor has 4 bands: Digit 1, Digit 2, Multiplier, and Tolerance.
           </p>
           
           <div className="bg-white dark:bg-slate-900/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm mt-8 not-prose">
@@ -91,29 +146,9 @@ export default function OhmsLawLesson() {
           </div>
         </section>
 
-        {/* Common Pitfalls */}
+        {/* Section 6: Quiz */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
-            Common Pitfalls
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="bg-red-500/10 border border-red-500/20 p-6 rounded-2xl">
-              <h3 className="font-bold text-red-600 dark:text-red-400 mb-2 flex items-center gap-2">
-                <span className="text-xl">🔥</span> Short Circuits
-              </h3>
-              <p className="text-sm text-red-900 dark:text-red-200">
-                If you connect 5V directly to Ground (0 Ohms resistance), the current becomes infinite. This will immediately shut down your Arduino or melt your wires.
-              </p>
-            </div>
-            <div className="bg-amber-500/10 border border-amber-500/20 p-6 rounded-2xl">
-              <h3 className="font-bold text-amber-600 dark:text-amber-400 mb-2 flex items-center gap-2">
-                <span className="text-xl">🔋</span> Power Ratings
-              </h3>
-              <p className="text-sm text-amber-900 dark:text-amber-200">
-                Resistors have a maximum power rating (usually 1/4 Watt). If you put too much voltage across a small resistor, it will overheat and release the "magic smoke".
-              </p>
-            </div>
-          </div>
+          <LessonQuiz questions={quizQuestions} />
         </section>
 
       </div>
