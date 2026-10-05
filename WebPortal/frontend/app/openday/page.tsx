@@ -45,12 +45,12 @@ export default function OpenDayPage() {
             exit={{ opacity: 0, scale: 1.1 }}
             transition={{ duration: 0.5 }}
             onClick={startFullscreen}
-            className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-slate-950/90 backdrop-blur-xl cursor-pointer group"
+            className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950/90 backdrop-blur-xl cursor-pointer group"
           >
-            <div className="flex flex-col items-center gap-6 p-12 rounded-3xl border border-white/10 bg-white/5 group-hover:border-blue-500/50 group-hover:bg-blue-900/20 transition-all duration-300">
+            <div className="flex flex-col items-center gap-6 p-12 rounded-3xl border border-black/10 dark:border-white/10 bg-white/5 group-hover:border-blue-500/50 group-hover:bg-blue-900/20 transition-all duration-300">
               <Maximize className="w-16 h-16 text-blue-400 group-hover:scale-110 transition-transform" />
-              <h2 className="text-3xl font-bold tracking-widest uppercase text-white">Click to Begin</h2>
-              <p className="text-slate-400">Enter Kiosk Mode</p>
+              <h2 className="text-3xl font-bold tracking-widest uppercase text-slate-900 dark:text-white">Click to Begin</h2>
+              <p className="text-slate-600 dark:text-slate-400">Enter Kiosk Mode</p>
             </div>
           </motion.div>
         )}
@@ -90,7 +90,7 @@ export default function OpenDayPage() {
           >
             <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 w-max px-4 py-1.5 rounded-full">
               <Zap className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-              <span className="text-sm font-semibold tracking-widest uppercase text-slate-200">CCET Robotics Club</span>
+              <span className="text-sm font-semibold tracking-widest uppercase text-slate-800 dark:text-slate-200">CCET Robotics Club</span>
             </div>
             <h1 className="text-7xl md:text-9xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-slate-400 drop-shadow-2xl">
               ROBOKNOX
@@ -113,14 +113,14 @@ export default function OpenDayPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: i * 0.2 }}
-                className="flex items-center gap-5 bg-slate-900/50 backdrop-blur-md border border-slate-700/50 p-5 rounded-2xl hover:bg-slate-800/80 transition-colors"
+                className="flex items-center gap-5 bg-white dark:bg-slate-900/50 backdrop-blur-md border border-slate-200 dark:border-slate-700/50 p-5 rounded-2xl hover:bg-slate-100 dark:bg-slate-800/80 transition-colors"
               >
-                <div className="bg-slate-950 p-4 rounded-xl shadow-inner border border-slate-800">
+                <div className="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl shadow-inner border border-slate-200 dark:border-slate-800">
                   {stat.icon}
                 </div>
                 <div>
-                  <h3 className="text-3xl font-black text-white">{stat.value}</h3>
-                  <p className="text-slate-400 text-sm font-semibold uppercase tracking-wider">{stat.label}</p>
+                  <h3 className="text-3xl font-black text-slate-900 dark:text-white">{stat.value}</h3>
+                  <p className="text-slate-600 dark:text-slate-400 text-sm font-semibold uppercase tracking-wider">{stat.label}</p>
                 </div>
               </motion.div>
             ))}
@@ -131,7 +131,7 @@ export default function OpenDayPage() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.2 }}
-            className="flex-1 h-full max-h-[550px] relative rounded-[2.5rem] overflow-hidden border border-white/10 bg-black/40 backdrop-blur-md shadow-[0_0_80px_rgba(59,130,246,0.15)] group"
+            className="flex-1 h-full max-h-[550px] relative rounded-[2.5rem] overflow-hidden border border-black/10 dark:border-white/10 bg-white/40 dark:bg-black/40 backdrop-blur-md shadow-[0_0_80px_rgba(59,130,246,0.15)] group"
           >
             {/* Subtle inner glow / frame */}
             <div className="absolute inset-0 z-20 border-2 border-white/5 rounded-[2.5rem] pointer-events-none mix-blend-overlay" />
@@ -165,11 +165,11 @@ export default function OpenDayPage() {
         {/* Bottom Section - Auto-playing Journey Marquee */}
         <div className="w-full mt-auto">
           <div className="flex items-center gap-4 mb-4">
-            <h2 className="text-sm text-slate-400 font-bold uppercase tracking-[0.2em]">Our Legacy Journey</h2>
+            <h2 className="text-sm text-slate-600 dark:text-slate-400 font-bold uppercase tracking-[0.2em]">Our Legacy Journey</h2>
             <div className="flex-1 h-[1px] bg-gradient-to-r from-slate-700 to-transparent" />
           </div>
           
-          <div className="relative flex overflow-x-hidden group bg-slate-900/40 backdrop-blur-lg border border-slate-800/80 rounded-2xl p-6 shadow-xl">
+          <div className="relative flex overflow-x-hidden group bg-white dark:bg-slate-900/40 backdrop-blur-lg border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 shadow-xl">
             <motion.div 
               className="flex whitespace-nowrap gap-16"
               animate={{ x: ["0%", "-50%"] }}

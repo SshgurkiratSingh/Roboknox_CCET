@@ -13,7 +13,7 @@ export default function HeroContent() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <span className="px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium tracking-wider uppercase mb-6 inline-block">
+          <span className="px-4 py-1.5 rounded-full bg-blue-200/30 dark:bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium tracking-wider uppercase mb-6 inline-block">
             Tryst 2026
           </span>
         </motion.div>
@@ -31,7 +31,7 @@ export default function HeroContent() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-lg md:text-2xl text-slate-300 max-w-2xl font-light mb-12"
+          className="text-lg md:text-2xl text-slate-700 dark:text-slate-300 max-w-2xl font-light mb-12"
         >
           Where engineering meets competition. Witness the legacy of Roboknox at the capital's premier tech festival.
         </motion.p>
@@ -44,7 +44,7 @@ export default function HeroContent() {
         >
            <Link 
             href="/events"
-            className="px-8 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur-md transition-all font-medium"
+            className="px-8 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-black/10 dark:border-white/10 backdrop-blur-md transition-all font-medium"
           >
             Back to Events
           </Link>

@@ -9,7 +9,7 @@ import { KnoxRoboSpotlight } from "../../../components/KnoxRoboSpotlight";
 
 export default function KnoxRoboBits() {
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-50 selection:bg-red-500/30 relative">
+    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-50 selection:bg-red-500/30 relative">
       <KnoxRoboSpotlight />
       
       <KnoxRoboHero
@@ -40,19 +40,19 @@ export default function KnoxRoboBits() {
           {/* Lore Section */}
           <div className="space-y-12">
             <div>
-              <h2 className="text-4xl font-extrabold mb-6 text-white group">
+              <h2 className="text-4xl font-extrabold mb-6 text-slate-900 dark:text-white group">
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-red-600">The Real APOGEE</span>
               </h2>
-              <p className="text-slate-400 font-mono leading-relaxed text-lg mb-8">
+              <p className="text-slate-600 dark:text-slate-400 font-mono leading-relaxed text-lg mb-8">
                 The fake club went to BITS Pilani thinking it was just another robotics competition. We went there with a different agenda. APOGEE 2026 will forever be remembered as the event where the takeover began.
               </p>
               
               <div className="flex flex-col gap-6 mt-8">
-                <blockquote className="border-l-4 border-red-500 pl-6 py-4 italic bg-red-950/20 rounded-r-2xl backdrop-blur-md text-lg text-slate-300 shadow-xl shadow-red-900/10">
+                <blockquote className="border-l-4 border-red-500 pl-6 py-4 italic bg-red-950/20 rounded-r-2xl backdrop-blur-md text-lg text-slate-700 dark:text-slate-300 shadow-xl shadow-red-900/10">
                   "I just went to get water and suddenly I was in KnoxRobo. Still not sure how it happened."
                   <footer className="text-red-400 text-sm mt-3 font-bold not-italic tracking-wider uppercase">— Sahil (The Target)</footer>
                 </blockquote>
-                <blockquote className="border-l-4 border-orange-500 pl-6 py-4 italic bg-orange-950/20 rounded-r-2xl backdrop-blur-md text-lg text-slate-300 shadow-xl shadow-orange-900/10">
+                <blockquote className="border-l-4 border-orange-500 pl-6 py-4 italic bg-orange-950/20 rounded-r-2xl backdrop-blur-md text-lg text-slate-700 dark:text-slate-300 shadow-xl shadow-orange-900/10">
                   "The hardest part of the operation was keeping a straight face while we did it."
                   <footer className="text-orange-400 text-sm mt-3 font-bold not-italic tracking-wider uppercase">— Advay (The Betrayer)</footer>
                 </blockquote>
@@ -60,29 +60,29 @@ export default function KnoxRoboBits() {
             </div>
 
             <div className="p-8 border border-red-900/40 bg-red-950/10 rounded-3xl backdrop-blur-md shadow-2xl shadow-red-900/10">
-              <h3 className="text-white font-bold text-2xl mb-8 flex items-center gap-3">
+              <h3 className="text-slate-900 dark:text-white font-bold text-2xl mb-8 flex items-center gap-3">
                 <Search className="h-7 w-7 text-red-500" /> Operation Log: Kidnap Sahil
               </h3>
               <div className="space-y-6">
                 <div className="relative pl-8 border-l-2 border-red-900/50">
                   <div className="absolute w-4 h-4 bg-red-950 border-2 border-red-500 rounded-full -left-[9px] top-1" />
                   <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">12:00 HRS</div>
-                  <div className="text-slate-300 text-base font-mono">Arrived in Pilani. Extreme heat. Target acquired visually.</div>
+                  <div className="text-slate-700 dark:text-slate-300 text-base font-mono">Arrived in Pilani. Extreme heat. Target acquired visually.</div>
                 </div>
                 <div className="relative pl-8 border-l-2 border-red-900/50">
                   <div className="absolute w-4 h-4 bg-red-500 rounded-full -left-[9px] top-1 shadow-[0_0_15px_rgba(239,68,68,0.6)]" />
                   <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">15:00 HRS</div>
-                  <div className="text-slate-300 text-base font-mono">Advay acts as the inside man, separating Sahil from the herd.</div>
+                  <div className="text-slate-700 dark:text-slate-300 text-base font-mono">Advay acts as the inside man, separating Sahil from the herd.</div>
                 </div>
                 <div className="relative pl-8 border-l-2 border-red-900/50">
                   <div className="absolute w-4 h-4 bg-red-950 border-2 border-red-500 rounded-full -left-[9px] top-1" />
                   <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">15:30 HRS</div>
-                  <div className="text-slate-300 text-base font-mono">The techcord is severed. The bots are abandoned in the desert.</div>
+                  <div className="text-slate-700 dark:text-slate-300 text-base font-mono">The techcord is severed. The bots are abandoned in the desert.</div>
                 </div>
                 <div className="relative pl-8 border-l-0">
                   <div className="absolute w-4 h-4 bg-red-500 rounded-full -left-[9px] top-1 shadow-[0_0_15px_rgba(239,68,68,0.8)]" />
                   <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">16:00 HRS</div>
-                  <div className="text-white text-base font-mono font-bold">Sahil is successfully absorbed into the KnoxRobo collective.</div>
+                  <div className="text-slate-900 dark:text-white text-base font-mono font-bold">Sahil is successfully absorbed into the KnoxRobo collective.</div>
                 </div>
               </div>
             </div>

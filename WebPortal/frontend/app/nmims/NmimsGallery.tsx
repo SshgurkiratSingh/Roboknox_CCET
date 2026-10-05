@@ -56,7 +56,7 @@ function MagneticImage({ img, isHovered, hasHoveredItem, setHoveredImage }: any)
         y: magneticY,
       }}
       transition={{ layout: { type: "spring", stiffness: 300, damping: 30 } }}
-      className={`relative rounded-3xl overflow-hidden border border-white/10 cursor-crosshair min-w-[200px] shadow-2xl z-10 transition-all duration-300 ${
+      className={`relative rounded-3xl overflow-hidden border border-black/10 dark:border-white/10 cursor-crosshair min-w-[200px] shadow-2xl z-10 transition-all duration-300 ${
         hasHoveredItem && !isHovered ? "opacity-30 grayscale blur-[2px]" : ""
       }`}
     >
@@ -83,12 +83,12 @@ function MagneticImage({ img, isHovered, hasHoveredItem, setHoveredImage }: any)
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className="absolute bottom-0 left-0 right-0 p-4 md:p-6 bg-black/40 backdrop-blur-md border-t border-white/10"
+            className="absolute bottom-0 left-0 right-0 p-4 md:p-6 bg-white/40 dark:bg-black/40 backdrop-blur-md border-t border-black/10 dark:border-white/10"
           >
-            <p className="text-white/90 font-medium text-sm md:text-base tracking-wide">
+            <p className="text-slate-900 dark:text-white/90 font-medium text-sm md:text-base tracking-wide">
               Anviksha 2026 Archive
             </p>
-            <p className="text-white/50 text-xs mt-1 uppercase tracking-widest">
+            <p className="text-slate-900 dark:text-white/50 text-xs mt-1 uppercase tracking-widest">
               Location: NMIMS Campus
             </p>
           </motion.div>
@@ -105,10 +105,10 @@ export default function NmimsGallery() {
     <div className="w-full relative">
       <section className="py-32 px-6 md:px-12 max-w-7xl mx-auto">
         <div className="mb-16 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
             The Epoch
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">
             Experience the memories.
           </p>
         </div>

@@ -52,7 +52,7 @@ export function KnoxRoboHero({
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
-        className="relative z-10 flex flex-col items-center text-center p-8 rounded-3xl backdrop-blur-md bg-black/40 border border-red-900/30 shadow-2xl px-12"
+        className="relative z-10 flex flex-col items-center text-center p-8 rounded-3xl backdrop-blur-md bg-white/40 dark:bg-black/40 border border-red-900/30 shadow-2xl px-12"
       >
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-sm font-semibold uppercase tracking-widest text-red-400 backdrop-blur-md">
           {subtitle}
@@ -62,12 +62,12 @@ export function KnoxRoboHero({
           <GlitchText originalText={title} targetText={targetText} delay={500} duration={2500} />
         </h1>
         
-        <p className="text-xl font-light text-slate-300 tracking-wider mb-6">
+        <p className="text-xl font-light text-slate-700 dark:text-slate-300 tracking-wider mb-6">
           {description}
         </p>
 
         {badges && (
-          <div className="flex flex-wrap justify-center gap-4 text-sm font-mono text-slate-400">
+          <div className="flex flex-wrap justify-center gap-4 text-sm font-mono text-slate-600 dark:text-slate-400">
             {badges}
           </div>
         )}

@@ -53,7 +53,7 @@ export default function IITDGallery() {
           >
             Event Highlights
           </motion.h2>
-          <motion.p variants={itemVariants} className="mt-4 text-slate-400 max-w-2xl mx-auto text-lg">
+          <motion.p variants={itemVariants} className="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">
             A visual showcase of our hardware, systems, and engineering team at the capital's premier technology festival.
           </motion.p>
         </div>
@@ -78,7 +78,7 @@ export default function IITDGallery() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                 <div className="w-full backdrop-blur-md bg-white/10 p-4 rounded-xl border border-white/20 transform translate-y-4 hover:translate-y-0 transition-transform">
-                  <p className="text-white font-semibold">IIT Delhi Chapter</p>
+                  <p className="text-slate-900 dark:text-white font-semibold">IIT Delhi Chapter</p>
                   <p className="text-blue-400 text-sm">Tryst 2026</p>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function IITDGallery() {
         <div className="mb-16 text-center">
           <motion.h2 
             variants={itemVariants}
-            className="text-4xl md:text-5xl font-bold text-white"
+            className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white"
           >
             Kinematics & Control
           </motion.h2>
@@ -101,7 +101,7 @@ export default function IITDGallery() {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl group flex items-center justify-center"
+              className="relative rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-2xl group flex items-center justify-center"
             >
               <video
                 src={src}
@@ -116,9 +116,9 @@ export default function IITDGallery() {
                   video.currentTime = 0;
                 }}
               />
-              <div className="absolute inset-0 pointer-events-none flex items-center justify-center bg-black/40 group-hover:bg-transparent transition-colors duration-300">
+              <div className="absolute inset-0 pointer-events-none flex items-center justify-center bg-white/40 dark:bg-black/40 group-hover:bg-transparent transition-colors duration-300">
                 <div className="w-16 h-16 rounded-full bg-blue-500/80 backdrop-blur-md flex items-center justify-center group-hover:opacity-0 transition-opacity duration-300">
-                  <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-8 h-8 text-slate-900 dark:text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z"/>
                   </svg>
                 </div>

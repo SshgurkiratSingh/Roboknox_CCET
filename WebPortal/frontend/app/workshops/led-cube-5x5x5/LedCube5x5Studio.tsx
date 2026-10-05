@@ -422,10 +422,10 @@ export default function LedCube5x5Studio() {
   return (
     <div className="flex flex-col gap-6">
       {/* ── toolbar ── */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 px-5 py-3">
         <div className="flex items-center gap-2">
           <input
-            className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="rounded-lg border border-slate-700 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
             value={sceneName}
             onChange={(e) => setSceneName(e.target.value)}
             placeholder="Scene name"
@@ -436,13 +436,13 @@ export default function LedCube5x5Studio() {
         <div className="flex flex-wrap items-center gap-2">
           {/* Undo / Redo */}
           <button onClick={undo} disabled={histIdx <= 0} title="Undo"
-            className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs text-slate-300 hover:bg-slate-700 disabled:opacity-30">↩</button>
+            className="rounded-lg border border-slate-700 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-700 disabled:opacity-30">↩</button>
           <button onClick={redo} disabled={histIdx >= history.length - 1} title="Redo"
-            className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs text-slate-300 hover:bg-slate-700 disabled:opacity-30">↪</button>
+            className="rounded-lg border border-slate-700 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-700 disabled:opacity-30">↪</button>
 
           {/* Paint mode */}
           <button onClick={() => setPaintMode((p) => !p)}
-            className={`rounded-lg border px-2.5 py-1.5 text-xs transition ${paintMode ? "border-blue-500 bg-blue-500/20 text-blue-300" : "border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>
+            className={`rounded-lg border px-2.5 py-1.5 text-xs transition ${paintMode ? "border-blue-500 bg-blue-200/60 dark:bg-blue-500/20 text-blue-300" : "border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700"}`}>
             🖌 Paint
           </button>
 
@@ -454,25 +454,25 @@ export default function LedCube5x5Studio() {
 
           {/* Export */}
           <button onClick={exportJSON}
-            className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs text-slate-300 hover:bg-slate-700">
+            className="rounded-lg border border-slate-700 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-700">
             ⬇ JSON
           </button>
           <button onClick={buildCode}
-            className="rounded-lg border border-blue-600 bg-blue-600/20 px-2.5 py-1.5 text-xs text-blue-300 hover:bg-blue-600/30">
+            className="rounded-lg border border-blue-600 bg-blue-200/60 dark:bg-blue-600/20 px-2.5 py-1.5 text-xs text-blue-300 hover:bg-blue-600/30">
             {"</>"} Arduino
           </button>
           <button onClick={() => setShowImport(true)}
-            className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs text-slate-300 hover:bg-slate-700">
+            className="rounded-lg border border-slate-700 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-700">
             ⬆ Import
           </button>
         </div>
       </div>
 
       {/* ── tabs ── */}
-      <div className="flex gap-1 rounded-xl border border-slate-800 bg-slate-900/50 p-1">
+      <div className="flex gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-1">
         {(["edit", "preview", "code"] as const).map((t) => (
           <button key={t} onClick={() => setTab(t)}
-            className={`flex-1 rounded-lg py-2 text-sm font-medium transition ${tab === t ? "bg-blue-600 text-white" : "text-slate-400 hover:text-white"}`}>
+            className={`flex-1 rounded-lg py-2 text-sm font-medium transition ${tab === t ? "bg-blue-600 text-slate-900 dark:text-white" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:text-white"}`}>
             {t === "edit" ? "Edit Frames" : t === "preview" ? "Layer Preview" : "Arduino Code"}
           </button>
         ))}
@@ -484,12 +484,12 @@ export default function LedCube5x5Studio() {
           {/* Left: layer selector + grid */}
           <div className="flex flex-col gap-4">
             {/* Layer tabs */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Layer (Z-axis)</p>
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Layer (Z-axis)</p>
               <div className="flex gap-2">
                 {Array.from({ length: SIZE }, (_, i) => (
                   <button key={i} onClick={() => setActiveLayer(i)}
-                    className={`flex-1 rounded-lg py-2 text-sm font-bold transition ${activeLayer === i ? "bg-blue-600 text-white" : "bg-slate-800 text-slate-400 hover:bg-slate-700"}`}>
+                    className={`flex-1 rounded-lg py-2 text-sm font-bold transition ${activeLayer === i ? "bg-blue-600 text-slate-900 dark:text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-700"}`}>
                     {i + 1}
                   </button>
                 ))}
@@ -500,9 +500,9 @@ export default function LedCube5x5Studio() {
             </div>
 
             {/* 5×5 editing grid */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
               <div className="mb-3 flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                   Layer {activeLayer + 1} Grid
                 </p>
                 <span className="text-xs text-slate-500">
@@ -524,7 +524,7 @@ export default function LedCube5x5Studio() {
                         className={`aspect-square w-full rounded-lg border transition-all duration-75 ${
                           on
                             ? "border-blue-400 bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]"
-                            : "border-slate-700 bg-slate-800 hover:border-slate-500 hover:bg-slate-700"
+                            : "border-slate-700 bg-slate-100 dark:bg-slate-800 hover:border-slate-500 hover:bg-slate-700"
                         }`}
                       />
                     );
@@ -534,8 +534,8 @@ export default function LedCube5x5Studio() {
             </div>
 
             {/* Quick patterns */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Patterns (this frame)</p>
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Quick Patterns (this frame)</p>
               <div className="grid grid-cols-3 gap-2">
                 {([
                   ["All On", patternAll],
@@ -548,7 +548,7 @@ export default function LedCube5x5Studio() {
                   ["Clear", makeEmptyCube],
                 ] as [string, () => number[][][]][]).map(([label, fn]) => (
                   <button key={label} onClick={() => applyPattern(fn)}
-                    className="rounded-lg border border-slate-700 bg-slate-800 px-2 py-1.5 text-xs text-slate-300 hover:bg-slate-700 hover:text-white transition">
+                    className="rounded-lg border border-slate-700 bg-slate-100 dark:bg-slate-800 px-2 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-700 hover:text-slate-900 dark:text-white transition">
                     {label}
                   </button>
                 ))}
@@ -556,8 +556,8 @@ export default function LedCube5x5Studio() {
             </div>
 
             {/* Built-in animations */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Load Animation</p>
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Load Animation</p>
               <div className="grid grid-cols-2 gap-2">
                 {([
                   ["Layer Scan", generateScanFrames, "Layer Scan"],
@@ -574,13 +574,13 @@ export default function LedCube5x5Studio() {
             </div>
 
             {/* Frame delay */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Frame Delay</p>
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Frame Delay</p>
               <div className="flex items-center gap-3">
                 <input type="range" min={40} max={2000} step={20} value={activeFrame.delayMs}
                   onChange={(e) => updateDelay(Number(e.target.value))}
                   className="flex-1 accent-blue-500" />
-                <span className="text-sm text-white w-14 text-right">{activeFrame.delayMs}ms</span>
+                <span className="text-sm text-slate-900 dark:text-white w-14 text-right">{activeFrame.delayMs}ms</span>
               </div>
             </div>
           </div>
@@ -588,9 +588,9 @@ export default function LedCube5x5Studio() {
           {/* Right: frame strip + all-layers view */}
           <div className="flex flex-col gap-4">
             {/* Frame strip */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
               <div className="mb-3 flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                   Frames — {frames.length} total
                 </p>
                 <div className="flex gap-2">
@@ -599,7 +599,7 @@ export default function LedCube5x5Studio() {
                     + Add
                   </button>
                   <button onClick={duplicateFrame}
-                    className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 text-xs text-slate-300 hover:bg-slate-700">
+                    className="rounded-lg border border-slate-700 bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-700">
                     ⎘ Dupe
                   </button>
                   <button onClick={deleteFrame}
@@ -616,7 +616,7 @@ export default function LedCube5x5Studio() {
                       className={`flex shrink-0 flex-col items-center gap-1 rounded-xl border p-2 transition ${
                         fi === activeFrameIdx
                           ? "border-blue-500 bg-blue-500/15"
-                          : "border-slate-700 bg-slate-800 hover:border-slate-600"
+                          : "border-slate-700 bg-slate-100 dark:bg-slate-800 hover:border-slate-600"
                       }`}>
                       {/* Mini 5×5 thumbnail — show active layer */}
                       <div className="grid gap-0.5" style={{ gridTemplateColumns: `repeat(5, 6px)` }}>
@@ -628,7 +628,7 @@ export default function LedCube5x5Studio() {
                           )),
                         )}
                       </div>
-                      <span className="text-[10px] text-slate-400">F{fi + 1}</span>
+                      <span className="text-[10px] text-slate-600 dark:text-slate-400">F{fi + 1}</span>
                       <span className="text-[9px] text-slate-600">{onCount}</span>
                     </button>
                   );
@@ -637,8 +637,8 @@ export default function LedCube5x5Studio() {
             </div>
 
             {/* All-layers view */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 All Layers — Frame {activeFrameIdx + 1} {isPlaying ? `(Playing: F${playIdx + 1})` : ""}
               </p>
               <div className="grid grid-cols-5 gap-3">
@@ -648,8 +648,8 @@ export default function LedCube5x5Studio() {
                   return (
                     <div key={z}
                       onClick={() => setActiveLayer(z)}
-                      className={`cursor-pointer rounded-xl border p-2 transition ${activeLayer === z && !isPlaying ? "border-blue-500 bg-blue-500/10" : "border-slate-700 bg-slate-800/60 hover:border-slate-600"}`}>
-                      <p className="mb-1.5 text-center text-[10px] text-slate-400">L{z + 1}</p>
+                      className={`cursor-pointer rounded-xl border p-2 transition ${activeLayer === z && !isPlaying ? "border-blue-500 bg-blue-200/30 dark:bg-blue-500/10" : "border-slate-700 bg-slate-100 dark:bg-slate-800/60 hover:border-slate-600"}`}>
+                      <p className="mb-1.5 text-center text-[10px] text-slate-600 dark:text-slate-400">L{z + 1}</p>
                       <div className="grid gap-0.5 justify-center" style={{ gridTemplateColumns: `repeat(5, 8px)` }}>
                         {Array.from({ length: SIZE }, (_, y) =>
                           Array.from({ length: SIZE }, (_, x) => (
@@ -667,18 +667,18 @@ export default function LedCube5x5Studio() {
             </div>
 
             {/* Wiring reference */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Wiring Reference</p>
-              <div className="grid grid-cols-2 gap-3 text-xs text-slate-400">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Wiring Reference</p>
+              <div className="grid grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-400">
                 <div>
-                  <p className="font-semibold text-slate-300 mb-1">Shift Registers (74HC595)</p>
+                  <p className="font-semibold text-slate-700 dark:text-slate-300 mb-1">Shift Registers (74HC595)</p>
                   <p>DATA → Arduino pin 11</p>
                   <p>CLOCK → Arduino pin 12</p>
                   <p>LATCH → Arduino pin 13</p>
                   <p>3 ICs per layer × 5 layers = 15 ICs</p>
                 </div>
                 <div>
-                  <p className="font-semibold text-slate-300 mb-1">Layer Enable Pins</p>
+                  <p className="font-semibold text-slate-700 dark:text-slate-300 mb-1">Layer Enable Pins</p>
                   <p>Layer 1 (bottom) → pin 2</p>
                   <p>Layer 2 → pin 3</p>
                   <p>Layer 3 → pin 4</p>
@@ -693,9 +693,9 @@ export default function LedCube5x5Studio() {
 
       {/* ══════ PREVIEW TAB ══════ */}
       {tab === "preview" && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6">
           <div className="mb-4 flex items-center justify-between">
-            <p className="text-sm font-semibold text-white">Layer-by-layer Preview</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">Layer-by-layer Preview</p>
             <button onClick={() => { setIsPlaying((p) => !p); setPlayIdx(0); }}
               className={`rounded-lg border px-3 py-1.5 text-xs ${isPlaying ? "border-red-500 bg-red-500/20 text-red-300" : "border-green-500 bg-green-500/20 text-green-300"}`}>
               {isPlaying ? "⏹ Stop" : "▶ Animate"}
@@ -704,8 +704,8 @@ export default function LedCube5x5Studio() {
           <div className="grid grid-cols-5 gap-4">
             {Array.from({ length: SIZE }, (_, z) => (
               <div key={z} className="flex flex-col items-center gap-2">
-                <span className="text-xs text-slate-400 font-semibold">Layer {z + 1}</span>
-                <div className="rounded-xl border border-slate-700 bg-slate-800 p-3">
+                <span className="text-xs text-slate-600 dark:text-slate-400 font-semibold">Layer {z + 1}</span>
+                <div className="rounded-xl border border-slate-700 bg-slate-100 dark:bg-slate-800 p-3">
                   <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(5, 14px)` }}>
                     {Array.from({ length: SIZE }, (_, y) =>
                       Array.from({ length: SIZE }, (_, x) => (
@@ -736,12 +736,12 @@ export default function LedCube5x5Studio() {
       {tab === "code" && (
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
               Arduino Mega sketch — {frames.length} frames, {frames.length * 20} bytes of pattern data
             </p>
             <div className="flex gap-2">
               <button onClick={buildCode}
-                className="rounded-lg border border-blue-600 bg-blue-600/20 px-3 py-1.5 text-xs text-blue-300 hover:bg-blue-600/30">
+                className="rounded-lg border border-blue-600 bg-blue-200/60 dark:bg-blue-600/20 px-3 py-1.5 text-xs text-blue-300 hover:bg-blue-600/30">
                 Regenerate
               </button>
               {generatedCode && (
@@ -753,14 +753,14 @@ export default function LedCube5x5Studio() {
             </div>
           </div>
           {generatedCode ? (
-            <pre className="overflow-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 text-xs text-slate-300 leading-relaxed" style={{ maxHeight: "65vh" }}>
+            <pre className="overflow-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed" style={{ maxHeight: "65vh" }}>
               {generatedCode}
             </pre>
           ) : (
             <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-slate-700 p-16 text-slate-500">
               <p>Click &ldquo;{"</>"}  Arduino&rdquo; in the toolbar or</p>
               <button onClick={buildCode}
-                className="rounded-lg border border-blue-600 bg-blue-600/20 px-4 py-2 text-sm text-blue-300 hover:bg-blue-600/30">
+                className="rounded-lg border border-blue-600 bg-blue-200/60 dark:bg-blue-600/20 px-4 py-2 text-sm text-blue-300 hover:bg-blue-600/30">
                 Generate Arduino Code
               </button>
             </div>
@@ -771,15 +771,15 @@ export default function LedCube5x5Studio() {
       {/* ══════ IMPORT MODAL ══════ */}
       {showImport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-6">
-            <h3 className="mb-2 text-lg font-semibold text-white">Import Scene</h3>
-            <p className="mb-4 text-sm text-slate-400">Load a previously exported 5×5×5 JSON scene file.</p>
+          <div className="w-full max-w-sm rounded-2xl border border-slate-700 bg-white dark:bg-slate-900 p-6">
+            <h3 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">Import Scene</h3>
+            <p className="mb-4 text-sm text-slate-600 dark:text-slate-400">Load a previously exported 5×5×5 JSON scene file.</p>
             <input type="file" accept=".json" ref={fileInputRef}
               onChange={(e) => e.target.files?.[0] && importJSON(e.target.files[0])}
-              className="block w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-300 file:mr-3 file:rounded file:border-0 file:bg-blue-600 file:px-3 file:py-1 file:text-xs file:text-white" />
+              className="block w-full rounded-lg border border-slate-700 bg-slate-100 dark:bg-slate-800 px-3 py-2 text-sm text-slate-700 dark:text-slate-300 file:mr-3 file:rounded file:border-0 file:bg-blue-600 file:px-3 file:py-1 file:text-xs file:text-slate-900 dark:text-white" />
             <div className="mt-4 flex justify-end gap-2">
               <button onClick={() => setShowImport(false)}
-                className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-400 hover:bg-slate-800">
+                className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:bg-slate-800">
                 Cancel
               </button>
             </div>

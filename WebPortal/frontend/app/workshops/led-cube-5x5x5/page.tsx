@@ -4,7 +4,7 @@ import LedCube5x5Studio from "./LedCube5x5Studio";
 
 export default function LedCube5x5Page() {
   return (
-    <div className="min-h-screen bg-slate-950 text-white min-w-full">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white min-w-full">
       <div className="mx-auto flex w-full flex-col gap-10 px-6 py-14">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -12,7 +12,7 @@ export default function LedCube5x5Page() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/workshops"
-                className="text-sm text-slate-400 transition hover:text-blue-300"
+                className="text-sm text-slate-600 dark:text-slate-400 transition hover:text-blue-300"
               >
                 ← Back to workshops
               </Link>
@@ -23,17 +23,17 @@ export default function LedCube5x5Page() {
             <h1 className="mt-4 text-4xl font-semibold leading-tight">
               5×5×5 LED Cube Studio
             </h1>
-            <p className="mt-3 max-w-2xl text-lg text-slate-300">
+            <p className="mt-3 max-w-2xl text-lg text-slate-700 dark:text-slate-300">
               Design animation frames for a 5×5×5 LED cube (125 LEDs). Toggle
               LEDs layer by layer, build multi-frame sequences, and export
               ready-to-upload Arduino code.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2 text-xs text-slate-400">
-              <span className="rounded-full bg-slate-800/60 px-3 py-1">Advanced</span>
-              <span className="rounded-full bg-slate-800/60 px-3 py-1">4–5 hours</span>
-              <span className="rounded-full bg-slate-800/60 px-3 py-1">125 LEDs</span>
-              <span className="rounded-full bg-slate-800/60 px-3 py-1">74HC595 shift registers</span>
-              <span className="rounded-full bg-slate-800/60 px-3 py-1">Arduino Mega</span>
+            <div className="mt-5 flex flex-wrap gap-2 text-xs text-slate-600 dark:text-slate-400">
+              <span className="rounded-full bg-slate-100 dark:bg-slate-800/60 px-3 py-1">Advanced</span>
+              <span className="rounded-full bg-slate-100 dark:bg-slate-800/60 px-3 py-1">4–5 hours</span>
+              <span className="rounded-full bg-slate-100 dark:bg-slate-800/60 px-3 py-1">125 LEDs</span>
+              <span className="rounded-full bg-slate-100 dark:bg-slate-800/60 px-3 py-1">74HC595 shift registers</span>
+              <span className="rounded-full bg-slate-100 dark:bg-slate-800/60 px-3 py-1">Arduino Mega</span>
             </div>
           </div>
 

@@ -39,7 +39,7 @@ const MEDIA = [
     overlays: [
       { id: "o1", type: "title", text: "OMNI-CHILL", className: "top-[40%] left-[10%] -rotate-3 text-5xl" },
       { id: "o2", type: "stamp", text: "11:30 HRS // OAT LAWN", className: "top-[30%] left-[10%]" },
-      { id: "o3", type: "caption", text: "The fake club is debugging a Null Pointer Exception. We're debugging our latte order.", className: "top-[52%] left-[10%] w-[80%] text-left bg-black/50 p-2 rounded" }
+      { id: "o3", type: "caption", text: "The fake club is debugging a Null Pointer Exception. We're debugging our latte order.", className: "top-[52%] left-[10%] w-[80%] text-left bg-white/50 dark:bg-black/50 p-2 rounded" }
     ]
   },
   { 
@@ -192,25 +192,25 @@ export function KnoxRoboExperienceZone({ onClose }: { onClose?: () => void }) {
     switch(overlay.type) {
       case 'badge':
         return (
-          <div key={overlay.id} className={`absolute z-30 ${overlay.className} bg-red-600 text-white text-xs md:text-sm font-bold uppercase tracking-widest px-3 py-1.5 rounded shadow-2xl border border-red-400 drop-shadow-[0_0_15px_rgba(220,38,38,1)]`}>
+          <div key={overlay.id} className={`absolute z-30 ${overlay.className} bg-red-600 text-slate-900 dark:text-white text-xs md:text-sm font-bold uppercase tracking-widest px-3 py-1.5 rounded shadow-2xl border border-red-400 drop-shadow-[0_0_15px_rgba(220,38,38,1)]`}>
             {overlay.text}
           </div>
         );
       case 'caption':
         return (
-          <p key={overlay.id} className={`absolute z-30 ${overlay.className} text-white font-medium text-lg md:text-xl leading-snug drop-shadow-[0_3px_5px_rgba(0,0,0,1)]`}>
+          <p key={overlay.id} className={`absolute z-30 ${overlay.className} text-slate-900 dark:text-white font-medium text-lg md:text-xl leading-snug drop-shadow-[0_3px_5px_rgba(0,0,0,1)]`}>
             {overlay.text}
           </p>
         );
       case 'title':
         return (
-          <h2 key={overlay.id} className={`absolute z-30 ${overlay.className} text-white font-black uppercase tracking-tighter drop-shadow-[0_4px_10px_rgba(220,38,38,1)]`}>
+          <h2 key={overlay.id} className={`absolute z-30 ${overlay.className} text-slate-900 dark:text-white font-black uppercase tracking-tighter drop-shadow-[0_4px_10px_rgba(220,38,38,1)]`}>
             {overlay.text}
           </h2>
         );
       case 'stamp':
         return (
-          <div key={overlay.id} className={`absolute z-30 ${overlay.className} bg-black/80 text-slate-200 text-sm font-mono px-4 py-2 rounded-lg border border-white/30 shadow-2xl flex items-center gap-2 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]`}>
+          <div key={overlay.id} className={`absolute z-30 ${overlay.className} bg-black/80 text-slate-800 dark:text-slate-200 text-sm font-mono px-4 py-2 rounded-lg border border-white/30 shadow-2xl flex items-center gap-2 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]`}>
             <span className="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,1)]" />
             {overlay.text}
           </div>
@@ -243,19 +243,19 @@ export function KnoxRoboExperienceZone({ onClose }: { onClose?: () => void }) {
 
       {/* Close button (top right of screen) */}
       <div className="absolute top-6 right-6 z-50">
-        <button onClick={handleClose} className="w-12 h-12 bg-black/50 hover:bg-red-600/80 rounded-full flex items-center justify-center text-white backdrop-blur-md transition-all border border-white/30 hover:border-red-500/50 shadow-2xl">
+        <button onClick={handleClose} className="w-12 h-12 bg-white/50 dark:bg-black/50 hover:bg-red-600/80 rounded-full flex items-center justify-center text-slate-900 dark:text-white backdrop-blur-md transition-all border border-white/30 hover:border-red-500/50 shadow-2xl">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
 
       {/* Left/Right Screen Navigation (Desktop) */}
       <div className="hidden md:flex absolute inset-y-0 left-10 items-center z-40">
-        <button onClick={prevMedia} className="w-14 h-14 bg-black/50 hover:bg-red-600/80 rounded-full flex items-center justify-center text-white backdrop-blur-md transition-all border border-white/30 hover:border-red-500/50 shadow-2xl">
+        <button onClick={prevMedia} className="w-14 h-14 bg-white/50 dark:bg-black/50 hover:bg-red-600/80 rounded-full flex items-center justify-center text-slate-900 dark:text-white backdrop-blur-md transition-all border border-white/30 hover:border-red-500/50 shadow-2xl">
           <ChevronLeft className="w-8 h-8 -ml-1" />
         </button>
       </div>
       <div className="hidden md:flex absolute inset-y-0 right-10 items-center z-40">
-        <button onClick={nextMedia} className="w-14 h-14 bg-black/50 hover:bg-red-600/80 rounded-full flex items-center justify-center text-white backdrop-blur-md transition-all border border-white/30 hover:border-red-500/50 shadow-2xl">
+        <button onClick={nextMedia} className="w-14 h-14 bg-white/50 dark:bg-black/50 hover:bg-red-600/80 rounded-full flex items-center justify-center text-slate-900 dark:text-white backdrop-blur-md transition-all border border-white/30 hover:border-red-500/50 shadow-2xl">
           <ChevronRight className="w-8 h-8 ml-1" />
         </button>
       </div>
@@ -263,7 +263,7 @@ export function KnoxRoboExperienceZone({ onClose }: { onClose?: () => void }) {
       {/* The Story Container (The exact DOM node that will be exported) */}
       <div 
         ref={storyRef}
-        className="relative z-10 w-full max-w-[400px] aspect-[9/16] h-[80vh] bg-black rounded-[2rem] overflow-hidden shadow-[0_0_80px_rgba(220,38,38,0.2)] border-2 border-slate-800"
+        className="relative z-10 w-full max-w-[400px] aspect-[9/16] h-[80vh] bg-black rounded-[2rem] overflow-hidden shadow-[0_0_80px_rgba(220,38,38,0.2)] border-2 border-slate-200 dark:border-slate-800"
       >
         
         {/* INNER BLURRED BACKGROUND (Ensures no black bars when exporting) */}
@@ -335,12 +335,12 @@ export function KnoxRoboExperienceZone({ onClose }: { onClose?: () => void }) {
         {/* Top left fixed branding logo */}
         <div className="absolute top-6 left-6 z-40 flex items-center gap-2 pointer-events-none drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
            <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shadow-[0_0_10px_rgba(239,68,68,1)]" />
-           <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-white">KNOXROBO</h2>
+           <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-slate-900 dark:text-white">KNOXROBO</h2>
         </div>
 
         {/* Middle: Pause Icon (if paused video) */}
         {activeMedia.type === 'video' && !isPlaying && !isPreparingDownload && !isCapturing && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 z-40 bg-red-600/60 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-red-500/50 shadow-[0_0_30px_rgba(220,38,38,0.5)] pointer-events-none">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 z-40 bg-red-600/60 backdrop-blur-md rounded-full flex items-center justify-center text-slate-900 dark:text-white border border-red-500/50 shadow-[0_0_30px_rgba(220,38,38,0.5)] pointer-events-none">
             <Play className="h-12 w-12 ml-2 drop-shadow-md" />
           </div>
         )}
@@ -355,7 +355,7 @@ export function KnoxRoboExperienceZone({ onClose }: { onClose?: () => void }) {
         <button 
           onClick={captureFrame}
           disabled={isCapturing}
-          className="pointer-events-auto flex items-center justify-center gap-3 w-full max-w-[350px] bg-red-700 hover:bg-red-600 text-white px-8 py-4 rounded-xl font-extrabold uppercase tracking-widest transition-all shadow-[0_0_40px_rgba(220,38,38,0.6)] hover:shadow-[0_0_60px_rgba(220,38,38,0.8)] hover:scale-105 active:scale-95 disabled:opacity-50 border border-red-500"
+          className="pointer-events-auto flex items-center justify-center gap-3 w-full max-w-[350px] bg-red-700 hover:bg-red-600 text-slate-900 dark:text-white px-8 py-4 rounded-xl font-extrabold uppercase tracking-widest transition-all shadow-[0_0_40px_rgba(220,38,38,0.6)] hover:shadow-[0_0_60px_rgba(220,38,38,0.8)] hover:scale-105 active:scale-95 disabled:opacity-50 border border-red-500"
         >
           <Download className="h-5 w-5" />
           <span>{isCapturing ? "Exporting Data..." : "Export Takeover Data"}</span>

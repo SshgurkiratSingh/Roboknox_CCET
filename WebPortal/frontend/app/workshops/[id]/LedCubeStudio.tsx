@@ -136,7 +136,7 @@ export default function LedCubeStudio({ initialFrames }: LedCubeStudioProps) {
   const Led3DBox = ({ isOn, size = 40 }: { isOn: boolean; size?: number }) => {
     const onClasses = isOn
       ? "border-blue-400 bg-blue-400/90 shadow-[0_0_15px_rgba(52,211,153,0.8)]"
-      : "border-slate-600 bg-slate-900/60";
+      : "border-slate-600 bg-white dark:bg-slate-900/60";
 
     const faceStyle = (
       translateZ: number,
@@ -600,12 +600,12 @@ void loop() {
   return (
     <section
       id="cube-studio"
-      className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6"
+      className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 className="text-xl font-semibold">LED Cube Code Studio</h3>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             {sceneName} {sceneDescription && `- ${sceneDescription}`}
           </p>
         </div>
@@ -643,18 +643,18 @@ void loop() {
             ⬆ Export
           </button>
         </div>
-        <div className="flex items-center gap-3 text-xs text-slate-400">
-          <span className="rounded-full bg-slate-800/60 px-3 py-1">
+        <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
+          <span className="rounded-full bg-slate-100 dark:bg-slate-800/60 px-3 py-1">
             Frames: {frames.length}
           </span>
-          <span className="rounded-full bg-slate-800/60 px-3 py-1">
+          <span className="rounded-full bg-slate-100 dark:bg-slate-800/60 px-3 py-1">
             Frame {activeFrameIndex + 1} delay: {activeFrame.delayMs}ms
           </span>
         </div>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-5">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               {frames.map((_, index) => (
@@ -665,7 +665,7 @@ void loop() {
                   className={`h-9 w-9 rounded-xl border text-xs font-semibold transition ${
                     activeFrameIndex === index
                       ? "border-blue-400 bg-blue-400/20 text-blue-200"
-                      : "border-slate-700 text-slate-400 hover:border-slate-500"
+                      : "border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-500"
                   }`}
                 >
                   {index + 1}
@@ -677,7 +677,7 @@ void loop() {
                 type="button"
                 onClick={undo}
                 disabled={historyIndex <= 0}
-                className="rounded-full border border-slate-700 px-3 py-1 text-slate-300 transition hover:border-slate-500 disabled:opacity-30"
+                className="rounded-full border border-slate-700 px-3 py-1 text-slate-700 dark:text-slate-300 transition hover:border-slate-500 disabled:opacity-30"
                 title="Undo (Ctrl+Z)"
               >
                 ↶ Undo
@@ -686,7 +686,7 @@ void loop() {
                 type="button"
                 onClick={redo}
                 disabled={historyIndex >= history.length - 1}
-                className="rounded-full border border-slate-700 px-3 py-1 text-slate-300 transition hover:border-slate-500 disabled:opacity-30"
+                className="rounded-full border border-slate-700 px-3 py-1 text-slate-700 dark:text-slate-300 transition hover:border-slate-500 disabled:opacity-30"
                 title="Redo (Ctrl+Y)"
               >
                 ↷ Redo
@@ -701,14 +701,14 @@ void loop() {
               <button
                 type="button"
                 onClick={duplicateFrame}
-                className="rounded-full border border-slate-700 px-3 py-1 text-slate-300 transition hover:border-slate-500"
+                className="rounded-full border border-slate-700 px-3 py-1 text-slate-700 dark:text-slate-300 transition hover:border-slate-500"
               >
                 Duplicate
               </button>
               <button
                 type="button"
                 onClick={clearFrame}
-                className="rounded-full border border-slate-700 px-3 py-1 text-slate-300 transition hover:border-slate-500"
+                className="rounded-full border border-slate-700 px-3 py-1 text-slate-700 dark:text-slate-300 transition hover:border-slate-500"
               >
                 Clear
               </button>
@@ -730,7 +730,7 @@ void loop() {
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                   viewMode === "grid"
                     ? "bg-blue-400/20 text-blue-300"
-                    : "text-slate-400 hover:text-slate-300"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:text-slate-300"
                 }`}
               >
                 Grid
@@ -741,7 +741,7 @@ void loop() {
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                   viewMode === "3d"
                     ? "bg-blue-400/20 text-blue-300"
-                    : "text-slate-400 hover:text-slate-300"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:text-slate-300"
                 }`}
               >
                 3D
@@ -752,7 +752,7 @@ void loop() {
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                   viewMode === "layers"
                     ? "bg-blue-400/20 text-blue-300"
-                    : "text-slate-400 hover:text-slate-300"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:text-slate-300"
                 }`}
               >
                 All Layers
@@ -766,7 +766,7 @@ void loop() {
                 onChange={(e) => setPaintMode(e.target.checked)}
                 className="h-4 w-4 rounded border-slate-700"
               />
-              <span className="text-slate-400">Paint mode (click & drag)</span>
+              <span className="text-slate-600 dark:text-slate-400">Paint mode (click & drag)</span>
             </label>
 
             <div className="flex flex-wrap gap-1">
@@ -776,7 +776,7 @@ void loop() {
                   key={pattern}
                   type="button"
                   onClick={() => applyPattern(pattern)}
-                  className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-300 transition hover:border-blue-400/60 hover:text-blue-300"
+                  className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-700 dark:text-slate-300 transition hover:border-blue-400/60 hover:text-blue-300"
                 >
                   {pattern}
                 </button>
@@ -798,9 +798,9 @@ void loop() {
 
           <div className="mt-6 grid gap-6">
             {viewMode === "grid" ? (
-              <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4">
+              <div className="rounded-2xl border border-blue-400/20 bg-slate-50 dark:bg-slate-950/70 p-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
                     Single layer grid - Select layer and click LEDs to toggle
                   </p>
                   <div className="flex items-center gap-2">
@@ -816,7 +816,7 @@ void loop() {
                           className={`h-8 w-16 rounded-lg border text-xs font-semibold transition ${
                             activeLayer === z
                               ? "border-blue-400 bg-blue-400/20 text-blue-300"
-                              : "border-slate-700 text-slate-400 hover:border-slate-500"
+                              : "border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-500"
                           }`}
                         >
                           Layer {z}
@@ -826,7 +826,7 @@ void loop() {
                   </div>
                 </div>
                 <div className="mt-6 flex justify-center">
-                  <div className="inline-block rounded-2xl border border-blue-400/30 bg-slate-900/60 p-6">
+                  <div className="inline-block rounded-2xl border border-blue-400/30 bg-white dark:bg-slate-900/60 p-6">
                     <div className="mb-3 text-center text-sm font-semibold text-blue-300">
                       Layer {activeLayer}
                     </div>
@@ -845,7 +845,7 @@ void loop() {
                             className={`h-16 w-16 rounded-xl border-2 transition hover:scale-105 ${
                               cell
                                 ? "border-blue-400 bg-blue-400/90 shadow-[0_0_20px_rgba(52,211,153,0.8)]"
-                                : "border-slate-600 bg-slate-900/80 hover:border-blue-400/60"
+                                : "border-slate-600 bg-white dark:bg-slate-900/80 hover:border-blue-400/60"
                             }`}
                             title={`LED [${x}, ${y}, ${activeLayer}]`}
                           >
@@ -865,10 +865,10 @@ void loop() {
                 </div>
               </div>
             ) : viewMode === "3d" ? (
-              <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4">
+              <div className="rounded-2xl border border-blue-400/20 bg-slate-50 dark:bg-slate-950/70 p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
                       Interactive 3D cube - Click LEDs to toggle
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
@@ -914,7 +914,7 @@ void loop() {
                               className={`h-10 w-10 rounded-lg border transition hover:scale-110 ${
                                 led.on
                                   ? "border-blue-400 bg-blue-400/90 shadow-[0_0_15px_rgba(52,211,153,0.8)]"
-                                  : "border-slate-600 bg-slate-900/60 hover:border-blue-400/60"
+                                  : "border-slate-600 bg-white dark:bg-slate-900/60 hover:border-blue-400/60"
                               }`}
                               style={{
                                 backfaceVisibility: "visible",
@@ -926,7 +926,7 @@ void loop() {
                       ))}
                     </div>
                   </div>
-                  <div className="grid gap-3 text-xs text-slate-400">
+                  <div className="grid gap-3 text-xs text-slate-600 dark:text-slate-400">
                     <label className="flex items-center justify-between gap-3">
                       Rotate X ({rotateX}°)
                       <input
@@ -957,10 +957,10 @@ void loop() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4">
+              <div className="rounded-2xl border border-blue-400/20 bg-slate-50 dark:bg-slate-950/70 p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
                       Layer-by-layer editing - Click LEDs to toggle
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
@@ -977,7 +977,7 @@ void loop() {
                         className={`h-8 w-8 rounded-lg border text-xs font-semibold transition ${
                           activeLayer === z
                             ? "border-blue-400 bg-blue-400/20 text-blue-300"
-                            : "border-slate-700 text-slate-400 hover:border-slate-500"
+                            : "border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-500"
                         }`}
                       >
                         L{z}
@@ -995,7 +995,7 @@ void loop() {
                         className={`grid grid-cols-3 gap-2 rounded-xl border p-3 transition ${
                           activeLayer === z
                             ? "border-blue-400/40 bg-blue-400/5"
-                            : "border-slate-800 bg-slate-900/40"
+                            : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40"
                         }`}
                       >
                         {activeCube[z].map((row, y) =>
@@ -1012,7 +1012,7 @@ void loop() {
                               className={`h-10 w-10 rounded-lg border transition hover:scale-105 ${
                                 cell
                                   ? "border-blue-400 bg-blue-400/90 shadow-[0_0_12px_rgba(52,211,153,0.6)]"
-                                  : "border-slate-700 bg-slate-900/60 hover:border-blue-400/60"
+                                  : "border-slate-700 bg-white dark:bg-slate-900/60 hover:border-blue-400/60"
                               }`}
                               title={`[${x}, ${y}, ${z}]`}
                             />
@@ -1025,9 +1025,9 @@ void loop() {
               </div>
             )}
 
-            <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4">
-              <p className="text-xs text-slate-400">Frame settings</p>
-              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+            <div className="rounded-2xl border border-blue-400/20 bg-slate-50 dark:bg-slate-950/70 p-4">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Frame settings</p>
+              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
                 <label className="flex items-center gap-2">
                   Frame delay (ms)
                   <input
@@ -1038,7 +1038,7 @@ void loop() {
                     onChange={(event) =>
                       updateFrameDelay(Number(event.target.value))
                     }
-                    className="w-24 rounded-lg border border-slate-700 bg-slate-900/60 px-2 py-1 text-sm text-white"
+                    className="w-24 rounded-lg border border-slate-700 bg-white dark:bg-slate-900/60 px-2 py-1 text-sm text-slate-900 dark:text-white"
                   />
                 </label>
                 <div className="flex items-center gap-2">
@@ -1052,16 +1052,16 @@ void loop() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-xl font-semibold">3D Animation Preview</h3>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-slate-600 dark:text-slate-400">
                 Watch your animation play in real-time on the 3D cube.
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs text-slate-400">
-              <span className="rounded-full bg-slate-800/60 px-3 py-1">
+            <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+              <span className="rounded-full bg-slate-100 dark:bg-slate-800/60 px-3 py-1">
                 Frame {isPlaying ? playFrameIndex + 1 : activeFrameIndex + 1} /{" "}
                 {frames.length}
               </span>
@@ -1074,15 +1074,15 @@ void loop() {
           </div>
 
           {isFullscreen ? (
-            <div className="fixed inset-0 z-50 bg-slate-950 flex flex-col">
-              <div className="flex items-center justify-between p-4 border-b border-slate-800">
-                <h3 className="text-lg font-semibold text-white">
+            <div className="fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 flex flex-col">
+              <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                   3D Animation Fullscreen
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsFullscreen(false)}
-                  className="rounded-full border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-slate-500"
+                  className="rounded-full border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 transition hover:border-slate-500"
                 >
                   ✕ Exit fullscreen
                 </button>
@@ -1130,9 +1130,9 @@ void loop() {
                   </div>
                 </div>
 
-                <div className="w-80 border-l border-slate-800 bg-slate-950/40 p-6 overflow-y-auto flex flex-col gap-6">
+                <div className="w-80 border-l border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 p-6 overflow-y-auto flex flex-col gap-6">
                   <div>
-                    <p className="text-sm font-semibold text-slate-200 mb-4">
+                    <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-4">
                       Playback
                     </p>
                     <button
@@ -1147,8 +1147,8 @@ void loop() {
                       {isPlaying ? "⏹ Stop" : "▶ Play"}
                     </button>
                     {isPlaying && (
-                      <div className="mt-3 rounded-lg border border-slate-700 bg-slate-900/60 p-3">
-                        <p className="text-xs text-slate-400">Current delay:</p>
+                      <div className="mt-3 rounded-lg border border-slate-700 bg-white dark:bg-slate-900/60 p-3">
+                        <p className="text-xs text-slate-600 dark:text-slate-400">Current delay:</p>
                         <p className="text-sm font-semibold text-blue-300 mt-1">
                           {frames[playFrameIndex].delayMs}ms
                         </p>
@@ -1157,13 +1157,13 @@ void loop() {
                   </div>
 
                   <div>
-                    <p className="text-sm font-semibold text-slate-200 mb-4">
+                    <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-4">
                       View Controls
                     </p>
                     <div className="grid gap-4">
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <label className="text-xs text-slate-400">
+                          <label className="text-xs text-slate-600 dark:text-slate-400">
                             Rotate X
                           </label>
                           <span className="text-sm font-semibold text-blue-300">
@@ -1183,7 +1183,7 @@ void loop() {
                       </div>
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <label className="text-xs text-slate-400">
+                          <label className="text-xs text-slate-600 dark:text-slate-400">
                             Rotate Y
                           </label>
                           <span className="text-sm font-semibold text-blue-300">
@@ -1210,7 +1210,7 @@ void loop() {
                       setRotateX(25);
                       setRotateY(-25);
                     }}
-                    className="rounded-full border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-500"
+                    className="rounded-full border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 transition hover:border-slate-500"
                   >
                     Reset view
                   </button>
@@ -1219,8 +1219,8 @@ void loop() {
             </div>
           ) : (
             <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_0.4fr]">
-              <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4">
-                <p className="text-xs text-slate-400 mb-4">
+              <div className="rounded-2xl border border-blue-400/20 bg-slate-50 dark:bg-slate-950/70 p-4">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">
                   Interactive 3D playback - Rotate to view from different angles
                 </p>
                 <div className="flex justify-center">
@@ -1261,8 +1261,8 @@ void loop() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-blue-400/20 bg-slate-950/70 p-4 flex flex-col gap-3">
-                <p className="text-xs font-semibold text-slate-300">Controls</p>
+              <div className="rounded-2xl border border-blue-400/20 bg-slate-50 dark:bg-slate-950/70 p-4 flex flex-col gap-3">
+                <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Controls</p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
@@ -1278,17 +1278,17 @@ void loop() {
                   <button
                     type="button"
                     onClick={() => setIsFullscreen(true)}
-                    className="rounded-full border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-blue-400/60 hover:text-blue-300"
+                    className="rounded-full border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 transition hover:border-blue-400/60 hover:text-blue-300"
                   >
                     ⛶ Fullscreen
                   </button>
                 </div>
 
                 <div className="space-y-3">
-                  <p className="text-xs font-semibold text-slate-300">
+                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Rotation
                   </p>
-                  <div className="space-y-2 text-xs text-slate-400">
+                  <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                     <div>
                       <div className="flex items-center justify-between mb-1">
                         <span>X Axis</span>
@@ -1329,8 +1329,8 @@ void loop() {
                 </div>
 
                 {isPlaying && (
-                  <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                    <p className="text-xs text-slate-400">
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3">
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
                       Current frame delay:
                     </p>
                     <p className="text-sm font-semibold text-blue-300 mt-1">
@@ -1343,11 +1343,11 @@ void loop() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-5">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 p-5">
           <div className="flex items-center justify-between">
             <div>
               <h4 className="text-lg font-semibold">Generated C code</h4>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 Copy into your Arduino sketch and map pins in renderFrame().
               </p>
             </div>
@@ -1359,43 +1359,43 @@ void loop() {
               Copy code
             </button>
           </div>
-          <pre className="mt-4 h-80 overflow-auto rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-xs text-slate-200">
+          <pre className="mt-4 h-80 overflow-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 text-xs text-slate-800 dark:text-slate-200">
             {generatedCode}
           </pre>
         </div>
       </div>
 
       {showImportModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="rounded-3xl border border-slate-800 bg-slate-950 p-8 max-w-md w-full mx-4">
-            <h2 className="text-2xl font-semibold text-white mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/50 dark:bg-black/50">
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-8 max-w-md w-full mx-4">
+            <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-4">
               Import Scene
             </h2>
-            <p className="text-sm text-slate-400 mb-6">
+            <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
               Load a previously exported scene from a JSON file.
             </p>
 
             <div className="mb-6">
-              <label className="block text-sm font-semibold text-slate-300 mb-2">
+              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 Scene name
               </label>
               <input
                 type="text"
                 value={sceneName}
                 onChange={(e) => setSceneName(e.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-2 text-sm text-white"
+                className="w-full rounded-lg border border-slate-700 bg-white dark:bg-slate-900/60 px-3 py-2 text-sm text-slate-900 dark:text-white"
                 placeholder="My imported scene"
               />
             </div>
 
             <div className="mb-6">
-              <label className="block text-sm font-semibold text-slate-300 mb-2">
+              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 Description
               </label>
               <textarea
                 value={sceneDescription}
                 onChange={(e) => setSceneDescription(e.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-2 text-sm text-white"
+                className="w-full rounded-lg border border-slate-700 bg-white dark:bg-slate-900/60 px-3 py-2 text-sm text-slate-900 dark:text-white"
                 placeholder="Optional description"
                 rows={3}
               />
@@ -1429,7 +1429,7 @@ void loop() {
               <button
                 type="button"
                 onClick={() => setShowImportModal(false)}
-                className="flex-1 rounded-full border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-slate-500"
+                className="flex-1 rounded-full border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 transition hover:border-slate-500"
               >
                 Cancel
               </button>

@@ -13,7 +13,7 @@ export default function KnoxRoboIITD() {
   const [showExperienceZone, setShowExperienceZone] = useState(false);
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-50 selection:bg-red-500/30 relative">
+    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-50 selection:bg-red-500/30 relative">
       <KnoxRoboSpotlight />
       
       <KnoxRoboHero
@@ -44,53 +44,53 @@ export default function KnoxRoboIITD() {
           {/* Lore Section */}
           <div className="space-y-12">
             <div>
-              <h2 className="text-4xl font-extrabold mb-6 text-white group">
+              <h2 className="text-4xl font-extrabold mb-6 text-slate-900 dark:text-white group">
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-red-600">The Anti-Tryst</span>
               </h2>
-              <p className="text-slate-400 font-mono leading-relaxed text-lg mb-8">
+              <p className="text-slate-600 dark:text-slate-400 font-mono leading-relaxed text-lg mb-8">
                 The fake club packed their tools and headed to IIT Delhi hoping to prove their engineering prowess. We went there to prove that taking it easy is the real victory. No stress, just immaculate vibes all around.
               </p>
-              <blockquote className="border-l-4 border-red-500 pl-6 py-4 italic bg-red-950/20 rounded-r-2xl backdrop-blur-md text-lg text-slate-300 shadow-xl shadow-red-900/10">
+              <blockquote className="border-l-4 border-red-500 pl-6 py-4 italic bg-red-950/20 rounded-r-2xl backdrop-blur-md text-lg text-slate-700 dark:text-slate-300 shadow-xl shadow-red-900/10">
                 "They brought soldering irons and multimeters. We brought sunglasses and good vibes. Guess who had a better time?"
                 <footer className="text-red-400 text-sm mt-3 font-bold not-italic tracking-wider uppercase">— Our Chairman</footer>
               </blockquote>
             </div>
 
             <div className="p-8 border border-red-900/40 bg-red-950/10 rounded-3xl backdrop-blur-md shadow-2xl shadow-red-900/10">
-              <h3 className="text-white font-bold text-2xl mb-8 flex items-center gap-3">
+              <h3 className="text-slate-900 dark:text-white font-bold text-2xl mb-8 flex items-center gap-3">
                 <ShieldAlert className="h-7 w-7 text-red-500" /> Timeline of Chill
               </h3>
               <div className="space-y-6">
                 <div className="relative pl-8 border-l-2 border-red-900/50">
                   <div className="absolute w-4 h-4 bg-red-950 border-2 border-red-500 rounded-full -left-[9px] top-1" />
                   <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">09:00 HRS</div>
-                  <div className="text-slate-300 text-base font-mono">Arrived at IIT Delhi. Immediately abandoned the arena.</div>
+                  <div className="text-slate-700 dark:text-slate-300 text-base font-mono">Arrived at IIT Delhi. Immediately abandoned the arena.</div>
                 </div>
                 <div className="relative pl-8 border-l-2 border-red-900/50">
                   <div className="absolute w-4 h-4 bg-red-500 rounded-full -left-[9px] top-1 shadow-[0_0_15px_rgba(239,68,68,0.6)]" />
                   <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">11:30 HRS</div>
-                  <div className="text-slate-300 text-base font-mono">Secured iced lattes. The fake club is currently debugging a null pointer exception.</div>
+                  <div className="text-slate-700 dark:text-slate-300 text-base font-mono">Secured iced lattes. The fake club is currently debugging a null pointer exception.</div>
                 </div>
                 <div className="relative pl-8 border-l-2 border-red-900/50">
                   <div className="absolute w-4 h-4 bg-red-950 border-2 border-red-500 rounded-full -left-[9px] top-1" />
                   <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">15:00 HRS</div>
-                  <div className="text-slate-300 text-base font-mono">Nap time on the lawn. Peak productivity achieved.</div>
+                  <div className="text-slate-700 dark:text-slate-300 text-base font-mono">Nap time on the lawn. Peak productivity achieved.</div>
                 </div>
                 <div className="relative pl-8 border-l-0">
                   <div className="absolute w-4 h-4 bg-red-500 rounded-full -left-[9px] top-1 shadow-[0_0_15px_rgba(239,68,68,0.8)]" />
                   <div className="text-red-400 text-sm font-extrabold tracking-widest mb-2">18:00 HRS</div>
-                  <div className="text-white text-base font-mono font-bold">Declared absolute victory over stress.</div>
+                  <div className="text-slate-900 dark:text-white text-base font-mono font-bold">Declared absolute victory over stress.</div>
                 </div>
               </div>
             </div>
 
             {/* Launch Experience Zone Button */}
             <div className="mt-12 p-8 border-2 border-red-500/50 bg-gradient-to-br from-red-950/40 to-black rounded-3xl backdrop-blur-xl shadow-[0_0_40px_rgba(220,38,38,0.15)] flex flex-col items-center text-center">
-              <h3 className="text-2xl font-bold text-white mb-2 uppercase tracking-wider">Access Live Feed</h3>
-              <p className="text-slate-400 mb-6 text-sm font-mono">View classified on-ground footage and export story frames.</p>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 uppercase tracking-wider">Access Live Feed</h3>
+              <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm font-mono">View classified on-ground footage and export story frames.</p>
               <button 
                 onClick={() => setShowExperienceZone(true)}
-                className="flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(220,38,38,0.4)]"
+                className="flex items-center gap-3 bg-red-600 hover:bg-red-500 text-slate-900 dark:text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(220,38,38,0.4)]"
               >
                 <PlayCircle className="w-6 h-6" />
                 Launch Experience Zone

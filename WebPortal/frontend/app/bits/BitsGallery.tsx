@@ -121,12 +121,12 @@ function MagneticImage({ img, isHovered, hasHoveredItem, onHoverColor, setHovere
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className="absolute bottom-0 left-0 right-0 p-4 md:p-6 bg-black/40 backdrop-blur-md border-t border-white/10"
+            className="absolute bottom-0 left-0 right-0 p-4 md:p-6 bg-white/40 dark:bg-black/40 backdrop-blur-md border-t border-black/10 dark:border-white/10"
           >
-            <p className="text-white/90 font-medium text-sm md:text-base tracking-wide">
+            <p className="text-slate-900 dark:text-white/90 font-medium text-sm md:text-base tracking-wide">
               APOGEE 2026 Archive
             </p>
-            <p className="text-white/50 text-xs mt-1 uppercase tracking-widest">
+            <p className="text-slate-900 dark:text-white/50 text-xs mt-1 uppercase tracking-widest">
               Location: Pilani Campus
             </p>
           </motion.div>
@@ -145,10 +145,10 @@ export default function BitsGallery({ onHoverColor }: { onHoverColor: (color: st
       
       {/* Video Gallery Section */}
       <div className="py-24 px-6 md:px-12 text-center">
-        <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+        <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
           The Action
         </h2>
-        <p className="text-slate-400 max-w-2xl mx-auto text-lg mb-16">
+        <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg mb-16">
           Click any feed to expand to cinematic view.
         </p>
 
@@ -158,7 +158,7 @@ export default function BitsGallery({ onHoverColor }: { onHoverColor: (color: st
               layoutId={`video-${vid}`}
               key={i} 
               onClick={() => setHoveredVideo(vid)}
-              className="aspect-video relative rounded-2xl overflow-hidden border border-white/5 bg-slate-900 group cursor-pointer shadow-lg"
+              className="aspect-video relative rounded-2xl overflow-hidden border border-white/5 bg-white dark:bg-slate-900 group cursor-pointer shadow-lg"
             >
               <video 
                 src={vid} 
@@ -168,8 +168,8 @@ export default function BitsGallery({ onHoverColor }: { onHoverColor: (color: st
                 playsInline
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500 flex items-center justify-center">
-                <span className="text-white opacity-0 group-hover:opacity-100 font-bold tracking-widest uppercase transition-opacity drop-shadow-md">Expand</span>
+              <div className="absolute inset-0 bg-white/40 dark:bg-black/40 group-hover:bg-transparent transition-colors duration-500 flex items-center justify-center">
+                <span className="text-slate-900 dark:text-white opacity-0 group-hover:opacity-100 font-bold tracking-widest uppercase transition-opacity drop-shadow-md">Expand</span>
               </div>
             </motion.div>
           ))}
@@ -188,7 +188,7 @@ export default function BitsGallery({ onHoverColor }: { onHoverColor: (color: st
           >
             <motion.div 
               layoutId={`video-${hoveredVideo}`}
-              className="w-full max-w-7xl aspect-video relative rounded-3xl overflow-hidden shadow-2xl border border-white/10"
+              className="w-full max-w-7xl aspect-video relative rounded-3xl overflow-hidden shadow-2xl border border-black/10 dark:border-white/10"
               onClick={(e) => e.stopPropagation()}
             >
               <video 
@@ -205,10 +205,10 @@ export default function BitsGallery({ onHoverColor }: { onHoverColor: (color: st
       {/* Immersive Expanding Bento Grid */}
       <section className="py-32 px-6 md:px-12 max-w-7xl mx-auto">
         <div className="mb-16 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
             Behind the Scenes
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">
             Experience the memories.
           </p>
         </div>

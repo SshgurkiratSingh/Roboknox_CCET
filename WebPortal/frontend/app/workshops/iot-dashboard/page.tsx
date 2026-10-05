@@ -241,7 +241,7 @@ export default function IoTDashboard() {
           Connected
         </span>
       ) : (
-        <span className="rounded-full bg-slate-700/50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">
+        <span className="rounded-full bg-slate-700/50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-700 dark:text-slate-300">
           Offline
         </span>
       ),
@@ -249,8 +249,8 @@ export default function IoTDashboard() {
   );
 
   const TextDisplayWidget = ({ widget }: { widget: Widget }) => (
-    <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
-      <p className="text-xs text-slate-400">{widget.name}</p>
+    <div className="rounded-2xl border border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-4">
+      <p className="text-xs text-slate-600 dark:text-slate-400">{widget.name}</p>
       <p className="mt-2 text-2xl font-semibold text-blue-300">
         {widget.value}
         {widget.unit && <span className="ml-1 text-sm">{widget.unit}</span>}
@@ -265,10 +265,10 @@ export default function IoTDashboard() {
         ((widget.max || 100) - (widget.min || 0))) *
       100;
     return (
-      <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
+      <div className="rounded-2xl border border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs text-slate-400">{widget.name}</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">{widget.name}</p>
             <p className="mt-2 text-2xl font-semibold text-blue-300">
               {widget.value}
               {widget.unit && <span className="ml-1 text-sm">{widget.unit}</span>}
@@ -314,8 +314,8 @@ export default function IoTDashboard() {
   };
 
   const ToggleWidget = ({ widget }: { widget: Widget }) => (
-    <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
-      <p className="text-xs text-slate-400">{widget.name}</p>
+    <div className="rounded-2xl border border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-4">
+      <p className="text-xs text-slate-600 dark:text-slate-400">{widget.name}</p>
       <button
         onClick={() =>
           updateWidgetValue(widget.id, !widget.value)
@@ -323,7 +323,7 @@ export default function IoTDashboard() {
         className={`mt-3 h-10 w-16 rounded-full border-2 transition ${
           widget.value
             ? "border-blue-400 bg-blue-400/20"
-            : "border-slate-600 bg-slate-800/60"
+            : "border-slate-600 bg-slate-100 dark:bg-slate-800/60"
         }`}
       >
         <div
@@ -340,8 +340,8 @@ export default function IoTDashboard() {
   );
 
   const ButtonWidget = ({ widget }: { widget: Widget }) => (
-    <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
-      <p className="text-xs text-slate-400">{widget.name}</p>
+    <div className="rounded-2xl border border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-4">
+      <p className="text-xs text-slate-600 dark:text-slate-400">{widget.name}</p>
       <button
         onClick={() => updateWidgetValue(widget.id, "pressed")}
         className="mt-3 w-full rounded-full border border-blue-400/40 px-4 py-3 text-sm font-semibold text-blue-300 transition hover:border-blue-300"
@@ -353,10 +353,10 @@ export default function IoTDashboard() {
   );
 
   const SliderWidget = ({ widget }: { widget: Widget }) => (
-    <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
+    <div className="rounded-2xl border border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs text-slate-400">{widget.name}</p>
+          <p className="text-xs text-slate-600 dark:text-slate-400">{widget.name}</p>
           <p className="mt-2 text-2xl font-semibold text-blue-300">
             {widget.value}
           </p>
@@ -401,11 +401,11 @@ export default function IoTDashboard() {
     >
       <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
       {/* Main Content */}
-      <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6">
+      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-2xl font-semibold">IoT Dashboard</h2>
-            <p className="mt-2 text-sm text-slate-400">{statusMessage}</p>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{statusMessage}</p>
           </div>
           <div className="flex items-center gap-2">
             {statusBadge}
@@ -414,13 +414,13 @@ export default function IoTDashboard() {
 
         <div className="mt-6 grid gap-4">
           {/* Broker Configuration */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-            <h3 className="text-sm font-semibold text-slate-200 mb-3">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4">
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">
               MQTT Broker
             </h3>
             <div className="grid gap-3">
               <div>
-                <label className="text-xs text-slate-400">Broker Address</label>
+                <label className="text-xs text-slate-600 dark:text-slate-400">Broker Address</label>
                 <input
                   type="text"
                   value={config.broker}
@@ -428,13 +428,13 @@ export default function IoTDashboard() {
                     setConfig({ ...config, broker: e.target.value })
                   }
                   disabled={isConnected}
-                  className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200 disabled:opacity-50"
+                  className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 px-3 py-2 text-sm text-slate-800 dark:text-slate-200 disabled:opacity-50"
                   placeholder="broker.example.com"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-xs text-slate-400">Port</label>
+                  <label className="text-xs text-slate-600 dark:text-slate-400">Port</label>
                   <input
                     type="number"
                     value={config.port}
@@ -442,11 +442,11 @@ export default function IoTDashboard() {
                       setConfig({ ...config, port: Number(e.target.value) })
                     }
                     disabled={isConnected}
-                    className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200 disabled:opacity-50"
+                    className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 px-3 py-2 text-sm text-slate-800 dark:text-slate-200 disabled:opacity-50"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-400">Client ID</label>
+                  <label className="text-xs text-slate-600 dark:text-slate-400">Client ID</label>
                   <input
                     type="text"
                     value={config.clientId}
@@ -454,13 +454,13 @@ export default function IoTDashboard() {
                       setConfig({ ...config, clientId: e.target.value })
                     }
                     disabled={isConnected}
-                    className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs text-slate-200 disabled:opacity-50"
+                    className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 px-3 py-2 text-xs text-slate-800 dark:text-slate-200 disabled:opacity-50"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-xs text-slate-400">Username</label>
+                  <label className="text-xs text-slate-600 dark:text-slate-400">Username</label>
                   <input
                     type="text"
                     value={config.username || ""}
@@ -468,11 +468,11 @@ export default function IoTDashboard() {
                       setConfig({ ...config, username: e.target.value })
                     }
                     disabled={isConnected}
-                    className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200 disabled:opacity-50"
+                    className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 px-3 py-2 text-sm text-slate-800 dark:text-slate-200 disabled:opacity-50"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-400">Password</label>
+                  <label className="text-xs text-slate-600 dark:text-slate-400">Password</label>
                   <input
                     type="password"
                     value={config.password || ""}
@@ -480,7 +480,7 @@ export default function IoTDashboard() {
                       setConfig({ ...config, password: e.target.value })
                     }
                     disabled={isConnected}
-                    className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200 disabled:opacity-50"
+                    className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 px-3 py-2 text-sm text-slate-800 dark:text-slate-200 disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -507,7 +507,7 @@ export default function IoTDashboard() {
           {/* Widgets Grid */}
           <div>
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-200">Widgets</h3>
+              <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200">Widgets</h3>
               <button
                 onClick={() => setShowAddWidget(!showAddWidget)}
                 disabled={!isConnected}
@@ -518,10 +518,10 @@ export default function IoTDashboard() {
             </div>
 
             {showAddWidget && (
-              <div className="mb-4 rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
+              <div className="mb-4 rounded-2xl border border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-4">
                 <div className="grid gap-3">
                   <div>
-                    <label className="text-xs text-slate-400">Widget Name</label>
+                    <label className="text-xs text-slate-600 dark:text-slate-400">Widget Name</label>
                     <input
                       type="text"
                       value={newWidgetConfig.name}
@@ -531,12 +531,12 @@ export default function IoTDashboard() {
                           name: e.target.value,
                         })
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200"
+                      className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 px-3 py-2 text-sm text-slate-800 dark:text-slate-200"
                       placeholder="e.g., Temperature Sensor"
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-400">MQTT Topic</label>
+                    <label className="text-xs text-slate-600 dark:text-slate-400">MQTT Topic</label>
                     <input
                       type="text"
                       value={newWidgetConfig.topic}
@@ -546,12 +546,12 @@ export default function IoTDashboard() {
                           topic: e.target.value,
                         })
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200"
+                      className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 px-3 py-2 text-sm text-slate-800 dark:text-slate-200"
                       placeholder="e.g., sensors/temperature"
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-400">Widget Type</label>
+                    <label className="text-xs text-slate-600 dark:text-slate-400">Widget Type</label>
                     <select
                       value={newWidgetConfig.type}
                       onChange={(e) =>
@@ -560,7 +560,7 @@ export default function IoTDashboard() {
                           type: e.target.value as Widget["type"],
                         })
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200"
+                      className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 px-3 py-2 text-sm text-slate-800 dark:text-slate-200"
                     >
                       <option value="text-display">Text Display</option>
                       <option value="gauge">Gauge</option>
@@ -578,7 +578,7 @@ export default function IoTDashboard() {
                     </button>
                     <button
                       onClick={() => setShowAddWidget(false)}
-                      className="flex-1 rounded-full border border-slate-600 px-3 py-2 text-xs font-semibold text-slate-400 transition hover:border-slate-500"
+                      className="flex-1 rounded-full border border-slate-600 px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 transition hover:border-slate-500"
                     >
                       Cancel
                     </button>
@@ -602,8 +602,8 @@ export default function IoTDashboard() {
             </div>
 
             {widgets.length === 0 && !showAddWidget && (
-              <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-8 text-center">
-                <p className="text-sm text-slate-400">
+              <div className="rounded-2xl border border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-8 text-center">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   No widgets yet. Connect to a broker and add widgets to display
                   MQTT data.
                 </p>
@@ -614,12 +614,12 @@ export default function IoTDashboard() {
       </div>
 
       {/* Sidebar: Serial Monitor & Help */}
-      <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6">
+      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-semibold">MQTT Monitor</h3>
           <span className="text-xs text-slate-500">{logEntries.length} logs</span>
         </div>
-        <div className="mt-4 max-h-96 overflow-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-xs text-slate-300 space-y-2">
+        <div className="mt-4 max-h-96 overflow-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 p-4 text-xs text-slate-700 dark:text-slate-300 space-y-2">
           {logEntries.length === 0 ? (
             <p className="text-slate-500">
               No activity yet. Connect to broker to see logs.
@@ -636,26 +636,26 @@ export default function IoTDashboard() {
                         ? "text-sky-300"
                         : entry.type === "error"
                           ? "text-red-300"
-                          : "text-slate-300"
+                          : "text-slate-700 dark:text-slate-300"
                   }
                 >
                   {entry.type.toUpperCase()}
                 </span>
-                <span className="text-slate-200">{entry.message}</span>
+                <span className="text-slate-800 dark:text-slate-200">{entry.message}</span>
               </div>
             ))
           )}
         </div>
         <button
           onClick={clearLog}
-          className="mt-3 w-full rounded-full border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-400 transition hover:border-slate-500"
+          className="mt-3 w-full rounded-full border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 transition hover:border-slate-500"
         >
           Clear Logs
         </button>
 
-        <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-          <h4 className="text-sm font-semibold text-slate-200">Public Brokers</h4>
-          <ul className="mt-3 space-y-2 text-xs text-slate-400">
+        <div className="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4">
+          <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">Public Brokers</h4>
+          <ul className="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
             <li>
               <code className="text-blue-300">broker.mqtt.cool</code>
             </li>
@@ -668,9 +668,9 @@ export default function IoTDashboard() {
           </ul>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-          <h4 className="text-sm font-semibold text-slate-200">Topic Examples</h4>
-          <ul className="mt-3 space-y-1 text-xs text-slate-400">
+        <div className="mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4">
+          <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">Topic Examples</h4>
+          <ul className="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-400">
             <li>• <code>sensors/temperature</code></li>
             <li>• <code>home/lights/kitchen</code></li>
             <li>• <code>device/status</code></li>

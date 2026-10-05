@@ -1,7 +1,33 @@
 [
     {
+        "id": "arduino-101",
+        "title": "Intro to RoboKnox & Arduino Basics",
+        "subtitle": "Get started with electronics, microcontrollers, and coding. Learn Ohm's Law, wiring, and basic Arduino programming.",
+        "level": "Beginner",
+        "duration": "2 hours",
+        "highlights": [
+            "Arduino Uno",
+            "Breadboarding",
+            "Ohm's Law",
+            "Sensors & Actuators"
+        ],
+        "icon": "cube",
+        "path": "/workshops/arduino-101",
+        "resources": [
+            {
+                "label": "Arduino IDE Download",
+                "href": "https://www.arduino.cc/en/software"
+            },
+            {
+                "label": "Arduino Uno Reference",
+                "href": "https://docs.arduino.cc/hardware/uno-rev3/"
+            }
+        ],
+        "frames": []
+    },
+    {
         "id": "led-cube-3x3x3",
-        "title": "3×3×3 LED Cube with Arduino",
+        "title": "3\u00d73\u00d73 LED Cube with Arduino",
         "subtitle": "Build a programmable cube with animations and patterns.",
         "level": "Intermediate",
         "duration": "3 hours",
@@ -103,10 +129,10 @@
     },
     {
         "id": "led-cube-5x5x5",
-        "title": "5×5×5 LED Cube with Arduino",
+        "title": "5\u00d75\u00d75 LED Cube with Arduino",
         "subtitle": "Design and animate a 125-LED cube using shift registers and Arduino Mega.",
         "level": "Advanced",
-        "duration": "4–5 hours",
+        "duration": "4\u20135 hours",
         "highlights": [
             "125 LEDs",
             "74HC595 shift registers",
@@ -134,9 +160,9 @@
     {
         "id": "esp-now-remote",
         "title": "DIY ESP-NOW Remote Control",
-        "subtitle": "Build a handheld ESP32 remote with OLED menu, joystick, and wireless motor control — no router needed.",
+        "subtitle": "Build a handheld ESP32 remote with OLED menu, joystick, and wireless motor control \u2014 no router needed.",
         "level": "Intermediate",
-        "duration": "3–4 hours",
+        "duration": "3\u20134 hours",
         "highlights": [
             "ESP-NOW",
             "OLED UI",
@@ -159,10 +185,10 @@
     },
     {
         "id": "libreespbot",
-        "title": "LibreESPBot — ESP32 Rover",
+        "title": "LibreESPBot \u2014 ESP32 Rover",
         "subtitle": "Full-stack ESP32 rover with sensor fusion, dual ToF radar, computer vision, and a cross-platform Qt 6 controller app.",
         "level": "Advanced",
-        "duration": "6–8 hours",
+        "duration": "6\u20138 hours",
         "highlights": [
             "9-DoF sensor fusion",
             "ToF radar",

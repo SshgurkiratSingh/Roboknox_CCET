@@ -1,6 +1,6 @@
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-50 dark:bg-slate-950/80 backdrop-blur-md">
       <div className="flex flex-col items-center gap-4">
         <div className="relative flex h-16 w-16 items-center justify-center">
           {/* Outer rotating ring */}

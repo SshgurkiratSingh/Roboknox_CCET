@@ -100,7 +100,7 @@ export default function WorkshopsPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="max-w-2xl text-lg text-slate-400"
+          className="max-w-2xl text-lg text-slate-600 dark:text-slate-400"
         >
           Explore curated projects with step-by-step guides, wiring diagrams, code, and animations for hands-on learning.
         </motion.p>
@@ -116,7 +116,7 @@ export default function WorkshopsPage() {
           <motion.div key={workshop.id} variants={itemVariants}>
             <Link
               href={workshop.path}
-              className="group flex h-full flex-col justify-between rounded-3xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-sm transition-all hover:border-blue-400/50 hover:bg-slate-800/80 hover:shadow-lg hover:shadow-blue-900/20"
+              className="group flex h-full flex-col justify-between rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 backdrop-blur-sm transition-all hover:border-blue-400/50 hover:bg-slate-100 dark:bg-slate-800/80 hover:shadow-lg hover:shadow-blue-900/20"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
@@ -127,22 +127,22 @@ export default function WorkshopsPage() {
                     <h2 className="mt-2 text-xl font-semibold text-slate-100 group-hover:text-blue-300 transition-colors">
                       {workshop.title}
                     </h2>
-                    <p className="mt-2 text-sm text-slate-400 line-clamp-2">
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
                       {workshop.subtitle}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-blue-500/20 bg-blue-500/10 p-3 transition-transform group-hover:scale-110 group-hover:bg-blue-500/20">
+                  <div className="rounded-2xl border border-blue-500/20 bg-blue-200/30 dark:bg-blue-500/10 p-3 transition-transform group-hover:scale-110 group-hover:bg-blue-200/60 dark:bg-blue-500/20">
                     {icons[workshop.icon]}
                   </div>
                 </div>
-                <div className="mt-5 flex flex-wrap gap-2 text-xs text-slate-400">
-                  <span className="rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1">
+                <div className="mt-5 flex flex-wrap gap-2 text-xs text-slate-600 dark:text-slate-400">
+                  <span className="rounded-full border border-slate-700 bg-slate-100 dark:bg-slate-800/80 px-3 py-1">
                     {workshop.duration}
                   </span>
                   {workshop.highlights.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1"
+                      className="rounded-full border border-slate-700 bg-slate-100 dark:bg-slate-800/80 px-3 py-1"
                     >
                       {item}
                     </span>
@@ -160,12 +160,12 @@ export default function WorkshopsPage() {
         ))}
       </motion.div>
 
-      <div className="mt-10 border-t border-slate-800 pt-10">
+      <div className="mt-10 border-t border-slate-200 dark:border-slate-800 pt-10">
         <header className="mb-6 flex flex-col gap-2">
           <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent">
             PC Portals
           </h2>
-          <p className="text-slate-400">
+          <p className="text-slate-600 dark:text-slate-400">
             Direct access to our internal development tools and dashboards.
           </p>
         </header>
@@ -176,12 +176,12 @@ export default function WorkshopsPage() {
             <motion.div
               variants={itemVariants}
               whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 p-8 backdrop-blur-xl transition-all hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-900/20"
+              className="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-8 backdrop-blur-xl transition-all hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-900/20"
             >
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-blue-500/10 blur-3xl transition-all group-hover:bg-blue-500/20"></div>
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-blue-200/30 dark:bg-blue-500/10 blur-3xl transition-all group-hover:bg-blue-200/60 dark:bg-blue-500/20"></div>
               <Code className="mb-6 h-12 w-12 text-blue-400" />
-              <h3 className="mb-2 text-2xl font-bold text-white">Serial LED Portal</h3>
-              <p className="mb-6 text-slate-400">
+              <h3 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">Serial LED Portal</h3>
+              <p className="mb-6 text-slate-600 dark:text-slate-400">
                 Connect over USB and push LED frames directly to your controller using the Web Serial API.
               </p>
               <span className="inline-flex items-center gap-2 font-medium text-blue-400">
@@ -195,12 +195,12 @@ export default function WorkshopsPage() {
             <motion.div
               variants={itemVariants}
               whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 p-8 backdrop-blur-xl transition-all hover:border-purple-500/50 hover:shadow-2xl hover:shadow-purple-900/20"
+              className="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-8 backdrop-blur-xl transition-all hover:border-purple-500/50 hover:shadow-2xl hover:shadow-purple-900/20"
             >
               <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-purple-500/10 blur-3xl transition-all group-hover:bg-purple-500/20"></div>
               <Zap className="mb-6 h-12 w-12 text-purple-400" />
-              <h3 className="mb-2 text-2xl font-bold text-white">IoT Dashboard</h3>
-              <p className="mb-6 text-slate-400">
+              <h3 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">IoT Dashboard</h3>
+              <p className="mb-6 text-slate-600 dark:text-slate-400">
                 Connect to MQTT brokers, monitor sensors, and control devices with live interactive widgets.
               </p>
               <span className="inline-flex items-center gap-2 font-medium text-purple-400">

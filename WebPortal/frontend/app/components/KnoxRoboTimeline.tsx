@@ -194,7 +194,7 @@ export function KnoxRoboTimeline() {
                     <h3 className="text-2xl md:text-3xl font-black text-stone-900 uppercase tracking-tighter leading-none mb-2" style={{ fontFamily: 'Courier New, monospace' }}>
                       {item.title}
                     </h3>
-                    <div className="inline-block bg-black text-white text-xs font-bold uppercase tracking-widest px-2 py-1 mb-4">
+                    <div className="inline-block bg-black text-slate-900 dark:text-white text-xs font-bold uppercase tracking-widest px-2 py-1 mb-4">
                       {item.subtitle}
                     </div>
                     

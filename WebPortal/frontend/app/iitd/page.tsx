@@ -4,7 +4,7 @@ import IITDMembers from "./IITDMembers";
 
 export default function IITDPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-50 selection:bg-blue-500/30">
+    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-50 selection:bg-blue-500/30">
       {/* Hero Section */}
       <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
         {/* Background Video */}
@@ -28,12 +28,12 @@ export default function IITDPage() {
       </section>
 
       {/* Gallery Section */}
-      <section className="relative z-10 bg-slate-950">
+      <section className="relative z-10 bg-slate-50 dark:bg-slate-950">
         <IITDGallery />
       </section>
 
       {/* Members Section */}
-      <section className="relative z-10 bg-slate-950 pb-20">
+      <section className="relative z-10 bg-slate-50 dark:bg-slate-950 pb-20">
         <IITDMembers />
       </section>
 

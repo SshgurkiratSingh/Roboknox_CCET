@@ -11,13 +11,13 @@ const iitdMembers = membersData.filter(member => iitdMemberIds.includes(member.i
 
 export default function IITDMembers() {
   return (
-    <div className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t border-slate-900">
+    <div className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-900">
       <div className="mb-16 text-center">
         <motion.h2 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-bold text-white mb-4"
+          className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4"
         >
           The Team
         </motion.h2>
@@ -26,7 +26,7 @@ export default function IITDMembers() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-slate-400 max-w-2xl mx-auto text-lg"
+          className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg"
         >
           The engineers, developers, and designers who represented Roboknox at IIT Delhi's Tryst 2026.
         </motion.p>
@@ -41,16 +41,16 @@ export default function IITDMembers() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}
               whileHover={{ y: -5 }}
-              className="flex flex-col items-center rounded-3xl border border-slate-800 bg-slate-900/40 p-6 text-center backdrop-blur-sm transition-all hover:border-blue-500/50 hover:bg-slate-800/80 hover:shadow-xl hover:shadow-blue-900/20 h-full cursor-pointer"
+              className="flex flex-col items-center rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 p-6 text-center backdrop-blur-sm transition-all hover:border-blue-500/50 hover:bg-slate-100 dark:bg-slate-800/80 hover:shadow-xl hover:shadow-blue-900/20 h-full cursor-pointer"
             >
-              <div className="relative mb-4 flex h-20 w-20 overflow-hidden items-center justify-center rounded-full bg-slate-800 text-2xl font-bold text-slate-400 group-hover:bg-blue-900/30 group-hover:text-blue-400 transition-colors">
+              <div className="relative mb-4 flex h-20 w-20 overflow-hidden items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-2xl font-bold text-slate-600 dark:text-slate-400 group-hover:bg-blue-900/30 group-hover:text-blue-400 transition-colors">
                 {member.photo ? (
                   <Image src={member.photo} alt={member.name} fill className="object-cover" />
                 ) : (
                   member.name.charAt(0)
                 )}
               </div>
-              <h3 className="mb-1 text-lg font-bold text-slate-200">{member.name}</h3>
+              <h3 className="mb-1 text-lg font-bold text-slate-800 dark:text-slate-200">{member.name}</h3>
               <p className="text-xs text-blue-400 font-medium">{member.discipline}</p>
             </motion.div>
           </Link>

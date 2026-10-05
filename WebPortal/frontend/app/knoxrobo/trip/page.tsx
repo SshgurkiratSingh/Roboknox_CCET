@@ -41,7 +41,7 @@ const tripMemories = [
 
 export default function KnoxRoboTrip() {
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
       {/* ── Cinematic Hero ── */}
       <section className="relative flex h-[80vh] min-h-[600px] flex-col items-center justify-center overflow-hidden">
         <Image
@@ -65,7 +65,7 @@ export default function KnoxRoboTrip() {
             <h1 className="mb-6 text-5xl font-extrabold uppercase tracking-tight sm:text-7xl lg:text-8xl">
               <GlitchText originalText="The Defaulters Trip" targetText="The Defaulters Trip" delay={500} duration={3000} />
             </h1>
-            <p className="mx-auto max-w-2xl text-lg text-slate-300 md:text-2xl font-mono">
+            <p className="mx-auto max-w-2xl text-lg text-slate-700 dark:text-slate-300 md:text-2xl font-mono">
               Documenting the chaos. One protest, kidnapping, and 500-rupee deal at a time.
             </p>
           </motion.div>
@@ -101,7 +101,7 @@ export default function KnoxRoboTrip() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ delay: index * 0.1 }}
-              className="group relative h-96 rounded-3xl overflow-hidden cursor-crosshair border border-slate-800"
+              className="group relative h-96 rounded-3xl overflow-hidden cursor-crosshair border border-slate-200 dark:border-slate-800"
             >
               <Image
                 src={item.src}
@@ -112,11 +112,11 @@ export default function KnoxRoboTrip() {
               <div className="absolute inset-0 bg-gradient-to-t from-red-950/90 via-slate-950/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
               
               <div className="absolute inset-0 p-6 flex flex-col justify-end transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <div className="backdrop-blur-md bg-black/40 border border-red-500/30 p-4 rounded-2xl">
-                  <h3 className="text-xl font-bold text-white mb-1 group-hover:text-red-400 transition-colors">
+                <div className="backdrop-blur-md bg-white/40 dark:bg-black/40 border border-red-500/30 p-4 rounded-2xl">
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1 group-hover:text-red-400 transition-colors">
                     {item.label}
                   </h3>
-                  <p className="text-sm text-slate-300 font-mono">
+                  <p className="text-sm text-slate-700 dark:text-slate-300 font-mono">
                     {item.desc}
                   </p>
                 </div>
@@ -127,7 +127,7 @@ export default function KnoxRoboTrip() {
       </section>
 
       {/* ── Footer Link ── */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-12 text-center">
+      <footer className="border-t border-slate-200 dark:border-slate-900 bg-slate-50 dark:bg-slate-950 py-12 text-center">
         <Link href="/knoxrobo" className="text-slate-500 hover:text-red-400 transition-colors font-mono text-sm">
           [ Return to KnoxRobo HQ ]
         </Link>

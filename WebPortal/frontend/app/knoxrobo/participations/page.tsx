@@ -41,7 +41,7 @@ const participations = [
 
 export default function KnoxRoboParticipations() {
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
       {/* ── Header ── */}
       <section className="relative pt-32 pb-16 px-6 text-center border-b border-red-900/50 bg-gradient-to-b from-red-950/20 to-slate-950">
         <motion.div
@@ -56,7 +56,7 @@ export default function KnoxRoboParticipations() {
           <h1 className="text-4xl md:text-6xl font-extrabold mb-6 uppercase tracking-tight">
             <GlitchText originalText="Past Chaos" targetText="Past Chaos" delay={200} duration={2000} />
           </h1>
-          <p className="text-slate-400 text-lg md:text-xl font-mono">
+          <p className="text-slate-600 dark:text-slate-400 text-lg md:text-xl font-mono">
             Everywhere they went to stress and build, we went to chill and vibe. Documenting our takeovers of national-level events as true enjoyers.
           </p>
         </motion.div>
@@ -77,8 +77,8 @@ export default function KnoxRoboParticipations() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
             >
-              <Link href={part.href} className="group relative flex flex-col md:flex-row gap-8 items-center bg-slate-900/40 border border-slate-800 rounded-3xl p-6 md:p-8 hover:border-red-500/40 transition-colors cursor-pointer">
-                <div className="w-full md:w-2/5 h-64 relative rounded-2xl overflow-hidden shrink-0 border border-slate-700/50">
+              <Link href={part.href} className="group relative flex flex-col md:flex-row gap-8 items-center bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 hover:border-red-500/40 transition-colors cursor-pointer">
+                <div className="w-full md:w-2/5 h-64 relative rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700/50">
                   <Image
                     src={part.image}
                     alt={part.title}
@@ -103,11 +103,11 @@ export default function KnoxRoboParticipations() {
                     </div>
                   </div>
                   
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-4 group-hover:text-red-300 transition-colors">
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-4 group-hover:text-red-300 transition-colors">
                     {part.title}
                   </h2>
                   
-                  <p className="text-slate-400 font-mono leading-relaxed">
+                  <p className="text-slate-600 dark:text-slate-400 font-mono leading-relaxed">
                     {part.description}
                   </p>
                 </div>
@@ -118,7 +118,7 @@ export default function KnoxRoboParticipations() {
       </section>
 
       {/* ── Footer Link ── */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-12 text-center">
+      <footer className="border-t border-slate-200 dark:border-slate-900 bg-slate-50 dark:bg-slate-950 py-12 text-center">
         <Link href="/knoxrobo" className="text-slate-500 hover:text-red-400 transition-colors font-mono text-sm">
           [ Return to KnoxRobo HQ ]
         </Link>

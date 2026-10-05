@@ -275,7 +275,7 @@ export default function SerialLedPortal() {
           Live Session
         </span>
       ) : (
-        <span className="rounded-full bg-slate-700/50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">
+        <span className="rounded-full bg-slate-700/50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-700 dark:text-slate-300">
           Offline
         </span>
       ),
@@ -284,9 +284,9 @@ export default function SerialLedPortal() {
 
   if (!isSupported) {
     return (
-      <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8 text-slate-200">
+      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-8 text-slate-800 dark:text-slate-200">
         <h2 className="text-2xl font-semibold">Serial portal unavailable</h2>
-        <p className="mt-3 text-sm text-slate-400">
+        <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
           Your browser doesn’t support the Web Serial API. Use Chrome, Edge, or
           another Chromium-based browser on desktop to connect via USB.
         </p>
@@ -302,27 +302,27 @@ export default function SerialLedPortal() {
 
   return (
     <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-      <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6">
+      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-2xl font-semibold">3x3x3 LED Cube Control</h2>
-            <p className="mt-2 text-sm text-slate-400">{statusMessage}</p>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{statusMessage}</p>
           </div>
           {headerBadge}
         </div>
 
         <div className="mt-6 grid gap-4">
           {/* Connection Section */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-            <h3 className="text-sm font-semibold text-slate-200 mb-3">Connect</h3>
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4">
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">Connect</h3>
             <div className="flex flex-wrap items-center gap-3">
-              <label className="text-xs text-slate-400">Baud rate</label>
+              <label className="text-xs text-slate-600 dark:text-slate-400">Baud rate</label>
               <select
                 value={baudRate}
                 onChange={(event) =>
                   setBaudRate(Number(event.target.value) as typeof baudRate)
                 }
-                className="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200"
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 px-3 py-2 text-sm text-slate-800 dark:text-slate-200"
                 disabled={isConnected}
               >
                 {baudOptions.map((option) => (
@@ -350,12 +350,12 @@ export default function SerialLedPortal() {
           </div>
 
           {/* Cube Editor Section */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-            <h3 className="text-sm font-semibold text-slate-200 mb-3">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4">
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">
               Design Pattern
             </h3>
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs text-slate-400">
+              <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
                 <span>Active Layer:</span>
                 <div className="flex gap-1">
                   {[0, 1, 2].map((z) => (
@@ -366,7 +366,7 @@ export default function SerialLedPortal() {
                       className={`h-8 w-8 rounded-lg border text-xs font-semibold transition ${
                         activeLayer === z
                           ? "border-blue-400 bg-blue-400/20 text-blue-300"
-                          : "border-slate-700 text-slate-400 hover:border-slate-500"
+                          : "border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-500"
                       }`}
                     >
                       {z}
@@ -377,7 +377,7 @@ export default function SerialLedPortal() {
 
               {/* Cube Grid Editor */}
               <div className="flex justify-center">
-                <div className="inline-block rounded-2xl border border-blue-400/30 bg-slate-900/60 p-6">
+                <div className="inline-block rounded-2xl border border-blue-400/30 bg-white dark:bg-slate-900/60 p-6">
                   <div className="mb-3 text-center text-sm font-semibold text-blue-300">
                     Layer {activeLayer}
                   </div>
@@ -391,7 +391,7 @@ export default function SerialLedPortal() {
                           className={`h-12 w-12 rounded-lg border-2 transition ${
                             cell
                               ? "border-blue-400 bg-blue-400/90 shadow-[0_0_15px_rgba(52,211,153,0.8)]"
-                              : "border-slate-600 bg-slate-900/80 hover:border-blue-400/60"
+                              : "border-slate-600 bg-white dark:bg-slate-900/80 hover:border-blue-400/60"
                           }`}
                         />
                       )),
@@ -405,14 +405,14 @@ export default function SerialLedPortal() {
                 <button
                   type="button"
                   onClick={clearCube}
-                  className="rounded-full border border-slate-700 px-3 py-1 text-slate-300 transition hover:border-slate-500"
+                  className="rounded-full border border-slate-700 px-3 py-1 text-slate-700 dark:text-slate-300 transition hover:border-slate-500"
                 >
                   Clear
                 </button>
                 <button
                   type="button"
                   onClick={fillCube}
-                  className="rounded-full border border-slate-700 px-3 py-1 text-slate-300 transition hover:border-slate-500"
+                  className="rounded-full border border-slate-700 px-3 py-1 text-slate-700 dark:text-slate-300 transition hover:border-slate-500"
                 >
                   Fill
                 </button>
@@ -421,8 +421,8 @@ export default function SerialLedPortal() {
           </div>
 
           {/* Send Section */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-            <h3 className="text-sm font-semibold text-slate-200 mb-3">Send</h3>
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4">
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">Send</h3>
             <button
               type="button"
               onClick={() => void sendCommand()}
@@ -431,8 +431,8 @@ export default function SerialLedPortal() {
             >
               📤 Send to LED Cube
             </button>
-            <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-3">
-              <p className="text-xs text-slate-400">Hex payload:</p>
+            <div className="mt-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-3">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Hex payload:</p>
               <p className="text-xs text-blue-300 font-mono break-all mt-1">
                 {cubeToHex(cube)}
               </p>
@@ -441,14 +441,14 @@ export default function SerialLedPortal() {
         </div>
       </div>
 
-      <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6">
+      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-semibold">Serial Monitor</h3>
           <span className="text-xs text-slate-500">
             {logEntries.length} lines
           </span>
         </div>
-        <div className="mt-4 max-h-96 overflow-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-xs text-slate-300">
+        <div className="mt-4 max-h-96 overflow-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 p-4 text-xs text-slate-700 dark:text-slate-300">
           {logEntries.length === 0 ? (
             <p className="text-slate-500">
               No data yet. Connect and send a pattern to see responses.
@@ -466,12 +466,12 @@ export default function SerialLedPortal() {
                           ? "text-sky-300"
                           : entry.type === "error"
                             ? "text-red-300"
-                            : "text-slate-300"
+                            : "text-slate-700 dark:text-slate-300"
                     }
                   >
                     {entry.type.toUpperCase()}
                   </span>
-                  <span className="text-slate-200">{entry.message}</span>
+                  <span className="text-slate-800 dark:text-slate-200">{entry.message}</span>
                 </li>
               ))}
             </ul>
@@ -480,17 +480,17 @@ export default function SerialLedPortal() {
         <div className="mt-4 flex gap-2">
           <button
             onClick={clearLog}
-            className="flex-1 rounded-full border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-500"
+            className="flex-1 rounded-full border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 transition hover:border-slate-500"
           >
             Clear log
           </button>
         </div>
-        <div className="mt-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-          <h4 className="text-sm font-semibold text-slate-200">Firmware Setup</h4>
-          <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+        <div className="mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4">
+          <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">Firmware Setup</h4>
+          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             Your LED cube microcontroller needs firmware that:
           </p>
-          <ul className="mt-2 space-y-1 text-xs text-slate-400 ml-2">
+          <ul className="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-400 ml-2">
             <li>✓ Listens on serial (USB) at the baud rate selected above</li>
             <li>✓ Expects commands in format: <code className="text-blue-300">CUBE:hexstring</code></li>
             <li>✓ Decodes 27 bits (3×3×3 LEDs) from hex payload</li>
@@ -498,9 +498,9 @@ export default function SerialLedPortal() {
           </ul>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+        <div className="mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4">
           <div className="flex items-center justify-between">
-            <h4 className="text-sm font-semibold text-slate-200">
+            <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
               Complete Firmware Code
             </h4>
             <button
@@ -613,10 +613,10 @@ void testAllLeds() {
               Copy Code
             </button>
           </div>
-          <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             Complete Arduino code ready to upload to your microcontroller:
           </p>
-          <pre className="mt-2 bg-slate-950/80 rounded p-3 text-xs text-blue-300 overflow-x-auto leading-relaxed font-mono max-h-80 text-[9px]">
+          <pre className="mt-2 bg-slate-50 dark:bg-slate-950/80 rounded p-3 text-xs text-blue-300 overflow-x-auto leading-relaxed font-mono max-h-80 text-[9px]">
 {`// 3x3x3 LED Cube Serial Control
 // Arduino / ESP32 Compatible
 
@@ -662,20 +662,20 @@ void updateCubeFromHex(String hex) {
   }
 }`}
           </pre>
-          <p className="mt-2 text-xs text-slate-300">
+          <p className="mt-2 text-xs text-slate-700 dark:text-slate-300">
             ✓ Modify <code className="text-blue-300">ledPins</code> array to match your wiring
           </p>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-slate-700 dark:text-slate-300">
             ✓ Set <code className="text-blue-300">BAUD_RATE</code> to match your selection above
           </p>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-slate-700 dark:text-slate-300">
             ✓ Upload to your board and connect via USB
           </p>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-          <h4 className="text-sm font-semibold text-slate-200">Upload Steps</h4>
-          <ol className="mt-2 space-y-2 text-xs text-slate-400 list-decimal list-inside">
+        <div className="mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4">
+          <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">Upload Steps</h4>
+          <ol className="mt-2 space-y-2 text-xs text-slate-600 dark:text-slate-400 list-decimal list-inside">
             <li>Copy the code using button above</li>
             <li>Paste into Arduino IDE or PlatformIO</li>
             <li>Modify pin configuration for your hardware</li>
@@ -686,9 +686,9 @@ void updateCubeFromHex(String hex) {
           </ol>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-          <h4 className="text-sm font-semibold text-slate-200">About</h4>
-          <ul className="mt-3 space-y-2 text-xs text-slate-400">
+        <div className="mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4">
+          <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">About</h4>
+          <ul className="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
             <li>• Design patterns using the 3x3x3 grid editor.</li>
             <li>• Patterns are converted to hex format automatically.</li>
             <li>• Ensure your firmware accepts CUBE: prefix commands.</li>
