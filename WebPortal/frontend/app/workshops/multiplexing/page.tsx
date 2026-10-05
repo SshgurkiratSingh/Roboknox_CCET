@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { MultiplexingVisualizer } from "./MultiplexingVisualizer";
 import { CharlieplexingVisualizer } from "./CharlieplexingVisualizer";
-import { CharlieplexingChallenge } from "./CharlieplexingChallenge";
 
 export default function MultiplexingPage() {
   return (
@@ -65,7 +64,15 @@ export default function MultiplexingPage() {
           
           <CharlieplexingVisualizer />
           
-          <CharlieplexingChallenge />
+          <div className="mt-8 p-6 bg-blue-500/10 border border-blue-500/20 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Ready to test your knowledge?</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Jump into our interactive exercise to practice routing Charlieplexing signals.</p>
+            </div>
+            <Link href="/exercises/charlieplexing" className="shrink-0 px-6 py-3 rounded-full bg-blue-500 text-white font-bold hover:bg-blue-400 transition-colors">
+              Start Exercise
+            </Link>
+          </div>
         </section>
 
       </div>
