@@ -3,8 +3,9 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Code, Zap, ChevronRight } from "lucide-react";
+import { Code, Zap, ChevronRight, Terminal, Cpu, Activity, BookOpen } from "lucide-react";
 import workshopsData from "../../data/workshops.json";
+import lessonsData from "../../data/lessons.json";
 
 type Workshop = {
   id: string;
@@ -159,6 +160,55 @@ export default function WorkshopsPage() {
           </motion.div>
         ))}
       </motion.div>
+
+      {/* Interactive Lessons Section */}
+      <div className="mt-10 border-t border-slate-200 dark:border-slate-800 pt-10">
+        <header className="mb-8 flex flex-col gap-2">
+          <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent">
+            Interactive Lessons
+          </h2>
+          <p className="text-slate-600 dark:text-slate-400">
+            Deep-dive tutorials with live simulators. Master the theory before you build.
+          </p>
+        </header>
+
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {lessonsData.map((lesson) => (
+            <Link key={lesson.id} href={lesson.path}>
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5 }}
+                className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 backdrop-blur-sm transition-all hover:border-blue-400/50 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:shadow-lg hover:shadow-blue-900/10 relative overflow-hidden"
+              >
+                <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-blue-500/5 blur-xl transition-all group-hover:bg-blue-500/10"></div>
+                
+                <div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      {lesson.category}
+                    </span>
+                    <span className="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+                    <span className={`text-[10px] font-bold uppercase tracking-wider ${lesson.difficulty === 'Beginner' ? 'text-green-500' : 'text-amber-500'}`}>
+                      {lesson.difficulty}
+                    </span>
+                  </div>
+                  
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-400 transition-colors">
+                    {lesson.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-3">
+                    {lesson.description}
+                  </p>
+                </div>
+                
+                <div className="mt-6 flex items-center text-xs font-bold text-blue-500 group-hover:text-blue-400 transition-colors">
+                  Start Lesson &rarr;
+                </div>
+              </motion.div>
+            </Link>
+          ))}
+        </div>
+      </div>
 
       <div className="mt-10 border-t border-slate-200 dark:border-slate-800 pt-10">
         <header className="mb-6 flex flex-col gap-2">

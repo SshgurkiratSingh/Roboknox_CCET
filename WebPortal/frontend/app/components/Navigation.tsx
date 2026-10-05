@@ -12,7 +12,6 @@ const navItems = [
   { path: "/", label: "Overview", icon: Home },
   { path: "/#events", label: "Where We've Been", icon: MapPin },
   { path: "/workshops", label: "Workshops", icon: BookOpen },
-  { path: "/exercises", label: "Exercises", icon: Terminal },
 ];
 
 export function Navigation() {

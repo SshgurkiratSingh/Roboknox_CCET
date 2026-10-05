@@ -1,0 +1,66 @@
+[
+    {
+        "id": "ohms-law",
+        "title": "Ohm's Law & Resistors",
+        "description": "Learn the fundamental relationship between Voltage, Current, and Resistance. Calculate resistor values for your LEDs.",
+        "difficulty": "Beginner",
+        "category": "Theory",
+        "path": "/workshops/lessons/ohms-law"
+    },
+    {
+        "id": "floating-pins",
+        "title": "Floating Pins (Pull-up / Pull-down)",
+        "description": "Understand why digital inputs read random noise when a button isn't pressed, and how to fix it with resistors.",
+        "difficulty": "Beginner",
+        "category": "Hardware",
+        "path": "/workshops/lessons/floating-pins"
+    },
+    {
+        "id": "voltage-divider",
+        "title": "Voltage Dividers & Sensors",
+        "description": "Drop a high voltage down to a measurable level. Crucial for reading analog sensors like LDRs and thermistors.",
+        "difficulty": "Beginner",
+        "category": "Theory",
+        "path": "/workshops/lessons/voltage-divider"
+    },
+    {
+        "id": "pwm",
+        "title": "PWM Signal Generator",
+        "description": "Adjust the Duty Cycle and see how it affects LED brightness, Motor speed, and the Oscilloscope waveform.",
+        "difficulty": "Beginner",
+        "category": "Signals",
+        "path": "/workshops/lessons/pwm"
+    },
+    {
+        "id": "adc",
+        "title": "Analog vs. Digital (ADC)",
+        "description": "Turn a potentiometer and observe the difference between a smooth analog voltage and a stepped digital reading.",
+        "difficulty": "Beginner",
+        "category": "Signals",
+        "path": "/workshops/lessons/adc"
+    },
+    {
+        "id": "charlieplexing",
+        "title": "Charlieplexing Challenge",
+        "description": "Test your knowledge of Tri-State logic. Configure 3 pins to light up specific LEDs without turning on any others.",
+        "difficulty": "Intermediate",
+        "category": "Logic",
+        "path": "/workshops/lessons/charlieplexing"
+    },
+    {
+        "id": "ws2812b",
+        "title": "Addressable LEDs (WS2812B)",
+        "description": "Visualize how Neopixels shift 24-bit RGB color packets down the data line.",
+        "difficulty": "Intermediate",
+        "category": "Protocols",
+        "path": "/workshops/lessons/ws2812b"
+    },
+    {
+        "id": "hbridge",
+        "title": "H-Bridge Motor Driver",
+        "description": "Flip transistor switches to control motor polarity. Be careful not to cause a short circuit!",
+        "difficulty": "Intermediate",
+        "category": "Hardware",
+        "path": "/workshops/lessons/hbridge"
+    }
+]
