@@ -128,6 +128,32 @@
         ]
     },
     {
+        "id": "multiplexing",
+        "title": "Multiplexing & Charlieplexing",
+        "subtitle": "Learn how to control massive arrays of LEDs using only a few microcontroller pins by exploiting persistence of vision and tri-state logic.",
+        "level": "Intermediate",
+        "duration": "2 hours",
+        "highlights": [
+            "Matrix Scanning",
+            "Persistence of Vision",
+            "Charlieplexing",
+            "Tri-state logic (High-Z)"
+        ],
+        "icon": "cube",
+        "path": "/workshops/multiplexing",
+        "resources": [
+            {
+                "label": "Multiplexing Guide",
+                "href": "https://en.wikipedia.org/wiki/Multiplexed_display"
+            },
+            {
+                "label": "Charlieplexing Explained",
+                "href": "https://en.wikipedia.org/wiki/Charlieplexing"
+            }
+        ],
+        "frames": []
+    },
+    {
         "id": "led-cube-5x5x5",
         "title": "5\u00d75\u00d75 LED Cube with Arduino",
         "subtitle": "Design and animate a 125-LED cube using shift registers and Arduino Mega.",
