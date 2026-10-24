@@ -12,9 +12,9 @@ This portal showcases club achievements, inter-college national competitions (II
 
 ---
 
-## 🌟 Key Features
+## Key Features
 
-### 1. 🎓 Interactive Lessons (15-Minute College-Lab Deep Dives)
+### 1. Interactive Lessons (15-Minute College-Lab Deep Dives)
 Hands-on, browser-based embedded systems sandboxes with real-time feedback, interactive waveforms, mathematical breakdowns, engineering constraints, and knowledge quizzes:
 
 - **Ohm's Law & Resistors:** Interactive voltage/current sandbox, power dissipation ($W = V \times I$), non-linear LED forward voltage drop calculations, and 4-band resistor color decoder.
@@ -26,14 +26,14 @@ Hands-on, browser-based embedded systems sandboxes with real-time feedback, inte
 - **Addressable LEDs (WS2812B / Neopixels):** 24-bit GRB packet shift visualizer, NRZ 800 kHz timing breakdowns, power injection math (60mA/LED), and 3.3V-to-5V level shifting.
 - **Charlieplexing Challenge:** Tri-state logic (HIGH, LOW, Hi-Z/INPUT) simulator demonstrating how to drive $N \times (N - 1)$ LEDs with only $N$ microcontroller pins.
 
-### 2. 🛠️ Hardware Workshops & Capstone Projects
+### 2. Hardware Workshops & Capstone Projects
 Comprehensive blueprints, schematics, bill of materials (BOM), and firmware guides for club builds:
 - **Arduino 101:** Foundations of embedded systems, breadboarding, and basic sensors.
-- **3×3×3 & 5×5×5 LED Cubes:** 3D persistence-of-vision LED matrix scanning and 74HC595 shift register multiplexing.
+- **3x3x3 & 5x5x5 LED Cubes:** 3D persistence-of-vision LED matrix scanning and 74HC595 shift register multiplexing.
 - **DIY ESP-NOW Remote Controller:** Low-latency ESP-NOW wireless controller with OLED menu UI and telemetry.
 - **LibreESPBot:** Full-stack autonomous ESP32 differential rover with sensor fusion (IMU + ToF radar), OpenCV computer vision modes, and cross-platform Qt 6 controller app.
 
-### 3. 🏆 Club Achievements & Competition Showcase
+### 3. Club Achievements & Competition Showcase
 - Track records and event galleries from national competitions:
   - **BITS Pilani (APOGEE)** — Robowars & strategy events.
   - **IIT Delhi (Tryst)** — Autonomous & combat robotics.
@@ -43,7 +43,7 @@ Comprehensive blueprints, schematics, bill of materials (BOM), and firmware guid
 
 ---
 
-## 🚀 Tech Stack
+## Tech Stack
 
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router & Turbopack)
 - **Library:** [React 19](https://react.dev/)
@@ -55,7 +55,7 @@ Comprehensive blueprints, schematics, bill of materials (BOM), and firmware guid
 
 ---
 
-## 💻 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -92,59 +92,59 @@ npm run start
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Roboknox_CCET/
-├── README.md                          # Project documentation
-└── WebPortal/
-    └── frontend/
-        ├── app/
-        │   ├── components/            # Reusable UI (Navbar, Footer, ThemeToggle, etc.)
-        │   ├── workshops/             # Hardware workshops & interactive lesson hubs
-        │   │   ├── lessons/           # Deep-dive interactive modules & quizzes
-        │   │   │   ├── adc/
-        │   │   │   ├── charlieplexing/
-        │   │   │   ├── floating-pins/
-        │   │   │   ├── hbridge/
-        │   │   │   ├── ohms-law/
-        │   │   │   ├── pwm/
-        │   │   │   ├── voltage-divider/
-        │   │   │   └── ws2812b/
-        │   │   ├── arduino-101/
-        │   │   ├── esp-now-remote/
-        │   │   ├── led-cube-5x5x5/
-        │   │   └── libreespbot/
-        │   ├── events/                # Competition & techfest reports
-        │   ├── members/               # Team directory
-        │   └── page.tsx               # Homepage & club portfolio
-        ├── data/                      # JSON data (events, workshops, lessons, members)
-        ├── public/                    # Static assets & competition gallery imagery
-        ├── package.json
-        └── tailwind.config.ts
+|-- README.md                          # Project documentation
+`-- WebPortal/
+    `-- frontend/
+        |-- app/
+        |   |-- components/            # Reusable UI (Navbar, Footer, ThemeToggle, etc.)
+        |   |-- workshops/             # Hardware workshops & interactive lesson hubs
+        |   |   |-- lessons/           # Deep-dive interactive modules & quizzes
+        |   |   |   |-- adc/
+        |   |   |   |-- charlieplexing/
+        |   |   |   |-- floating-pins/
+        |   |   |   |-- hbridge/
+        |   |   |   |-- ohms-law/
+        |   |   |   |-- pwm/
+        |   |   |   |-- voltage-divider/
+        |   |   |   `-- ws2812b/
+        |   |   |-- arduino-101/
+        |   |   |-- esp-now-remote/
+        |   |   |-- led-cube-5x5x5/
+        |   |   `-- libreespbot/
+        |   |-- events/                # Competition & techfest reports
+        |   |-- members/               # Team directory
+        |   `-- page.tsx               # Homepage & club portfolio
+        |-- data/                      # JSON data (events, workshops, lessons, members)
+        |-- public/                    # Static assets & competition gallery imagery
+        |-- package.json
+        `-- tailwind.config.ts
 ```
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions from club members, students, and open-source robotics enthusiasts are warmly welcomed!
+Contributions from club members, students, and open-source robotics enthusiasts are welcomed:
 
 1. Fork the Project.
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`).
+2. Create your Feature Branch (`git checkout -b feature/NewFeature`).
 3. Commit your Changes (`git commit -m 'feat: Add new interactive visualizer'`).
-4. Push to the Branch (`git push origin feature/AmazingFeature`).
+4. Push to the Branch (`git push origin feature/NewFeature`).
 5. Open a Pull Request.
 
 ---
 
-## 📜 License
+## License
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-## 📬 Contact & Club Info
+## Contact & Club Info
 
 - **Club:** RoboKnox — Official Robotics Club of CCET
 - **Institution:** Chandigarh College of Engineering and Technology (CCET), Sector 26, Chandigarh
